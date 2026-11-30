@@ -96,7 +96,9 @@ test('independent window leaves survive real HA Save/ACK/reload and follow their
  expect(door,'the real seed also has a door').toBeTruthy();
  const at=await toClient(host,door.x*1000,door.y*1000);await page.mouse.dblclick(at.x,at.y);
  await expect(dialog()).toBeVisible();
- await dialog().locator(HP.action('opening-entity-open')).first().click();
+ const contactPicker=field(dialog(),'opening-contact-entity');
+ if(await contactPicker.isVisible())await contactPicker.click();
+ else await dialog().locator(HP.action('opening-entity-open')).first().click();
  await dialog().locator(hp('field-option',{field:'opening-contact-entity',value:''})).click();
  await choose('opening-mechanism','slide');await choose('opening-position','closed');
  await dialog().locator(HP.dialogConfirm).click();await expect(dialog()).toBeHidden();

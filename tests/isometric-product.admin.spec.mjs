@@ -63,7 +63,7 @@ async function expectVolume(host, idsToCheck){
 }
 const pair=async()=>{const[c,l]=await Promise.all([planConfig(),planLayout()]);return{config:c.config,layout:l.layout,configRev:c.rev,layoutRev:l.rev};};
 
-async function installFurniture(symbol='desk'){
+async function installFurniture(symbol='desk',legacyPair=false){
   const current=await planConfig(),config=structuredClone(current.config);
   const floor=spaceOf(config,FLOOR);expect(floor,'the synthetic seed has a canonical Ground Floor').toBeTruthy();
   expect(floor.rooms.length).toBeGreaterThan(0);
@@ -71,9 +71,14 @@ async function installFurniture(symbol='desk'){
   const corner=symbol==='desk_corner';
   // Added to the already canonical seed: no invented graph or removal of seed
   // images. Desktop centre overlaps the usable rear wing of either desk.
-  floor.decor=[...(floor.decor||[]),
-    {id:DESK,kind:'furniture',symbol,x:.25,y:.28,w:corner?.16:.14,h:corner?.15:.07,color:'#627783',opacity:1,width_cm:1},
-    {id:PC,kind:'furniture',symbol:'computer',x:corner?.29:.28,y:corner?.29:.285,w:.12,h:.06,color:'#627783',opacity:1,width_cm:1},
+  const desk={id:DESK,kind:'furniture',symbol,x:.25,y:.28,w:corner?.16:.14,h:corner?.15:.07,color:'#627783',opacity:1,width_cm:1};
+  const pc={id:PC,kind:'furniture',symbol:'computer',x:corner?.29:.28,y:corner?.29:.285,w:.12,h:.06,color:'#627783',opacity:1,width_cm:1};
+  // Exercise documents created before placement switched to a saved height.
+  if(legacyPair){
+    Object.assign(desk,{workstation:'mounted',workstation_tower_id:PC});
+    Object.assign(pc,{workstation:'tower',x:pc.x+pc.w*.75,w:pc.w/4});
+  }
+  floor.decor=[...(floor.decor||[]),desk,pc,
     {id:SOFA,kind:'furniture',symbol:'sofa',x:.52,y:.29,w:.16,h:.09,color:'#627783',opacity:1,width_cm:1}];
   floor.settings={...floor.settings,show_borders:true};
   config.settings={...config.settings,volumetric_view:false};
@@ -128,7 +133,7 @@ async function chooseDecor(page,host,id){
     throw Error('decor has no unobscured native click target');
   });
   await page.mouse.click(at.x,at.y);
-  await expect(host.locator(HP.action('desktop-mount')).first()).toBeVisible();
+  await settle(host);
 }
 
 async function history(host,direction){
@@ -185,25 +190,34 @@ for(const surface of ['panel','card'])test(`native 2.5D ${surface} uses all came
 
 for(const symbol of ['desk','desk_corner'])test(`native ${symbol} workstation is one saved/undoable operation and survives real HA reload`,async({page},info)=>{
   const evidencePrefix=symbol.replaceAll('_','-');
-  test.setTimeout(180000);await page.setViewportSize({width:1480,height:1080});await installFurniture(symbol);
+  test.setTimeout(180000);await page.setViewportSize({width:1480,height:1080});await installFurniture(symbol,true);
   const errors=[];page.on('pageerror',error=>errors.push(error.message));
   const writes=watchWrites(page);
-  let host=await openPlan(page,{space:FLOOR});await enableVolume(host);await enterEditor(host,'decor');
-  await chooseDecor(page,host,PC);const before=await planConfig(),source=object(before.config,PC),writeCount=writes.length;
-  await host.locator(HP.action('desktop-mount')).first().click();
-  const mounted=await waitForConfig(c=>object(c,DESK)?.workstation==='mounted'&&object(c,PC)?.workstation==='tower',
-    {message:'workstation roles acknowledged by real HA'});
-  expect(object(mounted,DESK).workstation_tower_id).toBe(PC);
-  expect(object(mounted,PC).angle??0).toBe(source.angle??0);
-  expect(object(mounted,PC).x).toBeCloseTo(source.x+source.w*.75,7);
-  expect(object(mounted,PC).y).toBeCloseTo(source.y,7);
-  expect(object(mounted,PC).w).toBeCloseTo(source.w/4,7);
-  expect(object(mounted,PC).h).toBeCloseTo(source.h,7);
-  expect(mounted.spaces.filter(s=>s.id!==FLOOR)).toEqual(before.config.spaces.filter(s=>s.id!==FLOOR));
+  let host=await openPlan(page,{space:FLOOR});
+  await enableVolume(host);
+  await enterEditor(host,'decor');
+  await chooseDecor(page,host,DESK);
+  const before=await planConfig(),mounted=before.config,source=object(mounted,PC),writeCount=writes.length;
+  expect(object(mounted,DESK)).toMatchObject({workstation:'mounted',workstation_tower_id:PC});
+  expect(source.workstation).toBe('tower');
+  const detach=host.locator(HP.action('desktop-mount')).first();
+  await expect(detach).toBeVisible();
+  await detach.click();
+  const free=await waitForConfig(c=>!object(c,DESK)?.workstation&&!object(c,PC)?.workstation,
+    {message:'detaching both legacy roles is acknowledged by real HA'});
+  const computer=object(free,PC);
+  expect(computer.angle??0).toBe(source.angle??0);
+  expect(computer.x).toBeCloseTo(source.x-source.w*3,7);
+  expect(computer.y).toBeCloseTo(source.y,7);
+  expect(computer.w).toBeCloseTo(source.w*4,7);
+  expect(computer.h).toBeCloseTo(source.h,7);
+  expect(free.spaces.filter(s=>s.id!==FLOOR)).toEqual(mounted.spaces.filter(s=>s.id!==FLOOR));
   expect(writes.slice(writeCount).filter(write=>write.type==='houseplan/config/set')).toHaveLength(1);
-  await evidence(info,page,evidencePrefix+'-mounted');
-  await history(host,'undo');await waitForConfig(c=>isDeepStrictEqual(c,before.config),{message:'one Undo restores both original objects'});
-  await history(host,'redo');await waitForConfig(c=>isDeepStrictEqual(c,mounted),{message:'one Redo restores the whole linked pair'});
+  if(before.scene_heights_api===1)await expect(detach).toHaveCount(0);
+  await evidence(info,page,evidencePrefix+'-detached');
+  await history(host,'undo');await waitForConfig(c=>isDeepStrictEqual(c,mounted),{message:'one Undo restores both legacy roles and geometry'});
+  await history(host,'redo');await waitForConfig(c=>isDeepStrictEqual(c,free),{message:'one Redo restores both standalone records'});
+  await history(host,'undo');await waitForConfig(c=>isDeepStrictEqual(c,mounted),{message:'the stored pair is ready for reload'});
   await leaveEditor(host);await page.reload();host=await openPlan(page,{space:FLOOR});
   await expectVolume(host,[DESK,PC]);
   expect((await planConfig()).config).toEqual(mounted);
