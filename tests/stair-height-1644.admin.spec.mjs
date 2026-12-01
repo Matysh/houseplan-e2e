@@ -23,8 +23,7 @@ test('#1644 stair height saves through HA, survives Undo Redo and reload, and ca
   const existing = spaceOf(seed.config, space);
   existing.stairs = [...(existing.stairs ?? []), original];
   await wsCall({ type: 'houseplan/config/set', config: seed.config, expected_rev: seed.rev,
-    opening_features_api: 1, scene_heights_api: 1,
-    ...(seed.plan_graph_api === 1 ? { plan_graph_api: 1 } : {}) });
+    opening_features_api: 1, scene_heights_api: 1 });
   const stairOf = config => spaceOf(config, space)?.stairs?.find(item => item.id === original.id);
   const serverStair = get => waitForConfig(config => stairOf(config) && get(stairOf(config)));
 
