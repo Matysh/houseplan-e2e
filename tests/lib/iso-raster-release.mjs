@@ -39,6 +39,10 @@ export function liveFrame(svg,{green=true}={}) {
   return null;
 }
 
+export function usesPhysicalCamera(version=installedRecord()?.version){
+  return !!version&&compareTags('v'+version,'v2.1.0-beta.1')>=0;
+}
+
 export async function observeNativeWheel(host,options={}){
   const frames=[];
   const until=Date.now()+3500;
@@ -49,12 +53,13 @@ export async function observeNativeWheel(host,options={}){
   }
   return {active:frames.length,coloured:Math.max(0,...frames.map(frame=>frame.wall)),
     vectorChanges:new Set(frames.map(frame=>frame.view)).size,paints:new Set(frames.map(frame=>frame.signature)).size,
-    freeCameraPaints:new Set(frames.filter(frame=>frame.freeCamera).map(frame=>frame.wallMask)).size};
+    freeCameraPaints:new Set(frames.filter(frame=>frame.freeCamera)
+      .map(frame=>options.green===false?frame.signature:frame.wallMask)).size};
 }
 
 export async function checkReleaseRaster(page,info){
   const version=installedRecord()?.version;
-  const physicalCamera=version&&compareTags('v'+version,'v2.1.0-beta.1')>=0;
+  const physicalCamera=usesPhysicalCamera(version);
   if(version&&Number(version.split('.')[0])===1&&Number(version.split('.')[1])<86){
     await info.attach('raster-release-not-applicable',{body:`#1485/#1486 release journey starts at 1.86.0-beta.1, installed ${version}`,contentType:'text/plain'});
     return;
