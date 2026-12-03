@@ -3,6 +3,7 @@
 import {expect} from '@playwright/test';
 import {HA_URL} from '../../scripts/users.mjs';
 import {installedRecord} from './contract.mjs';
+import {compareTags} from '../../scripts/tags.mjs';
 import {callService,getState,waitForState} from './ha-api.mjs';
 import {card,deviceMarker,expectPlanDrawn,evidence} from './ha-page.mjs';
 import {importDocument,planConfig,snapshotPlan,spaceOf,wsCall} from './ha-ws.mjs';
@@ -22,13 +23,18 @@ export function liveFrame(svg,{green=true}={}) {
     small.width=160;small.height=Math.max(1,Math.round(160*source.height/source.width));
     const ctx=small.getContext('2d');ctx.drawImage(source,0,0,small.width,small.height);
     const data=ctx.getImageData(0,0,small.width,small.height).data;
-    let wall=0,painted=0,signature=0;
+    let wall=0,painted=0,signature=0,wallMask=0;
     for(let i=0;i<data.length;i+=4){
-      if(data[i+3]>=246&&data[i+1]>data[i]+12&&data[i+1]>data[i+2]+8)wall++;
+      if(data[i+3]>=246&&data[i+1]>data[i]+12&&data[i+1]>data[i+2]+8){
+        wall++;
+        wallMask=(Math.imul(wallMask,31)+i)|0;
+      }
       if(data[i+3]>=246)painted++;
       signature=(Math.imul(signature,31)+data[i]+3*data[i+1]+5*data[i+2]+7*data[i+3])|0;
     }
-    if((green?wall:painted)>30)return {wall,painted,signature,view:svg.getAttribute('viewBox'),size:[source.width,source.height]};
+    if((green?wall:painted)>30)return {wall,painted,signature,view:svg.getAttribute('viewBox'),
+      freeCamera:svg.closest('.stage')?.hasAttribute('data-hp-free-camera')??false,
+      wallMask,size:[source.width,source.height]};
   }
   return null;
 }
@@ -42,11 +48,13 @@ export async function observeNativeWheel(host,options={}){
     await new Promise(resolve=>setTimeout(resolve,45));
   }
   return {active:frames.length,coloured:Math.max(0,...frames.map(frame=>frame.wall)),
-    vectorChanges:new Set(frames.map(frame=>frame.view)).size,paints:new Set(frames.map(frame=>frame.signature)).size};
+    vectorChanges:new Set(frames.map(frame=>frame.view)).size,paints:new Set(frames.map(frame=>frame.signature)).size,
+    freeCameraPaints:new Set(frames.filter(frame=>frame.freeCamera).map(frame=>frame.wallMask)).size};
 }
 
 export async function checkReleaseRaster(page,info){
   const version=installedRecord()?.version;
+  const physicalCamera=version&&compareTags('v'+version,'v2.1.0-beta.1')>=0;
   if(version&&Number(version.split('.')[0])===1&&Number(version.split('.')[1])<86){
     await info.attach('raster-release-not-applicable',{body:`#1485/#1486 release journey starts at 1.86.0-beta.1, installed ${version}`,contentType:'text/plain'});
     return;
@@ -140,7 +148,11 @@ export async function checkReleaseRaster(page,info){
       expect(result.active,'real HA panel must paint during wheel').toBeGreaterThan(0);
       expect(result.coloured,'the visible output retains opaque coloured wall pixels').toBeGreaterThan(30);
       if(renderer==='webgl'){
-        expect(result.vectorChanges,'the live plan responds to wheel input').toBeGreaterThan(1);
+        if(physicalCamera){
+          expect(result.freeCameraPaints,'wheel input moves coloured masonry while the free camera is active').toBeGreaterThan(1);
+        }else{
+          expect(result.vectorChanges,'wheel input changes the legacy projected viewBox').toBeGreaterThan(1);
+        }
         expect(result.paints,'the canvas must repaint as the camera changes').toBeGreaterThan(1);
       }
       samples.push({direction,...result});
