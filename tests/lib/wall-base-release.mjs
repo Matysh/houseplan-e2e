@@ -8,7 +8,7 @@ import { card, evidence, expectPlanDrawn } from './ha-page.mjs';
 import { importDocument, planConfig, snapshotPlan, spaceOf, wsCall } from './ha-ws.mjs';
 import { selectSpace, settle, stage } from './plan.mjs';
 import { hp } from './hooks.mjs';
-import { liveFrame, observeNativeWheel } from './iso-raster-release.mjs';
+import { liveFrame, observeNativeWheel, usesPhysicalCamera } from './iso-raster-release.mjs';
 
 export async function checkWallBaseRelease(page, info) {
   const version = installedRecord()?.version;
@@ -116,7 +116,12 @@ export async function checkWallBaseRelease(page, info) {
       expect(frames.paints,'repaint geometry at distinct crops').toBeGreaterThan(1);
       await settle(host);
       await expect(svg).toHaveAttribute('data-projection','iso');
-      await expect(svg).not.toHaveAttribute('viewBox',before);
+      if(usesPhysicalCamera(version)){
+        expect(frames.freeCameraPaints,'paint several distinct DPR2 frames in the active free camera').toBeGreaterThan(1);
+        await expect.poll(async()=>(await svg.evaluate(liveFrame,{green:false}))?.freeCamera).toBe(true);
+      }else{
+        await expect(svg).not.toHaveAttribute('viewBox',before);
+      }
       await expect.poll(()=>svg.evaluate(liveFrame,{green:false})).toBeTruthy();
       expect(await inspect()).toEqual(geometry);
       expect(await pair()).toEqual(truth);
