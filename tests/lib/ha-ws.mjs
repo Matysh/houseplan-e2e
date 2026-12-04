@@ -119,7 +119,8 @@ export async function restorePlan(snapshot) {
           } }
           : snapshotConfig;
         await connection.call({ type: 'houseplan/config/set', config: restored, expected_rev: config.rev,
-          ...(config.opening_features_api === 1 ? {opening_features_api:1} : {}) });
+          ...(config.window_sections_api === 2 ? { opening_features_api: 2 }
+            : config.opening_features_api === 1 ? { opening_features_api: 1 } : {}) });
         const layout = await connection.call({ type: 'houseplan/layout/get' });
         await connection.call({ type: 'houseplan/layout/set', layout: snapshot.layout, expected_rev: layout.rev });
         return 'documents';
