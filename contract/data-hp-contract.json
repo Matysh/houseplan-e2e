@@ -363,6 +363,7 @@
           "ellipse",
           "erase",
           "furniture",
+          "model3d",
           "gate",
           "icon-rules",
           "image",
