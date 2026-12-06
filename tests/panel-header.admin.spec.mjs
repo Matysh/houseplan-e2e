@@ -66,7 +66,9 @@ test('the native HA menu follows width and the real sidebar preference, and stay
     // page, injected state, or a fixed-width rule in the test implementation.
     await page.setViewportSize({ width: 390, height: 844 });
     if (hasNamedSpaceHeaderContract()) await expectIntrinsicHeader(host);
-    const narrowMenu = await headerActionTarget(host, HP.panelMenu);
+    // The standalone HA drawer button is not a House Plan menu item. Wait
+    // for the host's sidebar update after resizing, then use its direct button.
+    const narrowMenu = hasHeaderPolishContract() ? menu : await headerActionTarget(host, HP.panelMenu);
     await menuTarget(narrowMenu);
     await expectPlanDrawn(page, host);
     if (hasBeta5UiPolishContract()) {

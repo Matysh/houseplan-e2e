@@ -28,6 +28,14 @@ const authOnly = () => {
   return state;
 };
 const viewport = {width:1440,height:900};
+// This exact portable SVG/volume comparison exercises the independent fallback
+// asset set. An installed furniture catalog intentionally paints different
+// top-view artwork/GLB silhouettes; keep that separate from the transport test.
+function missingOptionalCatalog(context) {
+  return context.route(/\/api\/houseplan\/furniture\/catalog(?:\?.*)?$/, route => route.fulfill({
+    json:{automatic:false,loading:false,error:null,reference:null,manifest:null},
+  }));
+}
 const downlink = (page, hook, latency = 0) => page.routeWebSocket('**/api/websocket', ws => {
   const server = ws.connectToServer();
   const deliver = (route, data) => {
@@ -228,6 +236,7 @@ async function checkScene(browser, projection, rotation, profile, testInfo) {
   const screenId = await setHouse(projection,rotation,profile,profile,true);
   const path = profile ? `/houseplan?hpprofile=${screenId}&hpspace=1` : '/houseplan';
   const warm = await browser.newContext({storageState:authOnly(),baseURL:HA_URL,viewport});
+  await missingOptionalCatalog(warm);
   let put;
   try {
     const page = await warm.newPage();
@@ -251,6 +260,7 @@ async function checkScene(browser, projection, rotation, profile, testInfo) {
   for (const [name, geometry, reducedMotion] of [['desktop',{viewport},'reduce'],
     ['phone',devices['Pixel 7'],'no-preference']]) {
     const ref = await browser.newContext({...geometry,storageState:authOnly(),baseURL:HA_URL,reducedMotion});
+    await missingOptionalCatalog(ref);
     let expected;
     try {
       const page = await ref.newPage();
@@ -264,6 +274,7 @@ async function checkScene(browser, projection, rotation, profile, testInfo) {
       expected=await sample(host,false);
     } finally { await ref.close(); }
     const candidate=await browser.newContext({...geometry,storageState:authOnly(),baseURL:HA_URL,reducedMotion});
+    await missingOptionalCatalog(candidate);
     try {
       const page=await candidate.newPage();
       let request;

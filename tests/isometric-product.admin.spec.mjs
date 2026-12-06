@@ -39,6 +39,7 @@ test.afterEach(async({page})=>{
 const object=(config,id)=>spaceOf(config,FLOOR).decor.find(item=>item.id===id);
 const volume=(host,id)=>host.locator(hp('decor',{id,kind:'furniture','data-hp-furniture-volume':true}));
 const plain=(host,id)=>host.locator('path'+hp('decor',{id,kind:'furniture'}));
+const catalogImage=(host,id)=>host.locator('image'+hp('decor',{id,kind:'furniture'})+'[data-furniture-preview="catalog"]');
 async function expectVolume(host, idsToCheck){
   const native=host.locator('canvas[data-hp-plan-3d]');
   await expect(native.or(volume(host,idsToCheck[0]).first()).first()).toBeAttached();
@@ -48,18 +49,55 @@ async function expectVolume(host, idsToCheck){
   }
   await expect(native).toHaveAttribute('data-hp-plan-3d-ready','');
   await expect(native).toBeVisible();
-  const drawn=await host.evaluate((card,ids)=>{
+  await expect.poll(()=>host.evaluate((card,ids)=>{
     const renderer=card._plan3dHost, canvas=renderer?.canvas;
-    if(!renderer?.viewport.painted||!canvas?.width||!canvas.height)return false;
+    if(!renderer?.viewport.painted?.complete||!canvas?.width||!canvas.height)return false;
     const sample=document.createElement('canvas');sample.width=sample.height=32;
     const ctx=sample.getContext('2d');ctx.drawImage(canvas,0,0,32,32);
     const alpha=ctx.getImageData(0,0,32,32).data;
-    const models=renderer.world.furniture.children;
-    return alpha.some((value,index)=>index%4===3&&value>200)
-      &&ids.every(id=>models.some(mesh=>mesh.name.startsWith('furniture:'+id+':')
-        &&mesh.visible&&mesh.geometry.getAttribute('position').count>0));
-  },idsToCheck);
-  expect(drawn,'requested furniture belongs to the painted native scene').toBeTruthy();
+    const {world}=renderer, input=renderer.presentation?.world;
+    const stock=(input?.modelShapes??[]).filter(model=>'stock' in model);
+    const loaded=(input?.modelShapes??[]).filter(model=>input.modelAssets?.has(model.asset_id));
+    const stockGeometry=id=>{
+      const shape=stock.find(model=>model.id===id);
+      if(!shape || !input.modelAssets?.has(shape.asset_id))return false;
+      const wrapper=world.labModels.group.children[loaded.indexOf(shape)];
+      let drawn=false;
+      wrapper?.traverseVisible(mesh=>{
+        drawn||=mesh.isMesh && mesh.geometry.getAttribute('position')?.count>0;
+      });
+      if(drawn)return true;
+      // Closed stock meshes may be baked into a shared draw. Verify actual
+      // batch vertices in the named model's oriented physical placement.
+      const proxy=world.stockShadows.children[stock.indexOf(shape)];
+      if(!proxy)return false;
+      proxy.geometry.computeBoundingBox();
+      const box=proxy.geometry.boundingBox;
+      // These footprint proxies belong to the shadow pass, not the visible
+      // scene traversal. Their explicit transform is the local-to-world pose.
+      const inverse=proxy.matrixWorld.clone().compose(proxy.position,proxy.quaternion,proxy.scale).invert();
+      const vertex=renderer.viewport.painted.camera.position.clone();
+      let contained=0;
+      for(const batch of world.labModels.stockBatches.children){
+        if(!batch.visible)continue;
+        const points=batch.geometry.getAttribute('position');
+        for(let i=0;i<points.count;i++){
+          vertex.fromBufferAttribute(points,i).applyMatrix4(batch.matrixWorld).applyMatrix4(inverse);
+          if(box.distanceToPoint(vertex)<.01 && ++contained>=3)return true;
+        }
+      }
+      return false;
+    };
+    return {
+      pixels:alpha.some((value,index)=>index%4===3&&value>200),
+      missing:ids.filter(id=>!world.furniture.children.some(mesh=>mesh.name.startsWith('furniture:'+id+':')
+        &&mesh.visible&&mesh.geometry.getAttribute('position').count>0)&&!stockGeometry(id)),
+      loadedStock:stock.map(model=>model.id),
+      stockBatches:world.labModels?.stockBatches.children.length,
+      fallbackMeshes:world.furniture.children.length,
+    };
+  },idsToCheck),{message:'requested furniture belongs to the painted native scene',timeout:15000})
+    .toMatchObject({pixels:true,missing:[]});
 }
 const pair=async()=>{const[c,l]=await Promise.all([planConfig(),planLayout()]);return{config:c.config,layout:l.layout,configRev:c.rev,layoutRev:l.rev};};
 
@@ -119,10 +157,12 @@ async function assertProfile(host,rotation,profile='iso'){
 }
 
 async function chooseDecor(page,host,id){
-  const paths=plain(host,id);await expect(paths.first()).toBeVisible();
+  const paths=plain(host,id), hit=paths.and(host.locator('.dfurniturehit')).first();
+  const stroke=await hit.count()?hit:paths.first();
+  await expect(stroke).toBeVisible();
   // Use a painted SVG stroke, not the potentially empty centre of a furniture
   // bounding box. This is geometry of the declared public decor element.
-  const at=await paths.first().evaluate(element=>{
+  const at=await stroke.evaluate(element=>{
     const length=element.getTotalLength(),matrix=element.getScreenCTM(),root=element.getRootNode();
     if(!matrix||!length)throw Error('decor has no painted path');
     for(let i=0;i<40;i++){
@@ -174,7 +214,11 @@ for(const surface of ['panel','card'])test(`native 2.5D ${surface} uses all came
     await assertProfile(host,0);
     await enterEditor(host,'decor');await assertProfile(host,0,'flat');
     await expect(host.locator('canvas[data-hp-plan-3d]')).toHaveCount(0);
-    for(const id of ids){await expect(volume(host,id)).toHaveCount(0);await expect(plain(host,id).first()).toBeVisible();}
+    for(const id of ids){
+      await expect(volume(host,id)).toHaveCount(0);
+      await expect.poll(async()=>await catalogImage(host,id).isVisible()||await plain(host,id).first().isVisible(),
+        {message:'flat editor paints the furniture top view'}).toBe(true);
+    }
     await evidence(info,page,surface+'-editor-is-flat');
     await leaveEditor(host);await assertProfile(host,0);
     expect(await pair()).toEqual(before);
