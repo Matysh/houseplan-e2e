@@ -60,22 +60,23 @@ async function expectVolume(host, idsToCheck){
     const loaded=(input?.modelShapes??[]).filter(model=>input.modelAssets?.has(model.asset_id));
     const stockGeometry=id=>{
       const shape=stock.find(model=>model.id===id);
-      if(!shape || !input.modelAssets?.has(shape.asset_id))return false;
+      const asset=shape&&input.modelAssets?.get(shape.asset_id);
+      if(!asset)return false;
       const wrapper=world.labModels.group.children[loaded.indexOf(shape)];
       let drawn=false;
       wrapper?.traverseVisible(mesh=>{
         drawn||=mesh.isMesh && mesh.geometry.getAttribute('position')?.count>0;
       });
       if(drawn)return true;
-      // Closed stock meshes may be baked into a shared draw. Verify actual
-      // batch vertices in the named model's oriented physical placement.
-      const proxy=world.stockShadows.children[stock.indexOf(shape)];
-      if(!proxy)return false;
-      proxy.geometry.computeBoundingBox();
-      const box=proxy.geometry.boundingBox;
-      // These footprint proxies belong to the shadow pass, not the visible
-      // scene traversal. Their explicit transform is the local-to-world pose.
-      const inverse=proxy.matrixWorld.clone().compose(proxy.position,proxy.quaternion,proxy.scale).invert();
+      // Closed stock meshes can be baked into a shared draw. Check rendered
+      // batch vertices in the source model's bounds using its placed transform.
+      const model=wrapper?.children[0];
+      if(!model)return false;
+      const inverse=model.matrixWorld.clone().invert();
+      const [minX,minY,minZ]=asset.min;
+      const [sizeX,sizeY,sizeZ]=asset.size;
+      const epsilon=Math.max(sizeX,sizeY,sizeZ)*1e-4;
+      const maxX=minX+sizeX,maxY=minY+sizeY,maxZ=minZ+sizeZ;
       const vertex=renderer.viewport.painted.camera.position.clone();
       let contained=0;
       for(const batch of world.labModels.stockBatches.children){
@@ -83,7 +84,9 @@ async function expectVolume(host, idsToCheck){
         const points=batch.geometry.getAttribute('position');
         for(let i=0;i<points.count;i++){
           vertex.fromBufferAttribute(points,i).applyMatrix4(batch.matrixWorld).applyMatrix4(inverse);
-          if(box.distanceToPoint(vertex)<.01 && ++contained>=3)return true;
+          if(vertex.x>=minX-epsilon&&vertex.x<=maxX+epsilon
+            &&vertex.y>=minY-epsilon&&vertex.y<=maxY+epsilon
+            &&vertex.z>=minZ-epsilon&&vertex.z<=maxZ+epsilon&&++contained>=3)return true;
         }
       }
       return false;

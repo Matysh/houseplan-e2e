@@ -198,27 +198,38 @@ test('Shift rotation is absolute 45 degrees for all decor families and backdrop 
   const select=async()=>{if(kind==='backdrop')await useTool(host,'backdrop');else{await useTool(host,'select');await page.keyboard.press('Control+a');}await settle(host);};
   await select();
   const frame=host.locator(kind==='backdrop'?'.bdframe':'.dtframe').last(),handle=frame.locator('.dtrot');
-  await expect(handle).toBeVisible();
-  const insideStage=()=>handle.evaluate(node=>{
-   const h=node.getBoundingClientRect(),r=node.closest('.stage').getBoundingClientRect();
-   const left=Math.max(r.left,0)+20,top=Math.max(r.top,0)+20;
-   const right=Math.min(r.right,innerWidth)-20,bottom=Math.min(r.bottom,innerHeight)-20;
-   return h.width>0&&h.height>0&&h.left>=left&&h.top>=top&&h.right<=right&&h.bottom<=bottom;
+  const handleReceivesPointer=()=>handle.evaluate(node=>{
+   const handleBox=node.getBoundingClientRect(),stageBox=node.closest('.stage').getBoundingClientRect();
+   const left=Math.max(stageBox.left,0)+20,top=Math.max(stageBox.top,0)+20;
+   const right=Math.min(stageBox.right,innerWidth)-20,bottom=Math.min(stageBox.bottom,innerHeight)-20;
+   if(handleBox.width<=0||handleBox.height<=0||handleBox.left<left||handleBox.top<top
+     ||handleBox.right>right||handleBox.bottom>bottom)return false;
+   const x=handleBox.left+handleBox.width/2,y=handleBox.top+handleBox.height/2;
+   let hit=document.elementFromPoint(x,y);
+   while(hit?.shadowRoot){
+    const inner=hit.shadowRoot.elementFromPoint(x,y);
+    if(!inner||inner===hit)break;
+    hit=inner;
+   }
+   return node===hit;
   });
-  // A fixed wheel count can leave a large object and its rotation handle
-  // outside the clipped stage. Use real wheel input until the selected
-  // handle is reachable, and require each notch to change the live scale.
-  for(let z=0;z<24&&!await insideStage();z++){
-   const svg=stage(host),before=Number((await svg.getAttribute('viewBox')).trim().split(/[ ,]+/)[2]);
-   const box=await svg.boundingBox();
-   await page.mouse.move(box.x+box.width/2,box.y+box.height/2);await page.mouse.wheel(0,120);
-   await expect.poll(async()=>Number((await svg.getAttribute('viewBox')).trim().split(/[ ,]+/)[2]),
-    {timeout:3500,message:`${kind}: wheel expands the visible floor`}).toBeGreaterThan(before);
-   await settle(host);
+  async function ensureHandleReceivesPointer(){
+   await expect(handle).toBeVisible();
+   // After rotation or undo/redo the handle can move under the selection tray.
+   // Adjust the view with wheel input until the painted handle can be hit.
+   for(let z=0;z<24&&!await handleReceivesPointer();z++){
+    const svg=stage(host),before=Number((await svg.getAttribute('viewBox')).trim().split(/[ ,]+/)[2]);
+    const box=await svg.boundingBox();
+    await page.mouse.move(box.x+box.width/2,box.y+box.height/2);await page.mouse.wheel(0,120);
+    await expect.poll(async()=>Number((await svg.getAttribute('viewBox')).trim().split(/[ ,]+/)[2]),
+     {timeout:3500,message:`${kind}: wheel expands the visible floor`}).toBeGreaterThan(before);
+    await settle(host);
+   }
+   expect(await handleReceivesPointer(),`${kind}: rotation handle receives pointer input`).toBe(true);
   }
-  expect(await insideStage(),`${kind}: rotation handle is reachable on the editor stage`).toBe(true);
   const shown=()=>frame.evaluate(n=>Number(n.getAttribute('transform').match(/rotate\(([^ ,]+)/)[1]));
   const gesture=async(delta)=>{
+   await ensureHandleReceivesPointer();
    // #1405: rotate's pivot is in parent coordinates. The backdrop frame also
    // scales its paint units; applying its own CTM would scale that pivot twice.
    const start=await centreOf(handle),pivot=await frame.evaluate(n=>{
@@ -228,7 +239,7 @@ test('Shift rotation is absolute 45 degrees for all decor families and backdrop 
      if(Math.hypot(p.x-painted.x,p.y-painted.y)>.5)throw Error('Backdrop gesture pivot differs from its painted centre');}
     return{x:p.x,y:p.y};});
    const a=delta*Math.PI/180,v={x:start.x-pivot.x,y:start.y-pivot.y},end={x:pivot.x+v.x*Math.cos(a)-v.y*Math.sin(a),y:pivot.y+v.x*Math.sin(a)+v.y*Math.cos(a)};
-   await handle.hover();await expect(handle).toBeVisible();await page.mouse.move(start.x,start.y);await page.mouse.down();await page.mouse.move(end.x,end.y,{steps:8});
+   await handle.hover({timeout:5000});await expect(handle).toBeVisible();await page.mouse.move(start.x,start.y);await page.mouse.down();await page.mouse.move(end.x,end.y,{steps:8});
   };
   await gesture(12.3);if(['furniture','image'].includes(kind))await expect.poll(shown).not.toBe(17);else await expect.poll(shown).toBe(30);const normal=await shown();if(['furniture','image'].includes(kind))expect(normal%5).not.toBe(0);
   expect(await angle()).toBe(17);await page.keyboard.down('Shift');await expect.poll(shown).toBe(45);expect(await angle()).toBe(17);
