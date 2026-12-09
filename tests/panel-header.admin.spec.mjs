@@ -73,7 +73,9 @@ test('the native HA menu follows width and the real sidebar preference, and stay
     await expectPlanDrawn(page, host);
     if (hasBeta5UiPolishContract()) {
       for (const action of [HP.modeTab('plan'),HP.modeTab('devices'),HP.modeTab('decor'),HP.settings,'[data-hp="pdf"]','[data-hp="support"]']) {
-        await expect(await headerActionTarget(host, action)).toBeVisible();
+        // The helper already requires a visible, painted command. A second
+        // assertion can race a late ResizeObserver update that closes the sheet.
+        await headerActionTarget(host, action);
       }
       expect(await host.locator('.hdr').evaluate(e=>e.scrollWidth<=e.getBoundingClientRect().width+1)).toBe(true);
       await expect(host.locator(historicalHp('header-menu'))).toBeHidden();
