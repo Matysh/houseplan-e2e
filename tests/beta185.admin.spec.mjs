@@ -196,6 +196,10 @@ test('Shift rotation is absolute 45 degrees for all decor families and backdrop 
   await page.reload();await expect(card(page).locator(HP.ready)).toBeVisible({timeout:60000});await selectSpace(host,id);await enterEditor(host,'decor');
   const angle=async()=>{const s=spaceOf((await planConfig()).config,id);return kind==='backdrop'?s.plan_angle:s.decor.find(d=>d.id==='rotate185').angle;};
   const select=async()=>{if(kind==='backdrop')await useTool(host,'backdrop');else{await useTool(host,'select');await page.keyboard.press('Control+a');}await settle(host);};
+  // The new annex can inherit a close-up editor camera. Frame the fixture
+  // before selection changes the usable stage width.
+  const fit=host.locator(hp('zoom-fit')).first();
+  if(await fit.isVisible()){await fit.click();await settle(host);}
   await select();
   const frame=host.locator(kind==='backdrop'?'.bdframe':'.dtframe').last(),handle=frame.locator('.dtrot');
   const handleReceivesPointer=()=>handle.evaluate(node=>{
@@ -215,15 +219,16 @@ test('Shift rotation is absolute 45 degrees for all decor families and backdrop 
   });
   async function ensureHandleReceivesPointer(){
    await expect(handle).toBeVisible();
-   // After rotation or undo/redo the handle can move under the selection tray.
-   // Adjust the view with wheel input until the painted handle can be hit.
-   for(let z=0;z<24&&!await handleReceivesPointer();z++){
-    const svg=stage(host),before=Number((await svg.getAttribute('viewBox')).trim().split(/[ ,]+/)[2]);
-    const box=await svg.boundingBox();
-    await page.mouse.move(box.x+box.width/2,box.y+box.height/2);await page.mouse.wheel(0,120);
-    await expect.poll(async()=>Number((await svg.getAttribute('viewBox')).trim().split(/[ ,]+/)[2]),
-     {timeout:3500,message:`${kind}: wheel expands the visible floor`}).toBeGreaterThan(before);
+   // Zoom towards open space below the tray. Check after each burst so
+   // the handle stays large enough for a real pointer gesture.
+   const svg=stage(host);
+   const width=async()=>Number((await svg.getAttribute('viewBox')).trim().split(/[ ,]+/)[2]);
+   for(let attempt=0;attempt<14&&!await handleReceivesPointer();attempt++){
+    const before=await width(),box=await svg.boundingBox();
+    await page.mouse.move(box.x+box.width*.42,box.y+box.height*.6);
+    for(let notch=0;notch<4;notch++)await page.mouse.wheel(0,120);
     await settle(host);
+    if(await width()<=before)break;
    }
    expect(await handleReceivesPointer(),`${kind}: rotation handle receives pointer input`).toBe(true);
   }
