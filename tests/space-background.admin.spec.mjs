@@ -68,21 +68,23 @@ async function save(dialog) {
 const layer = host => host.locator('.hp-space-background-image');
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 function observeSignedImages(page) {
-  const images = new Map();
+  const images = new Set();
   page.on('response', response => {
     const url = new URL(response.url());
     if (url.origin !== new URL(HA_URL).origin || !url.searchParams.get('authSig') || !response.ok()
         || !/^\/api\/houseplan\/content\/assets\/_\/[a-f0-9]{64}\.(?:png|svg)$/.test(url.pathname)) return;
-    images.set(url.pathname, response.body().then(bytes => hash(bytes), () => null));
+    // Browser protocol response bodies may be empty on a cache hit. Observe
+    // signing here and verify the actual rendered source bytes separately.
+    images.add(url.pathname);
   });
   return images;
 }
 
 async function expectSignedImage(host, images, assetId, format, width) {
   const path = '/api/houseplan/content/assets/_/' + assetId + '.' + format;
-  await expect.poll(() => images.get(path) ?? null, {
-    message: 'HA served the exact asset over a successful signed same-origin request',
-  }).toEqual(assetId);
+  await expect.poll(() => images.has(path), {
+    message: 'the browser received a successful signed same-origin response for this asset',
+  }).toBe(true);
   await expect.poll(async () => {
     if (await layer(host).count() !== 1) return null;
     const rendered = await layer(host).evaluate(async (img, path) => {
@@ -92,7 +94,6 @@ async function expectSignedImage(host, images, assetId, format, width) {
       // Older versions paint the signed URL; newer versions paint the same
       // bytes from a per-tab blob. A visible placeholder cannot pass either path.
       if (url.protocol !== 'blob:' && (url.pathname !== path || !url.searchParams.get('authSig'))) return null;
-      if (url.protocol !== 'blob:') return { width: img.naturalWidth };
       try {
         const response = await fetch(url);
         if (!response.ok) return null;
@@ -102,7 +103,7 @@ async function expectSignedImage(host, images, assetId, format, width) {
       }
     }, path);
     if (!rendered) return null;
-    return { width: rendered.width, sha256: rendered.bytes ? hash(Buffer.from(rendered.bytes)) : await images.get(path) };
+    return { width: rendered.width, sha256: hash(Buffer.from(rendered.bytes)) };
   }, { message: 'the visible image contains the exact signed asset bytes' }).toEqual({ width, sha256: assetId });
 }
 
