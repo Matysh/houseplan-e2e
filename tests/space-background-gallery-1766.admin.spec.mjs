@@ -26,8 +26,11 @@ test('an animated background is served intact and reused on a second real space'
     await host.locator(hp('space-settings', { id: space })).first().click();
     const form = host.locator(HP.dialog('space'));
     await form.getByRole('button', { name: 'Background and lighting' }).click();
-    const mode = form.getByRole('combobox', { name: /Background image/i });
-    await mode.selectOption('single');
+    const mode = form.getByRole('button', { name: /^Background images:/ });
+    if (!(await mode.textContent()).includes('One image all day')) {
+      await mode.click();
+      await page.getByRole('option', { name: 'One image all day' }).click();
+    }
     if (index === 0) {
       await form.locator(hp('image-upload', { kind: 'space-background' })).setInputFiles({
         name: 'release-gallery.webp', mimeType: 'image/webp', buffer: bytes,
