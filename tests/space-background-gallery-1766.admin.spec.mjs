@@ -25,7 +25,7 @@ test('an animated background is served intact and reused on a second real space'
     const host = await openPlan(page, { space });
     await host.locator(hp('space-settings', { id: space })).first().click();
     const form = host.locator(HP.dialog('space'));
-    await form.getByRole('button', { name: /Light, Sun and Moon/i }).click();
+    await form.getByRole('button', { name: 'Background and lighting' }).click();
     const mode = form.getByRole('combobox', { name: /Background image/i });
     await mode.selectOption('single');
     if (index === 0) {
@@ -41,7 +41,6 @@ test('an animated background is served intact and reused on a second real space'
     await waitForConfig(config => stored(config, space) === asset,
       { message: 'the same animated asset is referenced in the real HA space' });
     const response = page.waitForResponse(imageURL);
-    await page.reload();
     await openPlan(page, { space });
     expect(await (await response).body()).toEqual(bytes);
   }

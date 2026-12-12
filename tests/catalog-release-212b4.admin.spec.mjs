@@ -6,7 +6,7 @@ import { requireHooks, installedRecord } from './lib/contract.mjs';
 import { accessToken } from './lib/ha-api.mjs';
 import { planConfig, spaceOf, waitForConfig, wsCall } from './lib/ha-ws.mjs';
 import { HP, hp } from './lib/hooks.mjs';
-import { clickFloor, enterEditor, openPlan, stage, useTool } from './lib/plan.mjs';
+import { enterEditor, openPlan, stage, useTool } from './lib/plan.mjs';
 import { restoreSeedAfterEach } from './lib/seed-guard.mjs';
 
 const minimum = 'v2.1.2-beta.4';
@@ -59,7 +59,7 @@ test('a recommended catalog ZIP installs through About and the monitor lands on 
     const before = await planConfig();
     const space = spaceOf(before.config, floor);
     space.decor = [
-      { kind: 'furniture', id: 'release-e2e-desk', symbol: 'desk', x: .30, y: .29, w: .26, h: .19, height_cm: 84, elevation_cm: 12 },
+      { kind: 'furniture', id: 'release-e2e-desk', symbol: 'desk', x: .30, y: .48, w: .26, h: .19, height_cm: 84, elevation_cm: 12 },
       { kind: 'furniture', id: 'release-e2e-computer', symbol: 'computer', x: .63, y: .26, w: .08, h: .10 },
     ];
     await wsCall({ type: 'houseplan/config/set', config: before.config, expected_rev: before.rev, scene_heights_api: 1 });
@@ -69,9 +69,14 @@ test('a recommended catalog ZIP installs through About and the monitor lands on 
     await useTool(ready, 'furniture');
     await ready.locator(hp('furniture-category', { id: 'computer' })).click();
     await ready.locator(hp('furniture-item', { id: 'computer_desktop' })).click();
-    const center = await stage(ready).evaluate(svg => svg.viewBox.baseVal.height);
+    const target = await stage(ready).evaluate(svg => {
+      const { x, y } = new DOMPoint(430, 575).matrixTransform(svg.getScreenCTM());
+      const hit = svg.getRootNode().elementFromPoint(x, y);
+      return { x, y, covered: !hit || !!hit.closest('button,input,aside,[role="dialog"],[role="toolbar"]') };
+    });
+    expect(target.covered, 'table center must not sit below a palette control').toBe(false);
     await page.keyboard.down('Shift');
-    try { await clickFloor(page, ready, 430, center * .385); }
+    try { await page.mouse.click(target.x, target.y); }
     finally { await page.keyboard.up('Shift'); }
     const monitor = config => spaceOf(config, floor)?.decor?.find(item => item.symbol === 'computer_desktop');
     const changed = await waitForConfig(config => monitor(config)?.elevation_cm === 96,
