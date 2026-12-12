@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { PNG } from 'pngjs';
+import { createHash } from 'node:crypto';
 import { HA_URL, USERS } from '../scripts/users.mjs';
 import { accessToken, getState } from './lib/ha-api.mjs';
 import { requireHooks } from './lib/contract.mjs';
@@ -65,28 +66,52 @@ async function save(dialog) {
 }
 
 const layer = host => host.locator('.hp-space-background-image');
-async function expectSignedImage(host, assetId, format, width) {
+const hash = bytes => createHash('sha256').update(bytes).digest('hex');
+function observeSignedImages(page) {
+  const images = new Set();
+  page.on('response', response => {
+    const url = new URL(response.url());
+    if (url.origin !== new URL(HA_URL).origin || !url.searchParams.get('authSig') || !response.ok()
+        || !/^\/api\/houseplan\/content\/assets\/_\/[a-f0-9]{64}\.(?:png|svg)$/.test(url.pathname)) return;
+    // Browser protocol response bodies may be empty on a cache hit. Observe
+    // signing here and verify the actual rendered source bytes separately.
+    images.add(url.pathname);
+  });
+  return images;
+}
+
+async function expectSignedImage(host, images, assetId, format, width) {
+  const path = '/api/houseplan/content/assets/_/' + assetId + '.' + format;
+  await expect.poll(() => images.has(path), {
+    message: 'the browser received a successful signed same-origin response for this asset',
+  }).toBe(true);
   await expect.poll(async () => {
     if (await layer(host).count() !== 1) return null;
-    return layer(host).evaluate(img => {
+    const rendered = await layer(host).evaluate(async (img, path) => {
       const url = new URL(img.currentSrc || img.src);
-      return {
-        sameOrigin: url.origin === location.origin,
-        path: url.pathname,
-        signed: !!url.searchParams.get('authSig'),
-        width: img.complete && img.checkVisibility({ visibilityProperty: true }) ? img.naturalWidth : 0,
-      };
-    });
-  }, { message: 'the read-only surface painted the signed asset from HA' }).toEqual({
-    sameOrigin: true, path: '/api/houseplan/content/assets/_/' + assetId + '.' + format,
-    signed: true, width,
-  });
+      if (!img.complete || !img.naturalWidth || !img.checkVisibility({ visibilityProperty: true })
+          || url.origin !== location.origin) return null;
+      // Older versions paint the signed URL; newer versions paint the same
+      // bytes from a per-tab blob. A visible placeholder cannot pass either path.
+      if (url.protocol !== 'blob:' && (url.pathname !== path || !url.searchParams.get('authSig'))) return null;
+      try {
+        const response = await fetch(url);
+        if (!response.ok) return null;
+        return { width: img.naturalWidth, bytes: Array.from(new Uint8Array(await response.arrayBuffer())) };
+      } catch {
+        return null;
+      }
+    }, path);
+    if (!rendered) return null;
+    return { width: rendered.width, sha256: hash(Buffer.from(rendered.bytes)) };
+  }, { message: 'the visible image contains the exact signed asset bytes' }).toEqual({ width, sha256: assetId });
 }
 
 const assets = async () => (await wsCall({ type: 'houseplan/assets/list' })).assets;
 const background = async () => spaceOf((await planConfig()).config, space).settings?.background_images;
 
 test('space backgrounds upload in the editor and load as signed images in read-only HA', async ({ browser, page }) => {
+  const adminImages = observeSignedImages(page);
   const sun = await getState('sun.sun');
   existingAssets = new Set((await assets()).map(asset => asset.asset_id));
   const dashboard = await wsCall({ type: 'lovelace/dashboards/create', url_path: dashboardPath,
@@ -105,7 +130,7 @@ test('space backgrounds upload in the editor and load as signed images in read-o
     await save(dialog);
     await expect.poll(background).toMatchObject({ mode: 'single', all: expect.stringMatching(/^[a-f0-9]{64}$/) });
     const all = (await background()).all;
-    await expectSignedImage(host, all, 'png', 20);
+    await expectSignedImage(host, adminImages, all, 'png', 20);
 
     ({ dialog, mode } = await editBackground(host));
     await mode.selectOption('phases');
@@ -121,6 +146,7 @@ test('space backgrounds upload in the editor and load as signed images in read-o
     try {
       const panel = await reader.newPage();
       const staticPage = await reader.newPage();
+      const panelImages = observeSignedImages(panel), staticImages = observeSignedImages(staticPage);
       await panel.goto('/houseplan');
       const readerCard = card(panel);
       await expectPlanDrawn(panel, readerCard);
@@ -131,14 +157,14 @@ test('space backgrounds upload in the editor and load as signed images in read-o
       const staticCard = staticPage.locator('houseplan-space-card');
       await expect(staticCard.locator('ha-card').first()).toBeVisible();
       await setDay();
-      await Promise.all([expectSignedImage(readerCard, saved.day, 'png', 20),
-        expectSignedImage(staticCard, saved.day, 'png', 20)]);
+      await Promise.all([expectSignedImage(readerCard, panelImages, saved.day, 'png', 20),
+        expectSignedImage(staticCard, staticImages, saved.day, 'png', 20)]);
 
       await Promise.all([panel.setViewportSize({ width: 390, height: 844 }),
         staticPage.setViewportSize({ width: 390, height: 844 })]);
       await setSun('below_horizon', { ...sun.attributes, elevation: -2, azimuth: 265, rising: false });
-      await Promise.all([expectSignedImage(readerCard, saved.dusk, 'svg', 24),
-        expectSignedImage(staticCard, saved.dusk, 'svg', 24)]);
+      await Promise.all([expectSignedImage(readerCard, panelImages, saved.dusk, 'svg', 24),
+        expectSignedImage(staticCard, staticImages, saved.dusk, 'svg', 24)]);
 
       await setSun('below_horizon', { ...sun.attributes, elevation: -20, azimuth: 300, rising: false });
       for (const surface of [readerCard, staticCard]) {
@@ -156,10 +182,11 @@ test('space backgrounds upload in the editor and load as signed images in read-o
     await dialog.locator('.hpf-footer').locator(HP.dialogCancel).click();
     await host.locator(HP.dialog('confirm')).locator(HP.dialogConfirm).click();
     await expect(dialog).toHaveCount(0);
+    adminImages.clear();
     await page.reload();
     await expectPlanDrawn(page, card(page));
     await setDay();
-    await expectSignedImage(card(page), saved.day, 'png', 20);
+    await expectSignedImage(card(page), adminImages, saved.day, 'png', 20);
     expect(await background()).toEqual(saved);
     expect((await assets()).map(asset => asset.asset_id).sort()).toEqual(assetsBeforeCancel);
   } finally {
