@@ -19,7 +19,8 @@ const asset = createHash('sha256').update(bytes).digest('hex');
 const stored = (config, space) => spaceOf(config, space)?.settings?.background_images?.all;
 
 test('an animated background is served intact and reused on a second real space', async ({ page }) => {
-  const imageURL = response => response.ok() && response.url().includes('/api/houseplan/content/assets/')
+  const imageURL = response => response.ok() && response.request().method() === 'GET'
+    && response.url().includes('/api/houseplan/content/assets/')
     && response.url().includes(asset);
   for (const [index, space] of ['f1', 'f2'].entries()) {
     const host = await openPlan(page, { space });
@@ -45,6 +46,10 @@ test('an animated background is served intact and reused on a second real space'
       { message: 'the same animated asset is referenced in the real HA space' });
     const response = page.waitForResponse(imageURL);
     await openPlan(page, { space });
-    expect(await (await response).body()).toEqual(bytes);
+    // CDP may expose no body for a browser cache hit. Use the URL the UI
+    // actually signed and requested to make a separate unconditional GET.
+    const storedFile = await fetch((await response).url(), { cache: 'no-store' });
+    expect(storedFile.ok).toBe(true);
+    expect(Buffer.from(await storedFile.arrayBuffer())).toEqual(bytes);
   }
 });
