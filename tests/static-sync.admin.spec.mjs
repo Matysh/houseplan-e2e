@@ -5,7 +5,7 @@ import { requireHooks } from './lib/contract.mjs';
 import { hp } from './lib/hooks.mjs';
 import { card, expectPlanDrawn, evidence } from './lib/ha-page.mjs';
 import { enterEditor, centreOf, dragClient, toFloor, toClient, snap, settle, selectSpace } from './lib/plan.mjs';
-import { planConfig, planLayout, wsCall, snapshotPlan, restorePlan, waitForLayout } from './lib/ha-ws.mjs';
+import { coordinateWriteFields, planConfig, planLayout, wsCall, snapshotPlan, restorePlan, waitForLayout } from './lib/ha-ws.mjs';
 import { staticSyncWire, createStaticDashboard, firePlanEvent, handoffStaticConnection, ownStaticHosts, supportsStaticSync } from './lib/static-sync.mjs';
 
 requireHooks(test, 'device', 'room', 'mode-tab', 'stage@data-grid-step', 'device-history', 'tool');
@@ -103,7 +103,7 @@ async function writePosition(id = SOURCE, offset = .02) {
   const position = { ...old,
     x: Number((old.x + offset).toFixed(3)), y: Number((old.y + offset / 2).toFixed(3)) };
   const ack = await wsCall({ type: 'houseplan/layout/set', expected_rev: layout.rev,
-    expected_config_rev: config.rev, layout: { ...layout.layout, [id]: position } });
+    expected_config_rev: config.rev, layout: { ...layout.layout, [id]: position }, ...coordinateWriteFields(config) });
   expect(Number.isSafeInteger(ack.rev)).toBe(true);
   expect(ack.rev).toBeGreaterThan(layout.rev);
   expect((await planLayout()).layout[id]).toEqual(position);
@@ -189,7 +189,7 @@ test('new configuration refreshes config and advertised capabilities, while layo
   const config = structuredClone(current.config);
   config.spaces.find(s => s.id === 'f1').title = title;
   wire.reset();
-  await wsCall({ type: 'houseplan/config/set', expected_rev: current.rev, config });
+  await wsCall({ type: 'houseplan/config/set', expected_rev: current.rev, config, ...coordinateWriteFields(current) });
   for (const host of await statics(page).all()) await expect(host.getByText(title, { exact: true })).toBeVisible();
   await wire.settle(page);
   expect(wire.counts()).toEqual({ config: 1, layout: 0 });
@@ -219,7 +219,7 @@ test('a real virtual-light event paints immediately and survives a layout-only r
   const virtual = next.markers.find(m => m.id === VIRTUAL);
   expect(virtual?.binding).toBe('virtual');
   Object.assign(virtual, { is_light: true, tap_action: 'toggle', icon: 'mdi:lightbulb' });
-  await wsCall({ type: 'houseplan/config/set', expected_rev: config.rev, config: next });
+  await wsCall({ type: 'houseplan/config/set', expected_rev: config.rev, config: next, ...coordinateWriteFields(config) });
   const wire = await staticSyncWire(page);
   await openPair(page, wire);
   wire.reset();
@@ -257,7 +257,7 @@ test('held old reads cannot replace newer events, and a real connection handoff 
     const oldConfig = await planConfig(), newer = structuredClone(oldConfig.config);
     const raceTitle = `${newer.spaces.find(s => s.id === 'f1').title} race1112`;
     newer.spaces.find(s => s.id === 'f1').title = raceTitle;
-    const configAck = await wsCall({ type: 'houseplan/config/set', expected_rev: oldConfig.rev, config: newer });
+    const configAck = await wsCall({ type: 'houseplan/config/set', expected_rev: oldConfig.rev, config: newer, ...coordinateWriteFields(oldConfig) });
     const raced = await writePosition();
     await expect.poll(() => wire.events.some(e => e.type === 'houseplan_config_updated' && e.rev === configAck.rev)).toBe(true);
     await expect.poll(() => wire.events.some(e => e.type === 'houseplan_layout_updated' && e.rev === raced.rev)).toBe(true);

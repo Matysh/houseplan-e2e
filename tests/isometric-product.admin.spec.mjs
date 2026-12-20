@@ -7,7 +7,7 @@ import {HA_URL} from '../scripts/users.mjs';
 import {compareTags} from '../scripts/tags.mjs';
 import {installedRecord,requireHooks} from './lib/contract.mjs';
 import {card,evidence,expectPlanDrawn} from './lib/ha-page.mjs';
-import {importDocument,planConfig,planLayout,snapshotPlan,spaceOf,waitForConfig,wsCall} from './lib/ha-ws.mjs';
+import {coordinateWriteFields,importDocument,planConfig,planLayout,snapshotPlan,spaceOf,waitForConfig,wsCall} from './lib/ha-ws.mjs';
 import {HP,hp} from './lib/hooks.mjs';
 import {headerActionTarget} from './lib/header-actions.mjs';
 import {enterEditor,field,leaveEditor,openPlan,selectSpace,settle,stage} from './lib/plan.mjs';
@@ -119,11 +119,16 @@ async function installFurniture(symbol='desk',legacyPair=false){
     Object.assign(desk,{workstation:'mounted',workstation_tower_id:PC});
     Object.assign(pc,{workstation:'tower',x:pc.x+pc.w*.75,w:pc.w/4});
   }
-  floor.decor=[...(floor.decor||[]),desk,pc,
-    {id:SOFA,kind:'furniture',symbol:'sofa',x:.52,y:.29,w:.16,h:.09,color:'#627783',opacity:1,width_cm:1}];
+  const sofa={id:SOFA,kind:'furniture',symbol:'sofa',x:.52,y:.29,w:.16,h:.09,color:'#627783',opacity:1,width_cm:1};
+  // The added shapes were authored on a 5 cm grid. Preserve the physical
+  // fixture in the space's actual coordinate system, not its raw numbers.
+  const scale=5/(floor.coordinate_version===1?1:(floor.cell_cm??5));
+  for(const item of [desk,pc,sofa])for(const key of ['x','y','w','h'])item[key]*=scale;
+  floor.decor=[...(floor.decor||[]),desk,pc,sofa];
   floor.settings={...floor.settings,show_borders:true};
   config.settings={...config.settings,volumetric_view:false};
   await wsCall({type:'houseplan/config/set',config,expected_rev:current.rev,furniture_workstation_api:1,
+    ...coordinateWriteFields(current),
     ...(current.opening_features_api===1?{opening_features_api:1}:{})});
   return waitForConfig(c=>!!object(c,SOFA)&&object(c,DESK)?.symbol===symbol);
 }

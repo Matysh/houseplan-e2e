@@ -14,7 +14,13 @@ requireHooks(test,'wall-node@data-node','wall-node-layer','stage','action','zoom
 restoreSeedAfterEach(test);
 test.beforeEach(async()=>test.skip((await planConfig()).wall_node_merge_api!==1,'requires node merge capability; skip is not evidence'));
 const point=p=>p[0]==='l'?[Number(p[1])/240,Number(p[2])/240]:[Number(p[1])/Number(p[2]),Number(p[3])/Number(p[4])];
-const node=(config,p)=>{const n=config.spaces[0].plan_graph.nodes.find(n=>point(n.p).every((v,i)=>Math.abs(v-p[i])<1e-10));expect(n).toBeTruthy();return n;};
+// All three archived node fixtures have 5 cm cells. Match their same physical
+// endpoint after native import migrated the stored coordinates to v1.
+const scaleOf=config=>config.spaces[0].coordinate_version===1?5:1;
+const node=(config,p)=>{const scale=scaleOf(config);
+  const n=config.spaces[0].plan_graph.nodes.find(n=>point(n.p).every((v,i)=>Math.abs(v-p[i]*scale)<1e-10));
+  expect(n).toBeTruthy();return n;};
+const wire=(p,scale)=>['l',...p.map(value=>String(Math.round(value*240*scale)))];
 const handle=(host,id)=>host.locator(hp('wall-node',{'data-node':id}));
 async function frameNodes(host){
   const nodes=host.locator(hp('wall-node'));
@@ -30,10 +36,10 @@ async function frameNodes(host){
   throw Error('fixture nodes did not fit the visible stage through native zoom controls');
 }
 
-async function drag(page,host,source,target,{offset=0,merge=false}={}){
+async function drag(page,host,source,target,{offset=0,merge=false,scale=1}={}){
   await expect(handle(host,source).first()).toBeInViewport({ratio:1});
   if(typeof target==='string')await expect(handle(host,target).first()).toBeInViewport({ratio:1});
-  const from=await centreOf(handle(host,source).first()),to=typeof target==='string'?await centreOf(handle(host,target).first()):await toClient(host,target[0]*1000,target[1]*1000);
+  const from=await centreOf(handle(host,source).first()),to=typeof target==='string'?await centreOf(handle(host,target).first()):await toClient(host,target[0]*scale*1000,target[1]*scale*1000);
   await page.mouse.move(from.x,from.y);await page.mouse.down();await page.mouse.move(to.x+offset,to.y,{steps:8});
   if(merge)await expect.poll(async()=>{const box=await handle(host,source).last().boundingBox();return box?Math.hypot(box.x+box.width/2-to.x,box.y+box.height/2-to.y):Infinity;}).toBeLessThan(1);
   await page.mouse.up();
@@ -52,16 +58,17 @@ async function reload(page){await page.reload();const host=card(page);await expe
 test('ordinary node save and independent merge wait for real ACK and retain exact history across spaces',async({page})=>{
   const hold=await holdConfigReply(page);let host=await installFixture(page,'node-save-independent');await frameNodes(host);await useTool(host,'select');
   const before=(await planConfig()).config,source=node(before,[.2,.2]).id,target=node(before,[.5,.5]).id,hidden=structuredClone(before.spaces[1]);
+  const scale=scaleOf(before);
   try{
-    const reply=await pending(page,host,hold,source,[.25,.3]);expect(reply.reply.success).toBe(true);hold.release();
-    const ordinary=await waitForConfig(c=>c.spaces[0].plan_graph.nodes.some(n=>n.id===source&&equal(n.p,['l','60','72'])));
+    const reply=await pending(page,host,hold,source,[.25,.3],{scale});expect(reply.reply.success).toBe(true);hold.release();
+    const ordinary=await waitForConfig(c=>c.spaces[0].plan_graph.nodes.some(n=>n.id===source&&equal(n.p,wire([.25,.3],scale))));
     await expect(action(host,'geometry-undo')).toBeEnabled();expect(ordinary.spaces[1]).toEqual(hidden);
     await history(host,'undo');await waitForConfig(c=>equal(c,before));
     await history(host,'redo');await waitForConfig(c=>equal(c,ordinary));
     await history(host,'undo');await waitForConfig(c=>equal(c,before));
     const mergedReply=await pending(page,host,hold,source,target,{offset:8,merge:true});expect(mergedReply.reply.success).toBe(true);hold.release();
     const merged=await waitForConfig(c=>!c.spaces[0].plan_graph.nodes.some(n=>n.id===source));
-    expect(merged.spaces[0].plan_graph.nodes.find(n=>n.id===target).p).toEqual(['l','120','120']);
+    expect(merged.spaces[0].plan_graph.nodes.find(n=>n.id===target).p).toEqual(wire([.5,.5],scale));
     expect(merged.spaces[0].plan_graph.edges.filter(e=>e.from===target||e.to===target)).toHaveLength(2);
     expect(merged.spaces[1]).toEqual(hidden);
     await history(host,'undo');await waitForConfig(c=>equal(c,before));

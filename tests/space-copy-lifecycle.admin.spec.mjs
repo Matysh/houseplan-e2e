@@ -3,9 +3,10 @@ import { test, expect } from '@playwright/test';
 import { compareTags } from '../scripts/tags.mjs';
 import { installedRecord, requireHooks } from './lib/contract.mjs';
 import { card, evidence, expectPlanDrawn, stageOf } from './lib/ha-page.mjs';
-import { planConfig, planLayout, spaceOf, waitForConfig, wsCall } from './lib/ha-ws.mjs';
+import { coordinateWriteFields, planConfig, planLayout, spaceOf, waitForConfig, wsCall } from './lib/ha-ws.mjs';
 import { HP, hp } from './lib/hooks.mjs';
-import { clickFloor, enterEditor, field, leaveEditor, openPlan, selectSpace, snap, useTool } from './lib/plan.mjs';
+import { clickFloor, enterEditor, field, gridStep, leaveEditor, openPlan, selectSpace, stage, useTool } from './lib/plan.mjs';
+import { visiblePlanSegment } from './lib/visible-plan-target.mjs';
 import { profileWire, attachProfileReceipt } from './lib/panel-profiles.mjs';
 import { restoreSeedAfterEach } from './lib/seed-guard.mjs';
 
@@ -56,6 +57,7 @@ test('space-copy furniture and decor choices persist all four combinations witho
   // explicitly rather than inheriting the host default renderer.
   const start = await planConfig();
   await wsCall({type:'houseplan/config/set',expected_rev:start.rev,
+    ...coordinateWriteFields(start),
     config:{...start.config,settings:{...start.config.settings,volumetric_view:false}},
     opening_features_api:1,furniture_workstation_api:1});
   const wire = await profileWire(page);
@@ -65,21 +67,20 @@ test('space-copy furniture and decor choices persist all four combinations witho
   await useTool(host, 'furniture');
   await host.locator(hp('furniture-category', { id: 'sofa' })).first().click();
   await host.locator(hp('furniture-item', { id: 'sofa' })).first().click();
-  let at = await snap(host, 720, 560);
-  await clickFloor(page, host, at.x, at.y);
+  const targets=await stage(host).evaluate(visiblePlanSegment,{
+    step:await gridStep(host),pixels:80,pattern:[[[0,0],[1,0]],[[.5,.75],[1,.75]],[[0,1.5],[1,1.5]]],
+  });
+  const clickAt=point=>clickFloor(page,host,point.x,point.y);
+  await clickAt(targets.segments[0].a);
   await waitForConfig(c => (spaceOf(c, sourceId).decor || []).some(d => d.kind === 'furniture'), { message: 'source furniture stored' });
   await useTool(host, 'image');
   await host.locator(hp('image-upload', { kind: 'decor' })).setInputFiles(new URL('../fixtures/images/e2e-tile.png', import.meta.url).pathname);
   await expect(host.locator(HP.action('image-palette-select')).first()).toBeVisible();
-  at = await snap(host, 700, 470);
-  await clickFloor(page, host, at.x, at.y);
+  await clickAt(targets.segments[1].a);
   await waitForConfig(c => (spaceOf(c, sourceId).decor || []).some(d => d.kind === 'image'), { message: 'source uploaded image stored' });
   await useTool(host, 'shapes');
   await useTool(host, 'line');
-  for (const xy of [[620, 650], [700, 650]]) {
-    at = await snap(host, ...xy);
-    await clickFloor(page, host, at.x, at.y);
-  }
+  for (const point of [targets.segments[2].a,targets.segments[2].b]) await clickAt(point);
   await page.keyboard.press('Escape');
   await waitForConfig(c => (spaceOf(c, sourceId).decor || []).some(d => d.kind === 'line'), { message: 'source line stored' });
   await leaveEditor(host);

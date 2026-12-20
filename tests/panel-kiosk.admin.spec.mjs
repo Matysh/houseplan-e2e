@@ -1,5 +1,5 @@
 import {test,expect} from '@playwright/test';
-import {planConfig,planLayout,wsCall} from './lib/ha-ws.mjs';
+import {coordinateWriteFields,planConfig,planLayout,wsCall} from './lib/ha-ws.mjs';
 import {evidence,expectPlanDrawn,spaceEntries} from './lib/ha-page.mjs';
 import {HP,hp} from './lib/hooks.mjs';
 import {enterEditor,field,selectSpace} from './lib/plan.mjs';
@@ -47,7 +47,23 @@ test('1103-4 malformed positions show all floors; fixed position resists hash an
 test('1103-5 SPA, Back/Forward and foreign query preserve the mounted card, camera and actual IO',async({page})=>{
   const config=await orderedFixture(),io=observeApplicationIo(page);
   await openKiosk(page,'/houseplan/kiosk/2',config.spaces[1]);const host=card(page),node=await host.elementHandle();
-  await stage(host).hover();await page.mouse.wheel(0,-200);await settle(host);const beforeCamera=await camera(host),before=io.snapshot();
+  const initialCamera=await camera(host);
+  // The public stage can be a coordinate-only SVG under the interactive
+  // surface; wheel at an actual unobstructed canvas point.
+  const at=await stage(host).evaluate(svg=>{
+    const box=svg.getBoundingClientRect(),root=svg.getRootNode();
+    const left=Math.max(0,box.left),right=Math.min(innerWidth,box.right);
+    const top=Math.max(0,box.top),bottom=Math.min(innerHeight,box.bottom);
+    for(const fy of [.5,.35,.65])for(const fx of [.5,.35,.65]){
+      const x=left+(right-left)*fx,y=top+(bottom-top)*fy;
+      const hit=root.elementFromPoint(x,y);
+      if(hit?.closest('.stage')&&!hit.closest('button,input,aside,[role="dialog"],[data-hp="device"]'))return{x,y};
+    }
+    throw Error('No visible kiosk canvas point for the native wheel');
+  });
+  await page.mouse.move(at.x,at.y);await page.mouse.wheel(0,-200);await settle(host);
+  const beforeCamera=await camera(host),before=io.snapshot();
+  expect(beforeCamera,'the native kiosk wheel changed the camera').not.toEqual(initialCamera);
   await navigateInApp(page,'/houseplan/kiosk/2?foreign=a%2Fb');await settle(host);
   expect(await camera(host)).toEqual(beforeCamera);expect(io.snapshot()).toEqual(before);expect(await node.evaluate(el=>el.isConnected)).toBe(true);
   await navigateInApp(page,'/houseplan?hpkiosk=1&hpspace=2');await expectFloor(host,config.spaces[1]);
@@ -122,7 +138,8 @@ test('1103-8 add/remove changes an out-of-range URL between all floors and a rea
     c.markers.push({id:'e2e-kiosk-floor-witness',binding:'virtual',space:space.id,name:'Added floor witness',icon:'mdi:home'});
   });
   const layout=await planLayout(),room=added.spaces.at(-1).rooms[0],point=room.poly.reduce((p,q)=>[p[0]+q[0]/room.poly.length,p[1]+q[1]/room.poly.length],[0,0]);
-  await wsCall({type:'houseplan/layout/set',expected_rev:layout.rev,layout:{...layout.layout,'e2e-kiosk-floor-witness':{s:'e2e-kiosk-added',x:point[0],y:point[1]}}});
+  await wsCall({type:'houseplan/layout/set',expected_rev:layout.rev,...coordinateWriteFields(await planConfig()),
+    layout:{...layout.layout,'e2e-kiosk-floor-witness':{s:'e2e-kiosk-added',x:point[0],y:point[1]}}});
   await expect(card(page).locator(hp('device',{id:'e2e-kiosk-floor-witness'}))).toBeVisible();
   await swipe(page,card(page));await expect(card(page).locator(hp('device',{id:'e2e-kiosk-floor-witness'}))).toBeVisible();
   await writeConfig(c=>{c.spaces=c.spaces.filter(s=>s.id!=='e2e-kiosk-added');c.markers=c.markers.filter(m=>m.id!=='e2e-kiosk-floor-witness');});

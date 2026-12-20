@@ -5,7 +5,7 @@
 import { test, expect } from '@playwright/test';
 import { requireHooks } from './lib/contract.mjs';
 import { card, evidence, expectPlanDrawn, spaceEntry } from './lib/ha-page.mjs';
-import { planConfig, spaceOf, waitForConfig, wsCall } from './lib/ha-ws.mjs';
+import { coordinateWriteFields, planConfig, spaceOf, waitForConfig, wsCall } from './lib/ha-ws.mjs';
 import { hasSingleBorderFocus, tabTo, oneBorder } from './lib/button-focus.mjs';
 import { headerActionTarget } from './lib/header-actions.mjs';
 import { HP, hp } from './lib/hooks.mjs';
@@ -158,6 +158,7 @@ test('#1428 real settings chips and compass retain one native Tab border',async(
   marker.pdfs=[{name:'E2E guide.pdf',url:'/local/houseplan/files/e2e-guide.pdf'}];
   spaceOf(config,GROUND).settings={...spaceOf(config,GROUND).settings,north_deg:0};
   await wsCall({type:'houseplan/config/set',config,expected_rev:before.rev,
+    ...coordinateWriteFields(before),
     ...(before.opening_features_api===1?{opening_features_api:1}:{})});
   await page.setViewportSize({width:1800,height:1000});
   const host=await openPlan(page,{space:GROUND});

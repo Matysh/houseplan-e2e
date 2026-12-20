@@ -7,7 +7,7 @@ import {HA_URL, USERS} from '../scripts/users.mjs';
 import {card, expectPlanDrawn} from './lib/ha-page.mjs';
 import {HP} from './lib/hooks.mjs';
 import {accessToken, getState} from './lib/ha-api.mjs';
-import {importDocument, planConfig, planLayout, snapshotPlan, wsCall} from './lib/ha-ws.mjs';
+import {coordinateWriteFields, importDocument, planConfig, planLayout, snapshotPlan, wsCall} from './lib/ha-ws.mjs';
 import {restoreSeedAfterEach} from './lib/seed-guard.mjs';
 import {screenDefaults, viewDefaults} from './lib/profile-fixtures.mjs';
 import {installedRecord} from './lib/contract.mjs';
@@ -96,10 +96,11 @@ async function setHouse(projection, rotation, profile, centered = profile, stati
     config.settings.external_screens = {version:3,next_id:screenId+1,screens:[...previous.screens,row]};
   }
   await wsCall({type:'houseplan/config/set',config,expected_rev:current.rev,
+    ...coordinateWriteFields(current),
     opening_features_api:1,furniture_workstation_api:1});
   if(staticWitness && projection === 'iso'){
     const {layout,rev}=await planLayout();
-    await wsCall({type:'houseplan/layout/set',expected_rev:rev,
+    await wsCall({type:'houseplan/layout/set',expected_rev:rev,...coordinateWriteFields(current),
       layout:Object.fromEntries(Object.entries(layout).filter(([,pos])=>pos.s!==floor.id))});
   }
   return screenId;
@@ -418,7 +419,8 @@ test('#1522 a delayed 2.5D packet cannot show after a value badge changes footpr
   const marker=config.markers.find(m=>m.id==='lg_sensor.ground_floor_temperature');
   marker.value_badge={enabled:true,position:'bottom',source:{kind:'entity_state',entity_id:entity}};
   config.settings.volumetric_view=true;
-  await wsCall({type:'houseplan/config/set',config,expected_rev:c.rev,opening_features_api:1,furniture_workstation_api:1});
+  await wsCall({type:'houseplan/config/set',config,expected_rev:c.rev,opening_features_api:1,furniture_workstation_api:1,
+    ...coordinateWriteFields(c)});
   const options={storageState:authOnly(),baseURL:HA_URL,viewport,reducedMotion:'reduce'};
   let warm, cold;
   try {
