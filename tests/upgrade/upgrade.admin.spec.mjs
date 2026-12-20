@@ -14,6 +14,13 @@ const resourceVersions = (page) => page.evaluate(async () => {
   const resources = await hass.callWS({ type: 'lovelace/resources' });
   return resources.map((r) => r.url).filter((u) => u.includes('houseplan'));
 });
+const edges = poly => poly.map((point, i) => [point, poly[(i + 1) % poly.length]]);
+const area = poly => Math.abs(edges(poly).reduce((sum, [[x, y], [u, v]]) => sum + x*v - y*u, 0) / 2);
+const liesOnBoundary = ([x, y], poly) => edges(poly).some(([[a, b], [c, d]]) => {
+  const dx = c-a, dy = d-b, len2 = dx*dx + dy*dy;
+  const t = len2 ? Math.min(1, Math.max(0, ((x-a)*dx+(y-b)*dy)/len2)) : 0;
+  return Math.hypot(x-a-t*dx, y-b-t*dy) < 1e-8;
+});
 
 test('an open browser follows an integration update after the HA restart', async ({ page }, testInfo) => {
   test.setTimeout(420_000);
@@ -66,9 +73,13 @@ test('an open browser follows an integration update after the HA restart', async
       const factor = factors.get(old.id);
       for (const room of old.rooms || []) {
         const next = current.rooms.find(entry => entry.id === room.id);
-        expect(next?.poly).toHaveLength(room.poly.length);
-        for (const [i, point] of room.poly.entries())
-          point.forEach((value, j) => expect(next.poly[i][j]).toBeCloseTo(value * factor, 8));
+        expect(next?.poly?.length).toBeGreaterThanOrEqual(3);
+        const physical = room.poly.map(point => point.map(value => value * factor));
+        // The current graph may split shared edges into more atoms. Require
+        // the same actual boundary in both directions, not the same vertex list.
+        expect(next.poly.every(point => liesOnBoundary(point, physical))).toBe(true);
+        expect(physical.every(point => liesOnBoundary(point, next.poly))).toBe(true);
+        expect(area(next.poly)).toBeCloseTo(area(physical), 8);
       }
     }
     let positionsChecked = 0;
