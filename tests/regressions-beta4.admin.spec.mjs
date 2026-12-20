@@ -51,17 +51,19 @@ test('#1263 one Escape cancels a contacted device drag before up, then native hi
 test('#1278 #1267 opening Escape is inert; own-wall centre snap with Shift survives ACK and reload',async({page},info)=>{
  test.setTimeout(150000);const writes=watchWrites(page),host=await installFixture(page,'opening');await useTool(host,'select');
  const before=await pair(),count=writes.length,space=before.config.spaces[0],opening=space.openings[0];
+ const scale=importedFixtureScale('opening',space);
  expect(opening.host?.kind).toBe('wall');expect(space.wall_segments.find(w=>w.id===opening.host.id).cm).toBe(15);
- const start=await toClient(host,opening.x*1000,opening.y*1000),end=await toClient(host,400,100);
+ const start=await toClient(host,opening.x*1000,opening.y*1000),end=await toClient(host,400*scale,100*scale);
  await page.mouse.move(start.x,start.y);await page.mouse.down();await page.mouse.move(end.x,end.y,{steps:8});
  await expect(host.locator(hp('properties-panel')).first()).toBeVisible();
  await page.keyboard.press('Escape');await settle(host);expect(await pair()).toEqual(before);expect(writes).toHaveLength(count);
  await page.mouse.up();await settle(host);expect(await pair()).toEqual(before);expect(writes).toHaveLength(count);
  // Properties may refit the real HA viewport after the first selection.
  // Both ends of the next native gesture use its current SVG matrix.
- const restart=await toClient(host,opening.x*1000,opening.y*1000),centre=await toClient(host,301,100);
- await page.mouse.move(restart.x,restart.y);await page.mouse.down();await page.mouse.move(centre.x,centre.y,{steps:8});
- await page.keyboard.down('Shift');await page.mouse.move(centre.x+1,centre.y);await evidence(info,page,'held-centre-shoulders-and-tick',{keepPointer:true});
+ const restart=await toClient(host,opening.x*1000,opening.y*1000),centre=await toClient(host,300*scale,100*scale);
+ await page.mouse.move(restart.x,restart.y);await page.mouse.down();await page.mouse.move(centre.x-3,centre.y,{steps:8});
+ await page.keyboard.down('Shift');await page.mouse.move(Math.round(centre.x),Math.round(centre.y));
+ await evidence(info,page,'held-centre-shoulders-and-tick',{keepPointer:true});
  // #1398/#1399 keeps one stable reference while dragging. Its drafting row
  // replaces the retired axis bubbles. The room is480cm between wall axes,
  //465cm between finished faces (15cm walls), and the window is60cm wide:
@@ -84,10 +86,11 @@ test('#1278 #1267 opening Escape is inert; own-wall centre snap with Shift survi
  await expect(host.locator('.opcentertick')).toHaveCount(1);
  await page.mouse.up();await page.keyboard.up('Shift');
  const saved=await waitForConfig(c=>c.spaces[0].openings[0].x!==opening.x);
- const moved=saved.spaces[0].openings[0];expect(moved.x).toBe(.3);expect(moved.y).toBe(.1);
+ const moved=saved.spaces[0].openings[0];expect(moved.x).toBeCloseTo(.3*scale,12);expect(moved.y).toBeCloseTo(.1*scale,12);
  expect(moved.host.id).toBe(opening.host.id);expect(moved.host.t).toBe(.5);expect(moved.host.tq).toEqual(['1','2']);
- expect((moved.x-.1-moved.length/2)*1200).toBeCloseTo(210,6);
- expect((.5-moved.x-moved.length/2)*1200).toBeCloseTo(210,6);
+ const cmPerUnit=space.coordinate_version===1?240:1200;
+ expect((moved.x-.1*scale-moved.length/2)*cmPerUnit).toBeCloseTo(210,6);
+ expect((.5*scale-moved.x-moved.length/2)*cmPerUnit).toBeCloseTo(210,6);
  await history(host,'undo');await waitForConfig(c=>equal(c.spaces[0],space));
  await history(host,'redo');await waitForConfig(c=>equal(c.spaces[0],saved.spaces[0]));
  await reloadUnchanged(page,saved);await evidence(info,page,'opening-after-reload');
@@ -98,11 +101,12 @@ test('#1265 a Draw segment cut by an existing divider saves both room offers wit
  // Native endpoints must be below the floating Walls controls, not covered by them.
  await host.locator(hp('zoom-out')).first().click();await settle(host);await useTool(host,'draw');
  const before=(await planConfig()).config;
- await clickFloor(page,host,100,200);await clickFloor(page,host,900,200);
+ const scale=importedFixtureScale('draw-two',before.spaces[0]);
+ await clickFloor(page,host,100*scale,200*scale);await clickFloor(page,host,900*scale,200*scale);
  await saveRoom(host,'First face',{expectHidden:false});
  // The two offers are one atomic face batch. Its final Save writes both.
  const next=host.locator(HP.dialog('room')).first();
- if(!await next.isVisible())await clickFloor(page,host,700,500);
+ if(!await next.isVisible())await clickFloor(page,host,700*scale,500*scale);
  await saveRoom(host,'Second face');const saved=await waitForConfig(c=>c.spaces[0].rooms.length===2);
  const sp=saved.spaces[0],[a,b]=sp.rooms,shared=a.wall_ids.filter(id=>b.wall_ids.includes(id));
  expect(shared).toEqual(['middle-source']);expect(sp.partitions).toHaveLength(0);
@@ -143,15 +147,18 @@ for(const name of ['promotion','promotion-residual'])test('#1265 '+name+' retain
 
 test('#1279 classic Split has one physical divider and exact all-wall thickness history',async({page},info)=>{
  test.setTimeout(150000);const host=await installFixture(page,'split');await useTool(host,'rooms');await useTool(host,'split');
- await clickFloor(page,host,300,300);await clickFloor(page,host,500,100);await clickFloor(page,host,500,900);
+ const scale=importedFixtureScale('split',(await planConfig()).config.spaces[0]);
+ await clickFloor(page,host,300*scale,300*scale);await clickFloor(page,host,500*scale,100*scale);await clickFloor(page,host,500*scale,900*scale);
  await saveRoom(host,'Right child');const split=await waitForConfig(c=>c.spaces[0].rooms.length===2),sp=split.spaces[0];
  const [a,b]=sp.rooms,shared=a.wall_ids.filter(id=>b.wall_ids.includes(id));expect(shared).toHaveLength(1);
- expect(sp.wall_segments.filter(w=>w.a[0]===.5&&w.b[0]===.5)).toHaveLength(1);
- await useTool(host,'wall-thickness');await clickFloor(page,host,300,100);
+ expect(sp.wall_segments.filter(w=>w.a[0]===.5*scale&&w.b[0]===.5*scale)).toHaveLength(1);
+ await useTool(host,'wall-thickness');await clickFloor(page,host,300*scale,100*scale);
  await field(host,'wall-thickness').fill('10');
  const apply=action(host,'wall-thickness-apply-room');await expect(apply).toBeVisible();await apply.click();await expect(apply).toBeHidden();
  const thick=await waitForConfig(c=>c.spaces[0].wall_segments.find(w=>w.id===shared[0]).cm===10),walls=thick.spaces[0].wall_segments;
- expect(walls.filter(w=>w.a[0]===.9&&w.b[0]===.9).every(w=>w.cm===0)).toBe(true);
+ const free=walls.filter(w=>w.a[0]===.9*scale&&w.b[0]===.9*scale);
+ expect(free.length).toBeGreaterThan(0);
+ expect(free.every(w=>w.cm===0)).toBe(true);
  await history(host,'undo');await waitForConfig(c=>equal(c.spaces[0],sp));
  await history(host,'redo');await waitForConfig(c=>equal(c.spaces[0],thick.spaces[0]));
  await reloadUnchanged(page,thick);await evidence(info,page,'split-thickness-after-reload');
@@ -159,10 +166,11 @@ test('#1279 classic Split has one physical divider and exact all-wall thickness 
 
 test('#1264 native Resize nodes the fixed neighbour, preserves independent material and opening child through history',async({page},info)=>{
  test.setTimeout(150000);const writes=watchWrites(page),host=await installFixture(page,'resize'),before=(await planConfig()).config,original=before.spaces[0];
+ const scale=importedFixtureScale('resize',original);
  await useTool(host,'rooms');await useTool(host,'resize');const handle=host.locator(hp('room-resize',{room:'upper-left',edge:'1'})).first();
  await settledViewport(host);
  await expect(handle).toBeVisible();await expect(handle).toHaveAttribute('aria-disabled','false');
- const from=await centreOf(handle),to=await toClient(host,450,325);
+ const from=await centreOf(handle),to=await toClient(host,450*scale,325*scale);
  const input=await handle.evaluate((el,p)=>({attrs:el.outerHTML,hit:el.getRootNode().elementFromPoint(p.x,p.y)?.outerHTML}),from);
  await page.mouse.move(from.x,from.y);await page.mouse.down();await page.mouse.move(to.x,to.y,{steps:12});await settle(host);
  await info.attach('resize-held.json',{body:JSON.stringify({from,to,input,handles:await host.locator(hp('room-resize')).evaluateAll(els=>els.map(el=>el.outerHTML))},null,2),contentType:'application/json'});
@@ -174,8 +182,8 @@ test('#1264 native Resize nodes the fixed neighbour, preserves independent mater
  const sp=saved.spaces[0],movedX=sp.rooms.find(r=>r.id==='upper-left').poly[1][0];
  // Native grid multiplication can yield .45000000000000007. This is far below
  // one grid step; exact document/history and the host's rational remain strict.
- expect(movedX).toBeCloseTo(.45,14);
- expect(sp.rooms.find(r=>r.id==='lower-left').poly).toEqual([[.1,.5],[movedX,.5],[.5,.5],[.5,.85],[.1,.85]]);
+ expect(movedX).toBeCloseTo(.45*scale,14);
+ expect(sp.rooms.find(r=>r.id==='lower-left').poly).toEqual([[.1*scale,.5*scale],[movedX,.5*scale],[.5*scale,.5*scale],[.5*scale,.85*scale],[.1*scale,.85*scale]]);
  expect(sp.partitions).toEqual(original.partitions);expect(sp.rooms.find(r=>r.id==='remote')).toEqual(original.rooms.find(r=>r.id==='remote'));
  const opening=sp.openings[0],old=original.openings[0],child=sp.wall_segments.find(w=>w.id===opening.host.id);
  expect({...opening,host:old.host}).toEqual(old);expect(opening.host.id).not.toBe(old.host.id);expect(opening.host.t).toBeCloseTo(4/7,14);
@@ -183,7 +191,7 @@ test('#1264 native Resize nodes the fixed neighbour, preserves independent mater
  const [a,b,p]=decimals.map(([whole,fraction=''])=>BigInt(whole+fraction.padEnd(places,'0')));
  let numerator=a-p,denominator=a-b;const gcd=(a,b)=>b?gcd(b,a%b):a;
  const divisor=gcd(numerator,denominator);expect(opening.host.tq).toEqual([String(numerator/divisor),String(denominator/divisor)]);
- expect([child.a,child.b,child.cm]).toEqual([[movedX,.5],[.1,.5],37]);
+ expect([child.a,child.b,child.cm]).toEqual([[movedX,.5*scale],[.1*scale,.5*scale],37]);
  expect(writes.filter(w=>w.type==='houseplan/config/set')).toEqual([expect.objectContaining({reply:{success:true}})]);
  await history(host,'undo');await waitForConfig(c=>equal(c.spaces[0],original));
  await history(host,'redo');await waitForConfig(c=>equal(c.spaces[0],sp));
@@ -192,9 +200,13 @@ test('#1264 native Resize nodes the fixed neighbour, preserves independent mater
 
 test('#1264 an independent incident material obstacle safely clamps Resize without a storage write',async({page},info)=>{
  test.setTimeout(120000);const writes=watchWrites(page),host=await installFixture(page,'resize-conflict'),before=await pair(),count=writes.length;
+ const scale=importedFixtureScale('resize-conflict',before.config.spaces[0]);
  await useTool(host,'rooms');await useTool(host,'resize');
- const handle=host.locator(hp('room-resize',{room:'upper-left',edge:'1'})).first();await expect(handle).toHaveAttribute('aria-disabled','false');
- const from=await centreOf(handle),to=await toClient(host,450,325);
+ const handle=host.locator(hp('room-resize',{room:'upper-left',edge:'1'})).first();
+ const current=before.config.spaces[0].coordinate_version===1;
+ await expect(handle).toHaveAttribute('aria-disabled',current?'true':'false');
+ if(current)await expect(handle).toHaveAttribute('aria-label',/separate partition .* overlaps this wall/i);
+ const from=await centreOf(handle),to=await toClient(host,450*scale,325*scale);
  await page.mouse.move(from.x,from.y);await page.mouse.down();await page.mouse.move(to.x,to.y,{steps:12});await settle(host);await page.mouse.up();await settle(host);
  expect(await pair()).toEqual(before);expect(writes).toHaveLength(count);
  await reloadUnchanged(page,before.config);await evidence(info,page,'incident-material-refusal');
