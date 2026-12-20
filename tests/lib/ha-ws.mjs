@@ -60,6 +60,11 @@ export const planConfig = (extra = {}) => wsCall({ type: 'houseplan/config/get',
 /** `{ layout, rev, … }`. */
 export const planLayout = (extra = {}) => wsCall({ type: 'houseplan/layout/get', ...extra });
 
+/** An explicit capability for authorised fixture writes. Keep raw wsCall
+ * unchanged: stale-client and permission witnesses use it intentionally. */
+export const coordinateWriteFields = configResponse =>
+  configResponse.coordinate_api === 1 ? { coordinate_api: 1 } : {};
+
 export const spaceOf = (config, spaceId) => config.spaces.find((s) => s.id === spaceId);
 
 /**
@@ -106,7 +111,7 @@ export async function restorePlan(snapshot) {
         const config = await connection.call({ type: 'houseplan/config/get' });
         // The snapshot belongs to this server. Echo its advertised write API
         // for the restored pair; an older HA integration may not accept it.
-        const coordinates = config.coordinate_api === 1 ? { coordinate_api: 1 } : {};
+        const coordinates = coordinateWriteFields(config);
         const savedScreens = snapshot.config.settings?.external_screens;
         const liveScreens = config.config.settings?.external_screens;
         // Teardown restores the saved rows and retains the server's allocated ID counter.
