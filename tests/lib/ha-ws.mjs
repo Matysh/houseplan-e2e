@@ -104,6 +104,9 @@ export async function restorePlan(snapshot) {
     for (let attempt = 0; ; attempt++) {
       try {
         const config = await connection.call({ type: 'houseplan/config/get' });
+        // The snapshot belongs to this server. Echo its advertised write API
+        // for the restored pair; an older HA integration may not accept it.
+        const coordinates = config.coordinate_api === 1 ? { coordinate_api: 1 } : {};
         const savedScreens = snapshot.config.settings?.external_screens;
         const liveScreens = config.config.settings?.external_screens;
         // Teardown restores the saved rows and retains the server's allocated ID counter.
@@ -118,11 +121,11 @@ export async function restorePlan(snapshot) {
             external_screens: { version: liveScreens.version, screens: [], ...savedScreens, next_id: liveScreens.next_id },
           } }
           : snapshotConfig;
-        await connection.call({ type: 'houseplan/config/set', config: restored, expected_rev: config.rev,
+        await connection.call({ type: 'houseplan/config/set', config: restored, expected_rev: config.rev, ...coordinates,
           ...(config.window_sections_api === 2 ? { opening_features_api: 2 }
             : config.opening_features_api === 1 ? { opening_features_api: 1 } : {}) });
         const layout = await connection.call({ type: 'houseplan/layout/get' });
-        await connection.call({ type: 'houseplan/layout/set', layout: snapshot.layout, expected_rev: layout.rev });
+        await connection.call({ type: 'houseplan/layout/set', layout: snapshot.layout, expected_rev: layout.rev, ...coordinates });
         return 'documents';
       } catch (error) {
         if (error.code === 'conflict' && attempt < 4) {
