@@ -5,6 +5,7 @@
 import { test, expect } from '@playwright/test';
 import { installHouseplan, installedBundleFingerprint, installedHouseplan, restartHa } from '../lib/ha-ctl.mjs';
 import { card, evidence, expectPlanDrawn, navigateInApp } from '../lib/ha-page.mjs';
+import { planConfig, planLayout, wsCall } from '../lib/ha-ws.mjs';
 
 const TARGET = process.env.HOUSEPLAN_REF || 'latest';
 const pageFingerprint = (page) => page.evaluate(() => globalThis.__HOUSEPLAN_BUILD_FINGERPRINT__ || null);
@@ -21,6 +22,7 @@ test('an open browser follows an integration update after the HA restart', async
   await expectPlanDrawn(page);
   const fpBefore = installedBundleFingerprint();
   expect(await pageFingerprint(page)).toBe(fpBefore);
+  const [configBefore, layoutBefore] = await Promise.all([planConfig(), planLayout()]);
   // frame names stay the same from release to release, so the frames pair with
   // the stable baseline; the versions go into the report as annotations
   testInfo.annotations.push({ type: 'upgrade from', description: before.version });
@@ -53,6 +55,38 @@ test('an open browser follows an integration update after the HA restart', async
   const urls = await resourceVersions(page);
   expect(urls.some((u) => u.includes(`v=${after.version}`))).toBe(true);
   await expect(page.getByText(/versions do not match/i)).toHaveCount(0);
+  const [configAfter, layoutAfter] = await Promise.all([planConfig(), planLayout()]);
+  if (configAfter.coordinate_api === 1 && configBefore.coordinate_api !== 1) {
+    // Same physical plan after a real update; the old writer must not change
+    // either document or increment its revision after the conversion.
+    const factors = new Map(configBefore.config.spaces.map(space => [space.id, space.cell_cm ?? 5]));
+    for (const old of configBefore.config.spaces) {
+      const current = configAfter.config.spaces.find(space => space.id === old.id);
+      expect(current?.coordinate_version).toBe(1);
+      const factor = factors.get(old.id);
+      for (const room of old.rooms || []) {
+        const next = current.rooms.find(entry => entry.id === room.id);
+        expect(next?.poly).toHaveLength(room.poly.length);
+        for (const [i, point] of room.poly.entries())
+          point.forEach((value, j) => expect(next.poly[i][j]).toBeCloseTo(value * factor, 8));
+      }
+    }
+    let positionsChecked = 0;
+    for (const [key, pos] of Object.entries(layoutBefore.layout)) {
+      const factor = factors.get(pos.s);
+      if (factor === undefined) continue;
+      const current = layoutAfter.layout[key];
+      expect(current?.s).toBe(pos.s);
+      expect(current.x).toBeCloseTo(pos.x * factor, 8);
+      expect(current.y).toBeCloseTo(pos.y * factor, 8);
+      positionsChecked++;
+    }
+    expect(positionsChecked).toBeGreaterThan(0);
+    await expect(wsCall({ type: 'houseplan/config/set', config: configBefore.config,
+      expected_rev: configAfter.rev })).rejects.toThrow(/coordinate_api required|update|reload/i);
+    expect(await planConfig()).toEqual(configAfter);
+    expect(await planLayout()).toEqual(layoutAfter);
+  }
   testInfo.annotations.push({ type: 'upgrade to', description: after.version });
   await evidence(testInfo, page, 'after-reload-new-bundle');
 
