@@ -8,7 +8,8 @@ import {evidence} from './lib/ha-page.mjs';
 import {planConfig,waitForConfig} from './lib/ha-ws.mjs';
 import {restoreSeedAfterEach} from './lib/seed-guard.mjs';
 import {useTool,settle,toClient,centreOf,clickFloor} from './lib/plan.mjs';
-import {fixture,pair,installFixture,history,reloadUnchanged,saveRoom,materialProblems} from './lib/beta4-regressions.mjs';
+import {fixture,pair,installFixture,history,reloadUnchanged,saveRoom,materialProblems,
+ importedFixtureScale,assertPhysicalFixtureOpening} from './lib/beta4-regressions.mjs';
 import {holdConfigReply} from './lib/held-config-reply.mjs';
 
 requireHooks(test,'stage','room-resize','field','action');
@@ -64,17 +65,18 @@ test('#1265 composite 874 native closure preserves parent, neighbour and source 
 
 test('#1265 a real refused promotion Save preserves storage and a native retry commits the exact host',async({page},info)=>{
  test.setTimeout(150000);const hold=await holdConfigReply(page),host=await installFixture(page,'promotion'),before=await pair();
+ const scale=importedFixtureScale('promotion',before.config.spaces[0]);
  await useTool(host,'select');const expected=fixture('promotion-expected'),room=expected.spaces[0].rooms.find(r=>r.id!=='neighbour');
- const centre=room.poly.reduce((p,q)=>p.map((v,i)=>v+q[i]/room.poly.length),[0,0]);await clickFloor(page,host,centre[0]*1000,centre[1]*1000);
+ const centre=room.poly.reduce((p,q)=>p.map((v,i)=>v+q[i]/room.poly.length),[0,0]);await clickFloor(page,host,centre[0]*1000*scale,centre[1]*1000*scale);
  const dialog=host.locator(HP.dialog('room')).first();await dialog.locator(HP.field('room-name')).first().fill('Retry promotion');
  const reached=hold.arm({staleRevision:true});await dialog.locator(HP.dialogConfirm).filter({hasText:/save room/i}).first().click();
  expect((await reached).reply).toEqual({success:false,errorCode:'conflict'});expect(await pair()).toEqual(before);
  // Face batches close optimistically; the real rejection must restore the
  // source geometry so Select can offer the same face again without reload.
  hold.release();await expect(host.locator(hp('toast',{id:'toast.conflict'}))).toBeVisible();
- await evidence(info,page,'promotion-real-refusal');await clickFloor(page,host,centre[0]*1000,centre[1]*1000);await saveRoom(host,'Retry promotion');
+ await evidence(info,page,'promotion-real-refusal');await clickFloor(page,host,centre[0]*1000*scale,centre[1]*1000*scale);await saveRoom(host,'Retry promotion');
  const saved=await waitForConfig(c=>c.spaces[0].rooms.length===2);
- expect(saved.spaces[0].openings[0]).toEqual(expected.spaces[0].openings[0]);
+ assertPhysicalFixtureOpening(saved.spaces[0].openings[0],expected.spaces[0].openings[0],scale);
  await exactHistory(page,host,before.config,saved);
 });
 

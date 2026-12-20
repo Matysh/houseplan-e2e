@@ -9,7 +9,8 @@ import {card,evidence,expectPlanDrawn} from './lib/ha-page.mjs';
 import {planConfig,planLayout,waitForConfig,waitForLayout} from './lib/ha-ws.mjs';
 import {restoreSeedAfterEach} from './lib/seed-guard.mjs';
 import {openPlan,enterEditor,useTool,settle,toClient,centreOf,dragClient,clickFloor,field,action} from './lib/plan.mjs';
-import {fixture,pair,installFixture,watchWrites,history,reloadUnchanged,saveRoom,settledViewport} from './lib/beta4-regressions.mjs';
+import {fixture,pair,installFixture,watchWrites,history,reloadUnchanged,saveRoom,settledViewport,
+ importedFixtureScale,assertPhysicalFixtureOpening} from './lib/beta4-regressions.mjs';
 
 requireHooks(test,'stage','opening','properties-panel','room-resize','field','action','device-history');
 restoreSeedAfterEach(test);
@@ -113,19 +114,28 @@ test('#1265 a Draw segment cut by an existing divider saves both room offers wit
 
 for(const name of ['promotion','promotion-residual'])test('#1265 '+name+' retains source atoms and the exact opening host after real Save',async({page},info)=>{
  test.setTimeout(150000);const host=await installFixture(page,name),before=(await planConfig()).config;
+ const scale=importedFixtureScale(name,before.spaces[0]);
  const expected=fixture('promotion-expected'),target=expected.spaces[0].rooms.find(r=>r.id!=='neighbour');
  // The source already encloses a free face. Select offers it (#1176);
  // Walls deliberately begins a new drawing chain instead.
  await useTool(host,'select');
  const centre=target.poly.reduce((p,[x,y])=>[p[0]+x/target.poly.length,p[1]+y/target.poly.length],[0,0]);
- await clickFloor(page,host,centre[0]*1000,centre[1]*1000);
+ await clickFloor(page,host,centre[0]*1000*scale,centre[1]*1000*scale);
  await saveRoom(host,'Promoted');const saved=await waitForConfig(c=>c.spaces[0].rooms.length===2);
  const sp=saved.spaces[0],room=sp.rooms.find(r=>r.id!=='neighbour');
  expect(room.wall_ids).toEqual(target.wall_ids);expect(sp.rooms.find(r=>r.id==='neighbour')).toEqual(before.spaces[0].rooms[0]);
  expect(saved.spaces[1]).toEqual(before.spaces[1]);
  const opening=sp.openings[0],old=before.spaces[0].openings[0];
- if(name==='promotion')expect(opening).toEqual(expected.spaces[0].openings[0]);else expect(opening).toEqual(old);
- expect(sp.partitions).toEqual(expected.spaces[0].partitions);
+ if(name==='promotion')assertPhysicalFixtureOpening(opening,expected.spaces[0].openings[0],scale);else expect(opening).toEqual(old);
+ const projected=expected.spaces[0].partitions.map(({a,b,...rest})=>({
+  ...rest,a:a.map(v=>v*scale),b:b.map(v=>v*scale),
+ }));
+ expect(sp.partitions).toHaveLength(projected.length);
+ for(const [index,{a,b,...rest}] of projected.entries()){
+  const {a:actualA,b:actualB,...actual}=sp.partitions[index];
+  expect(actual).toEqual(rest);
+  for(const [i,n] of [actualA,actualB].entries())for(const [axis,value] of n.entries())expect(value).toBeCloseTo([a,b][i][axis],12);
+ }
  await history(host,'undo');await waitForConfig(c=>equal(c.spaces[0],before.spaces[0]));
  await history(host,'redo');await waitForConfig(c=>equal(c.spaces[0],sp));
  await reloadUnchanged(page,saved);await evidence(info,page,name+'-after-reload');
