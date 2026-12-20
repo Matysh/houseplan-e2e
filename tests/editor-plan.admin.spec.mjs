@@ -22,7 +22,7 @@ restoreSeedAfterEach(test);
 
 const GROUND = 'f1';
 const YARD = 'smrwhw9la';
-const U = 1000; // stored geometry is 0…1, the stage viewBox is the same × 1000
+const U = 1000; // The numeric floor frame is the persisted coordinate × 1000.
 const roomNamed = (space, name) => space.rooms.find((r) => r.name === name);
 const vertexKey = ([x, y]) => `${x.toFixed(5)},${y.toFixed(5)}`;
 const sameOutline = (a, b) => new Set(a.map(vertexKey)).size === new Set(b.map(vertexKey)).size
@@ -30,11 +30,30 @@ const sameOutline = (a, b) => new Set(a.map(vertexKey)).size === new Set(b.map(v
 const roomDialog = (host) => host.locator(HP.dialog('room')).first();
 const confirmNamed = (dialog, name) => dialog.locator(HP.dialogConfirm).filter({ hasText: name }).first();
 
+/** Use the native snap selector when the reference grid is independent. A
+ * selectable increment needs enough client pixels to have a real hit target. */
+async function stableWallSnap(host) {
+  const control=field(host,'snap-step');
+  if(!await control.count())return gridStep(host);
+  const unitsPerCm=1000/240;
+  const pxPerUnit=await stage(host).evaluate(svg=>{
+    const m=svg.getScreenCTM();
+    return Math.min(Math.hypot(m.a,m.b),Math.hypot(m.c,m.d));
+  });
+  const values=await control.locator('option').evaluateAll(options=>options.map(option=>Number(option.value)));
+  const cm=values.find(value=>value*unitsPerCm*pxPerUnit>=4);
+  expect(cm,'the visible viewport can resolve an available physical snap increment').toBeGreaterThan(0);
+  await control.selectOption(String(cm));
+  await settle(host);
+  return cm*unitsPerCm;
+}
+
 /** Draw a closed rectangle with the Walls tool; the room dialog opens. */
 async function drawRectangle(page, host, testInfo) {
+  const step=await stableWallSnap(host);
   await useTool(host, 'draw');
   const targets = await stage(host).evaluate(visiblePlanSegment, {
-    step: await gridStep(host), clearInterior: true,
+    step, clearInterior: true,
     pattern: [[[0,0],[1,0]], [[1,0],[1,1]], [[1,1],[0,1]], [[0,1],[0,0]]],
   });
   await testInfo.attach('visible-free-room-targets.json', {
@@ -61,7 +80,8 @@ test('walls drawn into a closed contour become a saved room', async ({ page }, t
 
   const config = await waitForConfig((c) => !!roomNamed(spaceOf(c, YARD), 'E2E Shed'), { message: 'room E2E Shed on the server' });
   const yard = spaceOf(config, YARD);
-  expect(sameOutline(roomNamed(yard, 'E2E Shed').poly, outline)).toBe(true);
+  const savedOutline = roomNamed(yard, 'E2E Shed').poly;
+  expect(sameOutline(savedOutline, outline), JSON.stringify({savedOutline, outline})).toBe(true);
   expect(yard.rooms).toHaveLength(2);
 
   await leaveEditor(host);
@@ -201,10 +221,13 @@ test('a room is resized by dragging its wall', async ({ page }, testInfo) => {
 test('a wall node is dragged to a new point', async ({ page }, testInfo) => {
   const host = await openPlan(page, { space: YARD });
   await enterEditor(host, 'plan');
+  const step=await stableWallSnap(host);
   // a free-standing wall to move: two clicks, Esc finishes the chain
   await useTool(host, 'draw');
-  const a = await snap(host, 620, 560);
-  const b = await snap(host, 760, 560);
+  const targets = await stage(host).evaluate(visiblePlanSegment, {
+    step, pixels: 85, pattern: [[[0,0],[1,0]]],
+  });
+  const {a,b} = targets.segments[0];
   await clickFloor(page, host, a.x, a.y);
   await clickFloor(page, host, b.x, b.y);
   await page.keyboard.press('Escape');
@@ -235,7 +258,7 @@ test('a wall node is dragged to a new point', async ({ page }, testInfo) => {
   await expect(end).toBeVisible();
   expect(Number(await end.getAttribute('cx'))).toBeCloseTo(b.x, 6);
   expect(Number(await end.getAttribute('cy'))).toBeCloseTo(b.y, 6);
-  const to = await snap(host, b.x, b.y - 80);
+  const to = {x:b.x,y:b.y-Math.max(2,Math.round(80/step))*step};
   await dragClient(page, await centreOf(end), await toClient(host, to.x, to.y));
 
   const moved = await waitForConfig((c) => {
@@ -288,8 +311,11 @@ test('a zero-thickness wall is drawn and kept as an axis without a body', async 
   const thickness = field(host, 'wall-thickness');
   await thickness.fill('0');
   await thickness.press('Enter');
-  const a = await snap(host, 620, 480);
-  const b = await snap(host, 780, 480);
+  const step=await stableWallSnap(host);
+  const targets = await stage(host).evaluate(visiblePlanSegment, {
+    step, pixels: 85, pattern: [[[0,0],[1,0]]],
+  });
+  const {a,b} = targets.segments[0];
   await clickFloor(page, host, a.x, a.y);
   await clickFloor(page, host, b.x, b.y);
   await page.keyboard.press('Escape');
