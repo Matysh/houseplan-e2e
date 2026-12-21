@@ -7,7 +7,7 @@ import { USERS, HA_URL } from '../../scripts/users.mjs';
 import { hp, HP } from './hooks.mjs';
 import { card, expectPlanDrawn } from './ha-page.mjs';
 import { settle, stage } from './plan.mjs';
-import { planConfig, wsCall } from './ha-ws.mjs';
+import { coordinateWriteFields, planConfig, wsCall } from './ha-ws.mjs';
 import { currentProfile, legacyScreenDefaults, screenDefaults, profileNamespace, profileOf } from './profile-fixtures.mjs';
 export { currentProfile, legacyScreenDefaults, screenDefaults, profileNamespace, profileOf, profileView } from './profile-fixtures.mjs';
 
@@ -45,7 +45,7 @@ export class ProfileFixture {
     hidden.hidden = true;
     config.settings.filter_seeded = true;
     this.mutated = true;
-    await wsCall({ type: 'houseplan/config/set', expected_rev: saved.rev, config });
+    await wsCall({ type: 'houseplan/config/set', expected_rev: saved.rev, config, ...coordinateWriteFields(saved) });
     const current = await planConfig();
     expect(profileOf(current.config, id)).toEqual(this.profile);
     this.rooms = Object.fromEntries(current.config.spaces.map(space => [space.id, space.rooms.map(room => room.id).sort()]));
@@ -102,7 +102,7 @@ export class ProfileFixture {
           const restoredScreens = version >= 2 ? screens.map(currentProfile) : screens;
           config.settings.external_screens = { ...(original || {}), version, next_id, screens: restoredScreens };
           try {
-            await wsCall({ type: 'houseplan/config/set', expected_rev: current.rev, config });
+            await wsCall({ type: 'houseplan/config/set', expected_rev: current.rev, config, ...coordinateWriteFields(current) });
             const restored = (await planConfig()).config;
             expect(withoutProfiles(restored)).toEqual(withoutProfiles(this.seed));
             expect(profileNamespace(restored).screens).toEqual(restoredScreens);

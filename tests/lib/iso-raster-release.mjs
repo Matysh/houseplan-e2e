@@ -82,6 +82,7 @@ export async function checkReleaseRaster(page,info){
       wall_fill:{c:'#246844',a:1},opening_accent_3d:{c:'#a32a59',a:1}};
     config.settings={...config.settings,volumetric_view:true};
     await wsCall({type:'houseplan/config/set',config,expected_rev:current.rev,
+      ...(current.coordinate_api===1?{coordinate_api:1}:{}),
       furniture_workstation_api:1,opening_features_api:1});
     await page.addInitScript(()=>{
       document.addEventListener('DOMContentLoaded',()=>document.documentElement.style.setProperty(

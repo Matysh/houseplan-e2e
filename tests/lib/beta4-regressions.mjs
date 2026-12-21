@@ -6,6 +6,24 @@ import {card,expectPlanDrawn} from './ha-page.mjs';
 import {HP} from './hooks.mjs';
 
 export const fixture=name=>JSON.parse(readFileSync(new URL('../../fixtures/regressions/'+name+'.json',import.meta.url),'utf8'));
+/** Keep the old source document as the independent oracle, but sample the
+ * imported scene in its saved coordinate system. Absolute sizes in cm, IDs
+ * and relative host references do not use this scale. */
+export function importedFixtureScale(name,savedSpace) {
+ const source=fixture(name).spaces[0];
+ if(savedSpace.coordinate_version!==1||source.coordinate_version===1)return 1;
+ expect(source.cell_cm,'the archived fixture declares its physical grid').toBeGreaterThan(0);
+ return source.cell_cm;
+}
+export function assertPhysicalFixtureOpening(actual,expected,scale) {
+ const coordinates=['x','y','length'];
+ const rest=opening=>Object.fromEntries(Object.entries(opening).filter(([key])=>!coordinates.includes(key)));
+ expect(rest(actual)).toEqual(rest(expected));
+ for(const field of coordinates){
+  if(expected[field]===undefined)expect(actual[field]).toBeUndefined();
+  else expect(actual[field]).toBeCloseTo(expected[field]*scale,12);
+ }
+}
 export async function pair(){const[c,l]=await Promise.all([planConfig(),planLayout()]);return{config:c.config,configRev:c.rev,layout:l.layout,layoutRev:l.rev};}
 export async function installFixture(page,name){
  const config=fixture(name),exported=await wsCall({type:'houseplan/export/create',kind:'full'});

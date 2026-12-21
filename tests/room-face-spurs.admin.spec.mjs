@@ -31,16 +31,18 @@ async function prepare(page,config){
 const keyed=rows=>Object.fromEntries(rows.map(row=>[row.id,row]));
 const geometry=s=>({nodes:keyed(s.plan_graph.nodes),edges:keyed(s.plan_graph.edges.map(e=>({id:e.id,from:e.from,to:e.to,cm:e.cm}))),
  partitions:s.partitions.filter(p=>p.id==='internal-dead-end'),openings:s.openings});
+const sourceScale=(source,saved)=>saved.coordinate_version===1&&source.coordinate_version!==1?(source.cell_cm??5):1;
 test('a closed contour with a dangling wall creates one room without changing the wall or opening',async({page},info)=>{
  test.setTimeout(180000);const{host,id}=await prepare(page,fixture.closed);
  const before=await planConfig(),original=spaceOf(before.config,id),dialog=host.locator(HP.dialog('room'));
  expect(original.openings.find(o=>o.id==='spur-glass-door').light_transparent).toBe(true);
- const point=await toClient(host,300,300);await page.mouse.move(point.x,point.y);await evidence(info,page,'dangling-wall-room-hover',{keepPointer:true});
- await clickFloor(page,host,300,300);await expect(dialog).toBeVisible();
+ const at=300*sourceScale(fixture.closed.spaces[0],original);
+ const point=await toClient(host,at,at);await page.mouse.move(point.x,point.y);await evidence(info,page,'dangling-wall-room-hover',{keepPointer:true});
+ await clickFloor(page,host,at,at);await expect(dialog).toBeVisible();
  await dialog.locator(HP.dialogCancel).first().click();await expect(dialog).toBeHidden();await settle(host);
  expect(spaceOf((await planConfig()).config,id)).toEqual(original);
  expect((await planConfig()).rev).toBe(before.rev);
- await clickFloor(page,host,300,300);await expect(dialog).toBeVisible();
+ await clickFloor(page,host,at,at);await expect(dialog).toBeVisible();
  await field(dialog,'room-name').fill('Room around the dangling wall');
  await dialog.locator(HP.dialogConfirm).filter({hasText:/save room/i}).click();await expect(dialog).toBeHidden();
  const created=spaceOf(await waitForConfig(c=>spaceOf(c,id)?.rooms.length===1,{message:'new room acknowledged and stored on HA'}),id);
@@ -57,7 +59,8 @@ test('a closed contour with a dangling wall creates one room without changing th
 });
 test('an open perimeter with a dangling wall does not offer or save a room',async({page},info)=>{
  const{host,id}=await prepare(page,fixture.open),before=await planConfig(),original=spaceOf(before.config,id);
- const point=await toClient(host,300,300);await page.mouse.move(point.x,point.y);await clickFloor(page,host,300,300);await settle(host);
+ const at=300*sourceScale(fixture.open.spaces[0],original);
+ const point=await toClient(host,at,at);await page.mouse.move(point.x,point.y);await clickFloor(page,host,at,at);await settle(host);
  await expect(host.locator(HP.dialog('room'))).toBeHidden();expect((await planConfig()).rev).toBe(before.rev);
  expect(spaceOf((await planConfig()).config,id)).toEqual(original);await evidence(info,page,'open-perimeter-no-room');
 });

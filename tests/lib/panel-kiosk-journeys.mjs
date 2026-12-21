@@ -2,7 +2,7 @@
 import {expect} from '@playwright/test';
 import {requireHooks} from './contract.mjs';
 import {hasBeta4PanelContract} from './panel-release-contract.mjs';
-import {connect,planConfig,snapshotPlan,importDocument} from './ha-ws.mjs';
+import {connect,coordinateWriteFields,planConfig,snapshotPlan,importDocument} from './ha-ws.mjs';
 import {card,expectPlanDrawn,navigateInApp} from './ha-page.mjs';
 import {HP,hp} from './hooks.mjs';
 import {stage,settle} from './plan.mjs';
@@ -25,7 +25,7 @@ export function restorePanelPlan(test) {
 export async function writeConfig(change) {
   const ws=await connect('admin');
   try {const before=await ws.call({type:'houseplan/config/get'});const config=structuredClone(before.config);
-    change(config);await ws.call({type:'houseplan/config/set',config,expected_rev:before.rev});return (await ws.call({type:'houseplan/config/get'})).config;
+    change(config);await ws.call({type:'houseplan/config/set',config,expected_rev:before.rev,...coordinateWriteFields(before)});return (await ws.call({type:'houseplan/config/get'})).config;
   }finally{ws.close();}
 }
 export async function orderedFixture() {

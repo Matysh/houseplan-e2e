@@ -18,6 +18,7 @@ import { PNG } from 'pngjs';
 import { repairsBackups } from './contract.mjs';
 import { wsCall } from './ha-ws.mjs';
 import { writeZip } from './zip.mjs';
+import { assertPhysicalBackupGeometry, physicalBackupGeometry } from './backup-geometry-oracle.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const sha256 = (raw) => createHash('sha256').update(raw).digest('hex');
@@ -33,9 +34,11 @@ export const structuralGeometry = space => Object.fromEntries(
 
 function currentDirtyGeometry(space) {
   assert.equal(space.id, CURRENT_DIRTY_GEOMETRY.spaceId);
-  assert.deepEqual(structuralGeometry(space), CURRENT_DIRTY_GEOMETRY.before,
-    'the real seed export must match the frozen producer source; never normalize an unexpected source');
-  const next = copy(CURRENT_DIRTY_GEOMETRY.after);
+  // Frozen before/after were authored on the seed's original 5 cm grid.
+  // Fail on an unexpected seed; never derive the oracle from the export.
+  const factor=space.coordinate_version===1?5:1;
+  assertPhysicalBackupGeometry(structuralGeometry(space),physicalBackupGeometry(CURRENT_DIRTY_GEOMETRY.before,factor));
+  const next=physicalBackupGeometry(CURRENT_DIRTY_GEOMETRY.after,factor);
   const rooms = new Map(next.rooms.map(room => [room.id, room]));
   space.rooms = space.rooms.map(room => ({ ...room, poly: rooms.get(room.id).poly, wall_ids: rooms.get(room.id).wall_ids }));
   for (const key of ['wall_segments', 'partitions', 'walls', 'plan_graph']) space[key] = next[key];
@@ -80,7 +83,8 @@ export function legacy10OpeningPlan(parentSettings) {
   }
   const { host, ...opening } = document.payload.config.spaces[0].openings[0];
   assert.deepEqual(host, { kind: 'wall', id: 'legacy-top', t: .5 });
-  return { document, expected: { opening, geometry: copy(LEGACY10_TRANSFER.expectedOpeningRepairGeometry) } };
+  return { document, expected: { opening, geometry: copy(LEGACY10_TRANSFER.expectedOpeningRepairGeometry),
+    sourceCellCm:document.payload.config.spaces[0].cell_cm } };
 }
 
 
@@ -131,10 +135,14 @@ export async function seedExport() {
 }
 
 const spaceIn = (config, id) => config.spaces.find((space) => space.id === id);
+// Authored inputs below use the original layouts of seed floors f1/f2,
+// both of which had the same five-centimetre square before physical storage.
+const seedFrame = space => space.coordinate_version===1?5:1;
 
 function place(document, marker, x, y) {
   document.payload.config.markers.push(marker);
-  document.payload.layout[marker.id] = { s: marker.space, x, y };
+  const factor=seedFrame(spaceIn(document.payload.config,marker.space));
+  document.payload.layout[marker.id] = { s: marker.space, x:x*factor, y:y*factor };
   document.placement_manifest.push({
     layout_id: marker.id, space_id: marker.space, owner: 'marker', owner_id: marker.id,
     binding: marker.binding, label: marker.name, icon: marker.icon,
@@ -153,10 +161,11 @@ export function complexPlan(base) {
   const config = document.payload.config;
   const ground = spaceIn(config, 'f1');
   const first = spaceIn(config, 'f2');
+  const groundScale=seedFrame(ground),upperScale=seedFrame(first);
   const kitchen = ground.rooms.find((room) => room.name === 'Kitchen & Living');
-  ground.stairs = [{ id: 'e2e-stairs-up', kind: 'straight', x: 0.3, y: 0.45, angle: 0, direction: 'forward', length: 0.12, width: 0.05, target_space_id: 'f2' }];
-  first.stairs = [{ id: 'e2e-stairs-spiral', kind: 'spiral', x: 0.3, y: 0.45, angle: 90, direction: 'clockwise', radius: 0.04, target_space_id: 'f1' }];
-  ground.decor.push({ id: 'e2e-picture', kind: 'image', asset_id: sha256(TILE), x: 0.2, y: 0.3, w: 0.08, h: 0.053333 });
+  ground.stairs = [{ id: 'e2e-stairs-up', kind: 'straight', x: 0.3*groundScale, y: 0.45*groundScale, angle: 0, direction: 'forward', length: 0.12*groundScale, width: 0.05*groundScale, target_space_id: 'f2' }];
+  first.stairs = [{ id: 'e2e-stairs-spiral', kind: 'spiral', x: 0.3*upperScale, y: 0.45*upperScale, angle: 90, direction: 'clockwise', radius: 0.04*upperScale, target_space_id: 'f1' }];
+  ground.decor.push({ id: 'e2e-picture', kind: 'image', asset_id: sha256(TILE), x: 0.2*groundScale, y: 0.3*groundScale, w: 0.08*groundScale, h: 0.053333*groundScale });
   first.plan_url = PLAN_URL;
   place(document, {
     id: 'e2e_radar_kitchen', binding: 'virtual', space: 'f1', area: kitchen.area, hidden: false,
@@ -164,7 +173,7 @@ export function complexPlan(base) {
     radar: {
       version: 1, enabled: true, profile: 'presence_v1', room_id: kitchen.id,
       sources: { occupancy_entity: 'binary_sensor.e2e_kitchen_presence' },
-      mount: { installation_id: 'e2e-radar', x: 0.3, y: 0.3, heading_deg: 90 },
+      mount: { installation_id: 'e2e-radar', x: 0.3*groundScale, y: 0.3*groundScale, heading_deg: 90 },
       calibration: { method: 'not_required', mirror: false, cell_cm: ground.cell_cm ?? 5 },
     },
   }, 0.3, 0.3);
@@ -194,6 +203,7 @@ export function dirtyPlan(base) {
   const { document } = plan;
   const config = document.payload.config;
   const ground = spaceIn(config, 'f1');
+  const groundScale=seedFrame(ground);
   const yard = spaceIn(config, 'smrwhw9la');
   const kitchen = ground.rooms.find((room) => room.name === 'Kitchen & Living');
   // bindings to things this Home Assistant does not have
@@ -208,7 +218,7 @@ export function dirtyPlan(base) {
     radar: {
       version: 1, enabled: true, profile: 'presence_v1', room_id: 'e2e_gone_room',
       sources: { occupancy_entity: 'binary_sensor.e2e_lost_presence' },
-      mount: { installation_id: 'e2e-radar-lost', x: 0.35, y: 0.35, heading_deg: 0 },
+      mount: { installation_id: 'e2e-radar-lost', x: 0.35*groundScale, y: 0.35*groundScale, heading_deg: 0 },
       calibration: { method: 'not_required', mirror: false, cell_cm: ground.cell_cm ?? 5 },
     },
   }, 0.35, 0.35);
@@ -226,7 +236,7 @@ export function dirtyPlan(base) {
   }, 0.6, 0.35);
   // a decor picture whose file is not in the archive, and a backdrop on the internet
   const lostPicture = sha256(uniquePng('e2e lost picture'));
-  ground.decor.push({ id: 'e2e-picture-lost', kind: 'image', asset_id: lostPicture, x: 0.6, y: 0.3, w: 0.05, h: 0.05 });
+  ground.decor.push({ id: 'e2e-picture-lost', kind: 'image', asset_id: lostPicture, x: 0.6*groundScale, y: 0.3*groundScale, w: 0.05*groundScale, h: 0.05*groundScale });
   yard.plan_url = 'https://e2e-yard-backdrop.invalid/plan.png'; // never resolves: no real host is contacted
   // Legal coincident identity and exact off-grid geometry stay positive.
   // Current graph authority comes from a frozen, explicitly authored producer
@@ -240,7 +250,7 @@ export function dirtyPlan(base) {
   // a door moved far off its wall (houseplan-card#1033): imported without a
   // wall, everything else about it kept; older products refuse such a file
   const offWall = repairsBackups()
-    ? { ...copy(ground.openings[0]), id: 'e2e-off-wall', x: 0.95, y: 0.95 } : null;
+    ? { ...copy(ground.openings[0]), id: 'e2e-off-wall', x: 0.95*groundScale, y: 0.95*groundScale } : null;
   if (offWall) ground.openings.push(offWall);
   return {
     ...plan,

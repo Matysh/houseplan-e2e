@@ -9,7 +9,7 @@ import { card, evidence, expectPlanDrawn } from './lib/ha-page.mjs';
 import { planConfig, spaceOf, waitForConfig } from './lib/ha-ws.mjs';
 import { HP, hp } from './lib/hooks.mjs';
 import {
-  centreOf, clickFloor, dragClient, dragFloor, enterEditor, field, gridStep, leaveEditor, openPlan, selectSpace, settle, snap, stage,
+  centreOf, clickFloor, dragClient, dragFloor, enterEditor, field, gridStep, leaveEditor, openPlan, selectSpace, settle, stage,
   useTool,
 } from './lib/plan.mjs';
 import { restoreSeedAfterEach } from './lib/seed-guard.mjs';
@@ -26,6 +26,13 @@ const decorIds = async (spaceId) => new Set((spaceOf((await planConfig()).config
 /** Decor created since `before`, by kind. */
 const added = (config, spaceId, before, kind) => (spaceOf(config, spaceId).decor || [])
   .filter((d) => !before.has(d.id) && d.kind === kind);
+
+async function visiblePlacement(host) {
+  const targets = await stage(host).evaluate(visiblePlanSegment, {
+    step: await gridStep(host), pixels: 65, pattern: [[[0, 0], [1, 0]]],
+  });
+  return targets.segments[0].a;
+}
 
 async function reloadInView(page, spaceId) {
   await page.reload();
@@ -88,7 +95,7 @@ test('a text with a live Home Assistant value is placed and shows the value', as
   const host = await openPlan(page, { space: YARD });
   await enterEditor(host, 'decor');
   await useTool(host, 'text');
-  const at = await snap(host, 700, 420);
+  const at = await visiblePlacement(host);
   await clickFloor(page, host, at.x, at.y);
   const dialog = host.locator(HP.dialog('decor')).first();
   await expect(dialog).toBeVisible();
@@ -114,7 +121,7 @@ test('a sofa from the furniture palette is placed and kept', async ({ page }, te
   await useTool(host, 'furniture');
   await host.locator(hp('furniture-category', { id: 'sofa' })).first().click();
   await host.locator(hp('furniture-item', { id: 'sofa' })).first().click();
-  const at = await snap(host, 720, 560);
+  const at = await visiblePlacement(host);
   await clickFloor(page, host, at.x, at.y);
   const config = await waitForConfig((c) => added(c, YARD, before, 'furniture').length === 1, { message: 'sofa stored' });
   const [sofa] = added(config, YARD, before, 'furniture');
@@ -136,7 +143,7 @@ test('an uploaded image is placed on the plan and served back after a reload', a
   // the upload lands in the private palette (deduplicated by content) and
   // arms one placement
   await expect(host.locator(HP.action('image-palette-select')).first()).toBeVisible();
-  const at = await snap(host, 700, 470);
+  const at = await visiblePlacement(host);
   await clickFloor(page, host, at.x, at.y);
   const config = await waitForConfig((c) => added(c, YARD, before, 'image').length === 1, { message: 'image stored' });
   const [image] = added(config, YARD, before, 'image');
@@ -163,7 +170,12 @@ test('the backdrop image of a space is moved in its own tool', async ({ page }, 
   await settle(host);
   await evidence(testInfo, page, 'backdrop-before');
   const backdrop = host.locator(hp('backdrop')).first();
-  const placed = async (locator) => locator.evaluate((el) => ({ x: Number(el.getAttribute('x')), y: Number(el.getAttribute('y')) }));
+  const placed = async (locator) => locator.evaluate(el => {
+    const floor = el.getRootNode().querySelector('[data-hp="stage"]');
+    const pos = new DOMPoint(Number(el.getAttribute('x')), Number(el.getAttribute('y')))
+      .matrixTransform(el.getScreenCTM()).matrixTransform(floor.getScreenCTM().inverse());
+    return { x: pos.x, y: pos.y };
+  });
   const start = await placed(backdrop);
   const box = await backdrop.boundingBox();
   const from = await centreOf(backdrop);
@@ -176,11 +188,13 @@ test('the backdrop image of a space is moved in its own tool', async ({ page }, 
   expect(stored.plan_scale_x).toBeCloseTo(space.plan_scale_x ?? 1, 6);
   await evidence(testInfo, page, 'backdrop-moved');
 
-  // View draws the image where the server says: x is the stored offset
+  // The stored offset displaces the image from its aspect-ratio origin.
+  // That origin does not move when changing tools or reloading the same image.
   await leaveEditor(host);
   const view = await reloadInView(page, FIRST);
   const after = await placed(view.locator(hp('backdrop')).first());
-  expect(after.x).toBeCloseTo(stored.plan_x * 1000, 1);
+  expect(after.x - start.x).toBeCloseTo((stored.plan_x - (space.plan_x ?? 0)) * 1000, 1);
+  expect(after.y - start.y).toBeCloseTo((stored.plan_y - (space.plan_y ?? 0)) * 1000, 1);
   expect(after.x).toBeGreaterThan(start.x);
   expect(after.y).toBeGreaterThan(start.y);
   await evidence(testInfo, page, 'backdrop-after-reload');

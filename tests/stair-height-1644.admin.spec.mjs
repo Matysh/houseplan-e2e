@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import { installedRecord, requireHooks } from './lib/contract.mjs';
 import { compareTags } from '../scripts/tags.mjs';
 import { history } from './lib/beta4-regressions.mjs';
-import { planConfig, spaceOf, waitForConfig, wsCall } from './lib/ha-ws.mjs';
+import { coordinateWriteFields, planConfig, spaceOf, waitForConfig, wsCall } from './lib/ha-ws.mjs';
 import { hp } from './lib/hooks.mjs';
 import { enterEditor, field, openPlan, useTool } from './lib/plan.mjs';
 import { restoreSeedAfterEach } from './lib/seed-guard.mjs';
@@ -23,6 +23,7 @@ test('#1644 stair height saves through HA, survives Undo Redo and reload, and ca
   const existing = spaceOf(seed.config, space);
   existing.stairs = [...(existing.stairs ?? []), original];
   await wsCall({ type: 'houseplan/config/set', config: seed.config, expected_rev: seed.rev,
+    ...coordinateWriteFields(seed),
     opening_features_api: 1, scene_heights_api: 1 });
   const stairOf = config => spaceOf(config, space)?.stairs?.find(item => item.id === original.id);
   const serverStair = get => waitForConfig(config => stairOf(config) && get(stairOf(config)));

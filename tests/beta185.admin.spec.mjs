@@ -3,7 +3,7 @@ import {test,expect} from '@playwright/test';
 import {requireHooks} from './lib/contract.mjs';
 import {card,evidence} from './lib/ha-page.mjs';
 import {HP,hp} from './lib/hooks.mjs';
-import {planConfig,planLayout,spaceOf,waitForConfig,wsCall} from './lib/ha-ws.mjs';
+import {coordinateWriteFields,planConfig,planLayout,spaceOf,waitForConfig,wsCall} from './lib/ha-ws.mjs';
 import {callService,getState,waitForState} from './lib/ha-api.mjs';
 import {USERS,HA_URL} from '../scripts/users.mjs';
 import {restoreSeedAfterEach} from './lib/seed-guard.mjs';
@@ -31,7 +31,7 @@ async function annex(page,title){
 }
 async function updateSpace(id,change){
  const before=await planConfig(),next=structuredClone(before.config);change(spaceOf(next,id));
- const accepted=await wsCall({type:'houseplan/config/set',config:next,expected_rev:before.rev});
+ const accepted=await wsCall({type:'houseplan/config/set',config:next,expected_rev:before.rev,...coordinateWriteFields(before)});
  await expect.poll(async()=>spaceOf((await planConfig()).config,id)).toEqual(spaceOf(accepted.config,id));return accepted.config;
 }
 async function rectangle(page,host,name){

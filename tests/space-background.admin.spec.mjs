@@ -65,21 +65,37 @@ async function save(dialog) {
 }
 
 const layer = host => host.locator('.hp-space-background-image');
+const observedAssets = new WeakMap();
+function observeSignedAssets(page) {
+  const paths = new Set();
+  observedAssets.set(page, paths);
+  page.on('response', response => {
+    const url = new URL(response.url());
+    if (response.ok() && url.origin === new URL(HA_URL).origin &&
+      url.pathname.startsWith('/api/houseplan/content/assets/_/') && url.searchParams.has('authSig')) paths.add(url.pathname);
+  });
+}
 async function expectSignedImage(host, assetId, format, width) {
+  const path = '/api/houseplan/content/assets/_/' + assetId + '.' + format;
   await expect.poll(async () => {
     if (await layer(host).count() !== 1) return null;
-    return layer(host).evaluate(img => {
+    const image = await layer(host).evaluate(img => {
       const url = new URL(img.currentSrc || img.src);
       return {
         sameOrigin: url.origin === location.origin,
         path: url.pathname,
         signed: !!url.searchParams.get('authSig'),
+        blob: url.protocol === 'blob:',
+        assetId: img.dataset.backgroundAsset || null,
         width: img.complete && img.checkVisibility({ visibilityProperty: true }) ? img.naturalWidth : 0,
       };
     });
+    const signedSource = image.blob
+      ? image.assetId === assetId && observedAssets.get(host.page())?.has(path) === true
+      : image.path === path && image.signed;
+    return { sameOrigin:image.sameOrigin, signedSource, width:image.width };
   }, { message: 'the read-only surface painted the signed asset from HA' }).toEqual({
-    sameOrigin: true, path: '/api/houseplan/content/assets/_/' + assetId + '.' + format,
-    signed: true, width,
+    sameOrigin: true, signedSource: true, width,
   });
 }
 
@@ -87,6 +103,7 @@ const assets = async () => (await wsCall({ type: 'houseplan/assets/list' })).ass
 const background = async () => spaceOf((await planConfig()).config, space).settings?.background_images;
 
 test('space backgrounds upload in the editor and load as signed images in read-only HA', async ({ browser, page }) => {
+  observeSignedAssets(page);
   const sun = await getState('sun.sun');
   existingAssets = new Set((await assets()).map(asset => asset.asset_id));
   const dashboard = await wsCall({ type: 'lovelace/dashboards/create', url_path: dashboardPath,
@@ -121,6 +138,8 @@ test('space backgrounds upload in the editor and load as signed images in read-o
     try {
       const panel = await reader.newPage();
       const staticPage = await reader.newPage();
+      observeSignedAssets(panel);
+      observeSignedAssets(staticPage);
       await panel.goto('/houseplan');
       const readerCard = card(panel);
       await expectPlanDrawn(panel, readerCard);

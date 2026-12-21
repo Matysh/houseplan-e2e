@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import { compareTags } from '../scripts/tags.mjs';
 import { installedRecord, requireHooks } from './lib/contract.mjs';
 import { card, evidence, expectPlanDrawn } from './lib/ha-page.mjs';
-import { planConfig, planLayout, spaceOf, waitForConfig, waitForLayout, wsCall } from './lib/ha-ws.mjs';
+import { coordinateWriteFields, planConfig, planLayout, spaceOf, waitForConfig, waitForLayout, wsCall } from './lib/ha-ws.mjs';
 import { headerActionTarget } from './lib/header-actions.mjs';
 import { HP, hp } from './lib/hooks.mjs';
 import { centreOf, enterEditor, field, leaveEditor, openPlan, stage, toFloor } from './lib/plan.mjs';
@@ -30,14 +30,19 @@ requireHooks(test, 'stage@data-projection', 'stage@data-rotation', 'device-copy'
 restoreSeedAfterEach(test);
 
 async function setConfig(change) {
-  const { config, rev, opening_features_api: openingFeatures } = await planConfig();
+  const before = await planConfig();
+  const { config, rev, opening_features_api: openingFeatures } = before;
   change(config);
   await wsCall({ type: 'houseplan/config/set', config, expected_rev: rev,
+    ...coordinateWriteFields(before),
     ...(openingFeatures === 1 ? { opening_features_api: 1 } : {}) });
 }
 
 async function fixture(page, items) {
   await page.setViewportSize({ width: 1800, height: 1000 });
+  const before = await planConfig();
+  // Keep the intended physical offsets from the original f1 seed.
+  const scale = spaceOf(before.config, SPACE)?.coordinate_version === 1 ? 5 : 1;
   await setConfig(config => {
     config.settings.volumetric_view = false;
     for (const { id, name } of items) {
@@ -46,12 +51,13 @@ async function fixture(page, items) {
     }
     if (items.includes(LED)) {
       const floor = spaceOf(config, SPACE);
-      (floor.led_strips ??= []).push({ id: 'e2e132-led-shape', marker: LED.id, points: ENDPOINTS, active: true });
+      (floor.led_strips ??= []).push({ id: 'e2e132-led-shape', marker: LED.id,
+        points: ENDPOINTS.map(([x, y]) => [x * scale, y * scale]), active: true });
     }
   });
   const { layout, rev } = await planLayout();
-  for (const { id, position } of items) layout[id] = { s: SPACE, ...position };
-  await wsCall({ type: 'houseplan/layout/set', layout, expected_rev: rev });
+  for (const { id, position } of items) layout[id] = { s: SPACE, x: position.x * scale, y: position.y * scale };
+  await wsCall({ type: 'houseplan/layout/set', layout, expected_rev: rev, ...coordinateWriteFields(before) });
   return openPlan(page, { space: SPACE });
 }
 
@@ -130,6 +136,7 @@ test('#132 stored marker heights survive reload, preserve Flat and position clic
   await expectPlanDrawn(page, host);
   const svg = stage(host);
   await expect(svg).toHaveAttribute('data-projection', 'iso');
+  const currentCoordinates = spaceOf((await planConfig()).config, SPACE)?.coordinate_version === 1;
   const start = Number(await svg.getAttribute('data-rotation'));
   const angles = [];
   let opened = false;
@@ -138,7 +145,7 @@ test('#132 stored marker heights survive reload, preserve Flat and position clic
     const angle = (start + turn * 45) % 360;
     await expect(svg).toHaveAttribute('data-rotation', String(angle));
     let clickPoint;
-    await expect.poll(() => host.evaluate((node, ids) => {
+    await expect.poll(() => host.evaluate((node, {ids,currentCoordinates}) => {
       // The native canvas has no DOM bounds per mesh. Read its actually
       // presented bodies and camera, then use native input for the hit.
       const scene = node._plan3dHost;
@@ -153,10 +160,11 @@ test('#132 stored marker heights survive reload, preserve Flat and position clic
         const client = mesh.position.clone().project(camera);
         const x = box.left + (client.x + 1) * box.width / 2;
         const y = box.top + (1 - client.y) * box.height / 2;
-        const bottom = (mesh.position.y + mesh.geometry.boundingBox.min.y) / (node._gridPitch / node._cellCm);
+        const unitsPerCm = currentCoordinates ? 1000 / 240 : node._gridPitch / node._cellCm;
+        const bottom = (mesh.position.y + mesh.geometry.boundingBox.min.y) / unitsPerCm;
         return { bottom, x, y, hit: scene.pick(x, y) };
       });
-    }, [FLOOR.id, RAISED.id]).then(positions => {
+    }, {ids:[FLOOR.id, RAISED.id],currentCoordinates}).then(positions => {
       if (positions?.[1]?.hit === RAISED.id) clickPoint = positions[1];
       return positions?.map((position, index) => Math.abs(position?.bottom - [FLOOR.height, RAISED.height][index]));
     }), { message: `native 3D marker heights at ${angle}°` }).toEqual([expect.closeTo(0, 3), expect.closeTo(0, 3)]);

@@ -29,6 +29,7 @@ export async function checkWallBaseRelease(page, info) {
       room_opacity:.55, wall_fill:{c:'#516273',a:.38} };
     config.settings = { ...config.settings, volumetric_view:true };
     await wsCall({type:'houseplan/config/set',config,expected_rev:current.rev,
+      ...(current.coordinate_api===1?{coordinate_api:1}:{}),
       ...(current.furniture_workstation_api===1?{furniture_workstation_api:1}:{}),
       ...(current.opening_features_api===1?{opening_features_api:1}:{})});
     const truth = await pair();
@@ -68,7 +69,11 @@ export async function checkWallBaseRelease(page, info) {
       native=!!await svg.evaluate(liveFrame,{green:false});
       return native||await walls.count()>0;
     },{message:'paint an actual 3D frame or provide the legacy wall-base surface'}).toBe(true);
-    const probes={window,door,shoulders:[{x:window.x,y:window.y-.003},{x:window.x,y:window.y+.003}]};
+    // The seeded ground floor used 5 cm cells. Keep the same physical
+    // shoulder samples when the server has migrated that floor.
+    const shoulderOffset=floor.coordinate_version===1?.015:.003;
+    const probes={window,door,shoulders:[
+      {x:window.x,y:window.y-shoulderOffset},{x:window.x,y:window.y+shoulderOffset}]};
     const inspect=()=>native?host.evaluate((card,points)=>{
       const base=card._plan3dHost?.world.wallBase;
       if(base){

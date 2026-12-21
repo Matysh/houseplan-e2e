@@ -1,6 +1,6 @@
 import {expect} from '@playwright/test';
 import {hp} from './hooks.mjs';
-import {planConfig,planLayout,wsCall} from './ha-ws.mjs';
+import {coordinateWriteFields,planConfig,planLayout,wsCall} from './ha-ws.mjs';
 
 export const A='e_light_hallway_lamp_5', B='e_light_hallway_lamp_4';
 export const ENTITY='light.hallway_lamp_5';
@@ -16,12 +16,18 @@ export async function installTooltipFixture() {
   name:NAMES[m.id],model:'Tooltip witness with a long model description',size:2,tap_action:'toggle',
   value_badge:{...m.value_badge,enabled:false,position:'bottom'}}:{...m,hidden:true});
  await wsCall({type:'houseplan/config/set',config,expected_rev:current.rev,
+  ...coordinateWriteFields(current),
   ...(current.opening_features_api===1?{opening_features_api:1}:{})});
  await placeMarkers({[A]:{s:'f1',x:.4,y:.45},[B]:{s:'f1',x:.65,y:.45}});
 }
 export async function placeMarkers(patch) {
- const current=await planLayout();
- await wsCall({type:'houseplan/layout/set',layout:{...current.layout,...patch},expected_rev:current.rev});
+ const [config, current]=await Promise.all([planConfig(),planLayout()]);
+ // The f1 seed originally uses a 5 cm cell; fixtures specify its old
+ // fractional positions, not absolute current-coordinate values.
+ const scale = config.config.spaces.find(s=>s.id==='f1')?.coordinate_version===1 ? 5 : 1;
+ const positions=Object.fromEntries(Object.entries(patch).map(([id,pos])=>[id,{...pos,x:pos.x*scale,y:pos.y*scale}]));
+ await wsCall({type:'houseplan/layout/set',layout:{...current.layout,...positions},expected_rev:current.rev,
+  ...coordinateWriteFields(config)});
 }
 export async function observeMotion(page) {
  await page.addInitScript(()=>{
