@@ -1,4 +1,2111 @@
 {
   "schema": 1,
-  "frames": {}
+  "frames": {
+    "admin/00-vacuum-trail/vacuum-stored-trail.png": {
+      "sha256": "b13add20c07fd14b3638d35b366f92926484c0455a70c19867bd0823f28934d8",
+      "test": "the stored trail is drawn, a live run moves the robot and draws a trail the server keeps",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/beta185/185-attach-diagonal.png": {
+      "sha256": "1dc67647d237bd0d41fb49c2fb134b1c07125b176766e1d2e9556e813e0bce86",
+      "test": "dangling endpoint attach keeps exact graph identity through ACK, Undo Redo and reload",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/beta185/185-attach-room-wall.png": {
+      "sha256": "97a68baba33557a4ba9cc5df4e8c4d7b6e17eda2b5204bdd9e48e652ffb88b87",
+      "test": "dangling endpoint attach keeps exact graph identity through ACK, Undo Redo and reload",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/beta185/185-attach-vertical.png": {
+      "sha256": "0552dd5baa1799e2ba04b7336d6d588fa9230f72ac3d8e40643cda567cb6308b",
+      "test": "dangling endpoint attach keeps exact graph identity through ACK, Undo Redo and reload",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/compact-header-polish/editor-column-and-menu.png": {
+      "sha256": "3a2539f1d733b80d58bf8571a2faba5d5c14cf79d53fbdf270cbc0fad7c0bb29",
+      "test": "#1371 real HA keeps two ordinary rows and a bounded disclosure with stacked editor controls",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/compact-header-polish/pan-after-double-click.png": {
+      "sha256": "cdf7919792b4b36d966d7e9241da09aa0a35ca90a7922c5d050da626f633885e",
+      "test": "#1371 native scene pan survives double click in real HA",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/compact-header-polish/sidebar-native-closed.png": {
+      "sha256": "7591d9890a6e2d0beb77c50f2d032ebf1b8e9d995b45c1e9442d62eb7b131638",
+      "test": "#1371 native HA sidebar icon follows scrim and Escape without a second toggle state",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/device-height-132/selected-copy-of-raised-led.png": {
+      "sha256": "18ec2c9de83930773d8575c269684e2ccb74fdf5fef7daa9443d4926c21439e1",
+      "test": "#132 copying a raised LED strip preserves its independent form and undoes both saved records",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/device-settings-scroll/device-scroll-1000.png": {
+      "sha256": "83267e1f3bac2cdb1cdf7ed1438a5b545237061bcd63b682ac9b2fa5ea34d6e3",
+      "test": "device settings keep navigation and draft while native pane scroll and dropdowns remain usable",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/device-settings-scroll/device-scroll-1280.png": {
+      "sha256": "f57a43efeec5d5ee4d008a9d56bfc1f9a5007b948ded0f6af792387bc2a94029",
+      "test": "device settings keep navigation and draft while native pane scroll and dropdowns remain usable",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/device-settings-scroll/device-scroll-390.png": {
+      "sha256": "f3ea02e36b3c8026fc40dda339f35f5d751cd8fa93b0b524be3594e37a56af12",
+      "test": "device settings keep navigation and draft while native pane scroll and dropdowns remain usable",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/device-tooltip/lifecycle-cleared.png": {
+      "sha256": "571f97d02730bd1774a97ace7b2b3214b6c67704ec66fce0f77ed57b99809fd0",
+      "test": "device tooltip cancels pending and visible visits across mode, space, page hiding and remount",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/device-tooltip/live-ha-tooltip-masonry.png": {
+      "sha256": "189202d68bc6b56b06730af869a0a58324aadaf3a48b83b91e384fc650fbe0d1",
+      "test": "device tooltip holds its anchor through real HA updates in masonry",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/device-tooltip/ordinary-click-masonry.png": {
+      "sha256": "923d6ec8f8be007775145dcf71fe2a0d1823e988fcfa87b744e8ba3c734346dd",
+      "test": "device tooltip holds its anchor through real HA updates in masonry",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/device-tooltip/ordinary-click-panel.png": {
+      "sha256": "04c5ef9a6e088d374d5ab4eccf4040e0b48f4dea790bcc325234d47e187b6f2a",
+      "test": "device tooltip holds its anchor through real HA updates in panel",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/device-tooltip/tooltip-at-edge.png": {
+      "sha256": "f63d2e2dee8e1bc0afd38b1c4ec17ba8664f5201d324d75b22c5a8d066e74395",
+      "test": "device tooltip dwell and motion retire neighbouring visits, resize and reduced motion",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/editor-decor/backdrop-after-reload.png": {
+      "sha256": "87f6435b9740805e0f510ec4613ddb5ab33f9de94e0f526a80073c215e7ed2ad",
+      "test": "the backdrop image of a space is moved in its own tool",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/editor-decor/backdrop-before.png": {
+      "sha256": "39e38ebabf5881af3520812e6d814b1c795c2d345733e4e3f194f80861256ae8",
+      "test": "the backdrop image of a space is moved in its own tool",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/editor-decor/backdrop-moved.png": {
+      "sha256": "e8e631467d46e0b04182f79de016d2a52b05795f467c15c56cf4a0b2b06e6ea8",
+      "test": "the backdrop image of a space is moved in its own tool",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/editor-decor/furniture-after-reload.png": {
+      "sha256": "9c572d3d24697821beb08d04f3577eb302c5d4704029d7d0bde6baa1a64fbefd",
+      "test": "a sofa from the furniture palette is placed and kept",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/editor-decor/furniture-placed.png": {
+      "sha256": "e00c58b84cb1f5f07bd2b2a358a9a043ba0ccecb46a45822c270385a7e8455ea",
+      "test": "a sofa from the furniture palette is placed and kept",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/editor-decor/image-after-reload.png": {
+      "sha256": "193b7fc2527f7d5957d2ed1244a80d01e802d619d25c5c0ec2bb42c829e06c9d",
+      "test": "an uploaded image is placed on the plan and served back after a reload",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/editor-decor/image-placed.png": {
+      "sha256": "d019ae37bf5d4553956eeddc9f501f1d397608a57919a0bbc30af4e9addcfb90",
+      "test": "an uploaded image is placed on the plan and served back after a reload",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/editor-decor/shapes-after-reload.png": {
+      "sha256": "3b95d6a52885cd1d5f2bb0f30efce87774f31c3009385d460e3698ef77014448",
+      "test": "a rectangle, an oval and a line are drawn and kept",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/editor-decor/shapes-before.png": {
+      "sha256": "afabb102d590f91f51d84025b32cf5561f4342018a049e64fd4b2645fd501bcb",
+      "test": "a rectangle, an oval and a line are drawn and kept",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/editor-decor/shapes-drawn.png": {
+      "sha256": "f90e447b6530e96140abb8a56f9506176e630d560037a6d7dbd44f0c92c2241d",
+      "test": "a rectangle, an oval and a line are drawn and kept",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/editor-decor/text-after-reload.png": {
+      "sha256": "67da66318ebc407a9a3698495cd0185903f786667333b0024031dc8250e7abcf",
+      "test": "a text with a live Home Assistant value is placed and shows the value",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/editor-decor/text-dialog.png": {
+      "sha256": "12f3c45bbdbc278c61281b1bfdee3a599669fb78eec4c333b286b71b200246ec",
+      "test": "a text with a live Home Assistant value is placed and shows the value",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/editor-devices/beta5-device-delete-history.png": {
+      "sha256": "83dccf85be099f883d9a958122e1b10fce74c657a20eaadfb439114fd05a84ea",
+      "test": "a device is moved with undo and redo, renamed and copied, and the plan keeps it",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/editor-devices/device-after-reload.png": {
+      "sha256": "a5574d0f920f5bfc144f15034239d9d54f93462155bf7f89672a6a5b168dc83c",
+      "test": "a device is moved with undo and redo, renamed and copied, and the plan keeps it",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/editor-devices/device-before.png": {
+      "sha256": "6c8856221eb92713cb2b7ea5601676beadabbbf819c8e8b7348a3c95ed801acb",
+      "test": "a device is moved with undo and redo, renamed and copied, and the plan keeps it",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/editor-devices/device-copied.png": {
+      "sha256": "c9caff561c707c7177cef0852443b2399e3f918f4374cd0931b2ce5825e7e838",
+      "test": "a device is moved with undo and redo, renamed and copied, and the plan keeps it",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/editor-devices/device-moved.png": {
+      "sha256": "dbe498aeb60101505c65c0b57491478f105f73bc38f63ec1aed47a8f82f2d0d3",
+      "test": "a device is moved with undo and redo, renamed and copied, and the plan keeps it",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/editor-devices/device-settings.png": {
+      "sha256": "89b0bebe73fe3b8e0ff6a06762afacfb9bccb2f9cc5abef286d41e344f26b848",
+      "test": "a device is moved with undo and redo, renamed and copied, and the plan keeps it",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/editor-devices/magnets-after-reload.png": {
+      "sha256": "a5ccd6b20b60f569fa9b6b678ce8120f07f1d04efb3acb9472a6964f7faf79d2",
+      "test": "two devices pulled together by the magnets form one outlined group",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/editor-devices/magnets-before.png": {
+      "sha256": "6c8856221eb92713cb2b7ea5601676beadabbbf819c8e8b7348a3c95ed801acb",
+      "test": "two devices pulled together by the magnets form one outlined group",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/editor-devices/magnets-grouped.png": {
+      "sha256": "3fb1754fc8ce4d8e17d28a051300200c0d42395c3e6fa459b2c0467bd1122912",
+      "test": "two devices pulled together by the magnets form one outlined group",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/editor-devices/properties-after-reload.png": {
+      "sha256": "3f761d38b49f50834fb3281cf0eee612a2fc668817cd40c53374ded72bb8c45c",
+      "test": "the Properties panel changes the size of the selected device",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/editor-devices/properties-card-1023.png": {
+      "sha256": "87e9737dd5082307069058110d2a3a3deb685d6013efa7d7badd71e4a44b9568",
+      "test": "Properties follows the real card width at 1023, 1024 and 1025 without losing selection",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/editor-devices/properties-card-1024.png": {
+      "sha256": "e1b6868ecbc159c5c29072a00f7ed2326a1ccd59d15e7742c79a0cc1845ab868",
+      "test": "Properties follows the real card width at 1023, 1024 and 1025 without losing selection",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/editor-devices/properties-card-1025.png": {
+      "sha256": "79538c40b0087cda64b4a0926aed5b700a98314a30ba69afc746b98321ad8508",
+      "test": "Properties follows the real card width at 1023, 1024 and 1025 without losing selection",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/editor-devices/properties-size.png": {
+      "sha256": "8a5fd3ede0560abab5347a021fde75e8511e1fa2f96d043cbd185a0092b0edda",
+      "test": "the Properties panel changes the size of the selected device",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/editor-plan/beta5-room-label-delete-history.png": {
+      "sha256": "a48c0800f690d53cb6fc6d6ba4bd3e5f8dabdc1ce9a658c37fd51dcdc64648d2",
+      "test": "a room deleted with its walls kept is created again in the same walls",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/editor-plan/node-after-reload.png": {
+      "sha256": "2e5973e5ab8e426df4163cd1c91de1087c2be50efbed1a36fa9dea5fd659f4e4",
+      "test": "a wall node is dragged to a new point",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/editor-plan/node-after.png": {
+      "sha256": "1f894a9b71530ef0e6e7d4a508fc9ab2fbd538dd3786f02c1b204d322bd00eb6",
+      "test": "a wall node is dragged to a new point",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/editor-plan/node-before.png": {
+      "sha256": "cb2d1e9679d54ff1e812e74513331c0ae9a845e0921b7ad7cd85b0f2637a099a",
+      "test": "a wall node is dragged to a new point",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/editor-plan/resize-after-reload.png": {
+      "sha256": "9d54e3d61a091797365ca2f0236603bb85e9814adeca62754a4141221289fdfe",
+      "test": "a room is resized by dragging its wall",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/editor-plan/resize-after.png": {
+      "sha256": "3a02bddf02e7cc0035164fa368b6a77d413cfcbaf019a3c107ff22bd99b843e8",
+      "test": "a room is resized by dragging its wall",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/editor-plan/resize-before.png": {
+      "sha256": "9cd8baf6e95fd21e0fd09e2f126ddacd32accbef917f241d5737de2fe492c35e",
+      "test": "a room is resized by dragging its wall",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/editor-plan/room-delete-before.png": {
+      "sha256": "680653d53483e25ab927eff03ba9d1c6a3cf161d10fc9c2c1ed03f383af945fa",
+      "test": "a room deleted with its walls kept is created again in the same walls",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/editor-plan/room-deleted.png": {
+      "sha256": "b53ead15c80c4697c6e6ccb6fb3f42ac02f93cd811e03f70f0f3928d8e46286a",
+      "test": "a room deleted with its walls kept is created again in the same walls",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/editor-plan/room-recreated-after-reload.png": {
+      "sha256": "72b323194b096b8d7261ed8e09e4101b1ef7fcc9e976604dfedc156956d0c989",
+      "test": "a room deleted with its walls kept is created again in the same walls",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/editor-plan/walls-after-reload.png": {
+      "sha256": "fe359c22db78e60c860d446e13300ae42334444f6bd0500f552392c8f03d86bf",
+      "test": "walls drawn into a closed contour become a saved room",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/editor-plan/walls-before.png": {
+      "sha256": "415e91f1a66ebe792b791e170662da0559e9d78d7d0188b1f059b8bc75cafe60",
+      "test": "walls drawn into a closed contour become a saved room",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/editor-plan/walls-inside-free-contour-undone.png": {
+      "sha256": "3a7da312ee356d5287bb7832a4aff12a6828fff00ef42d7b7ed2503c229440bd",
+      "test": "a room deleted with its walls kept is created again in the same walls",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/editor-plan/walls-room-dialog.png": {
+      "sha256": "cb8b4b79b57f927bc690345acc75ac6302dc4e956ef5373f13b2aa8a0f859904",
+      "test": "walls drawn into a closed contour become a saved room",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/editor-plan/walls-room-saved.png": {
+      "sha256": "8737d2a3314d018289e03f8ae68124a84934f131a3cca89fbed7c3ef3d925b3b",
+      "test": "walls drawn into a closed contour become a saved room",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/editor-plan/zero-wall-after-reload.png": {
+      "sha256": "67a6a4171da4a02fa68651a27b321d309b160f1b88a53aea150e7482abc40e6a",
+      "test": "a zero-thickness wall is drawn and kept as an axis without a body",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/editor-plan/zero-wall-view.png": {
+      "sha256": "67a6a4171da4a02fa68651a27b321d309b160f1b88a53aea150e7482abc40e6a",
+      "test": "a zero-thickness wall is drawn and kept as an axis without a body",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/house-transfer/house-after-reload.png": {
+      "sha256": "ab5be42771a44ef751c311c0f56e966fff41c0fae4bd7314a14cda76db915f63",
+      "test": "a plan-only house ZIP preserves images and inter-floor stairs, cancels, then appends without replacing the home",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/house-transfer/house-export-dialog.png": {
+      "sha256": "9acef75467f57be81547a13d3ea0245ac971359e7bd6fdaacc76a57c994a52fb",
+      "test": "a plan-only house ZIP preserves images and inter-floor stairs, cancels, then appends without replacing the home",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/isometric-product/card-editor-is-flat.png": {
+      "sha256": "73136cf4c687c9e818548078399582f51494f067e21043658cbd87d63dc64e66",
+      "test": "native 2.5D card uses all camera sides and a read-only Flat editor round-trip",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/isometric-product/desk-corner-detached.png": {
+      "sha256": "c70fa2ac580d79bdf1c80fdeddde20863fa181b0276afa2aa17201602f857f05",
+      "test": "native desk_corner workstation is one saved/undoable operation and survives real HA reload",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/isometric-product/desk-corner-detachment-undone.png": {
+      "sha256": "35ab5d08cf6924b55769ffde07333bd50b1e15ea528c41bf1483884a5a50ee35",
+      "test": "native desk_corner workstation is one saved/undoable operation and survives real HA reload",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/isometric-product/desk-detached.png": {
+      "sha256": "9a872547aa14cd7ac31a0de4feec927cf717609939e7949f1cd2837563d8099f",
+      "test": "native desk workstation is one saved/undoable operation and survives real HA reload",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/isometric-product/desk-detachment-undone.png": {
+      "sha256": "85a43159bab1363c80ee09000cf473da320a675a7ba488f8de4968b19349d26c",
+      "test": "native desk workstation is one saved/undoable operation and survives real HA reload",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/isometric-product/panel-editor-is-flat.png": {
+      "sha256": "0e963d1128c1183a007b4f2090fcd352f6e4707fdba046ba15d2566d1d301d35",
+      "test": "native 2.5D panel uses all camera sides and a read-only Flat editor round-trip",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/light/light-off-again.png": {
+      "sha256": "11e9f098681700b8750a307d8c46c9f1f3a7b65808ca0f77a74e46debc3babde",
+      "test": "a lamp switched on in Home Assistant spreads its light on the plan, and off removes it",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/light/light-off.png": {
+      "sha256": "395457895f78fb08aebbd864440d0dd983e5e7c699fea5fe4c4c9b7cf857b541",
+      "test": "a lamp switched on in Home Assistant spreads its light on the plan, and off removes it",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/light/light-on.png": {
+      "sha256": "0beb71253ca683dfa961dfe0965b31c482fe6f791a3f26e900940f7577d566f3",
+      "test": "a lamp switched on in Home Assistant spreads its light on the plan, and off removes it",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/mixed-opening-sections/mixed-door-after-reload.png": {
+      "sha256": "b0f6ddae6a7a3ad39177b6dbda5fb8e907cab422fd6cae6a322633934a168b4b",
+      "test": "mixed door and window sections retain their order, widths and entities after a real HA reload",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/mixed-opening-sections/mixed-opening-draft.png": {
+      "sha256": "257c190bef12dc815c83b693dc50ec4b352c8f1ec0c419ce3239f94af9264014",
+      "test": "mixed door and window sections retain their order, widths and entities after a real HA reload",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/opening-features/independent-leaves-saved.png": {
+      "sha256": "f5a642258659871d64ec57fd3f4d69d78273846cc783fefed6fb35ce6a16c429",
+      "test": "independent window leaves survive real HA Save/ACK/reload and follow their assigned source",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/opening-features/sliding-manual-door-after-reload.png": {
+      "sha256": "f79739e61e19c2cca8abbfb742c54a491f5ff0c49b1ef9edd9ae59bb7b1eedfe",
+      "test": "independent window leaves survive real HA Save/ACK/reload and follow their assigned source",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/panel-header/lovelace-has-no-houseplan-menu.png": {
+      "sha256": "c650b84491baa0b8d17036c6a1dfbc0871164145d0b88d2163902e4582564ba9",
+      "test": "the native HA menu follows width and the real sidebar preference, and stays outside Lovelace",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/panel-header/native-ha-wide-hidden-sidebar-menu.png": {
+      "sha256": "bb23dca8eed07451f6b457e7008bdd0b1f3449fb88e7ce0e2d45346037008d68",
+      "test": "the native HA menu follows width and the real sidebar preference, and stays outside Lovelace",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/panel-header/single-border-dark.png": {
+      "sha256": "0db4df775e1920923f9b483ebbe71e3e77f34a7f837b48441e70e3f5c64e58d8",
+      "test": "#1428 native editor/dialog return and composite keyboard focus use one border",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/panel-header/single-border-light.png": {
+      "sha256": "8b2b6eadc9361654712e305119b50c2d0bedcf4705e0fd9676b6139747382463",
+      "test": "#1428 native editor/dialog return and composite keyboard focus use one border",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/panel-kiosk/cold-kiosk-no-outer-header.png": {
+      "sha256": "0bb604be711d03a8adddc3728556b4c1273dfb22db9c6784949bb74abe3d006f",
+      "test": "1103-1 cold path and query kiosk remove both headers and all editor entries",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/panel-profiles/cold-server-profile.png": {
+      "sha256": "94c5853af4cb1874f010cc180444cf5b17cc424a40b46fdebb08e1c75159b1b7",
+      "test": "a cold saved profile opens its floor, rotation, sizes and display defaults",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/panel-profiles/legacy-profile-native-migration.png": {
+      "sha256": "df65e5a7b3998a8c3923b53651846835f8ad9f9e77fc3cb00965dde315361011",
+      "test": "a cold saved profile opens its floor, rotation, sizes and display defaults",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/panel-profiles/profile-url-local-precedence.png": {
+      "sha256": "f56aa84a42bec480cd0498d9367c561019ee111ee3cf774dc64cc6ed07f2c99b",
+      "test": "URL overrides outrank profile and native local choices without persisting them",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/panel-profiles/readonly-live-profile-adopted.png": {
+      "sha256": "822f8e586afc96134175c91d896f6b758d222110b22eca35898b775c924bec41",
+      "test": "a native admin Save reaches a real read-only screen live with zero extra config GETs",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/pdf/pdf-dialog.png": {
+      "sha256": "510603a1c65d2b840a8d05829c7080086a71b6796454870eb6e4d929894aeac3",
+      "test": "the current space downloads as a real PDF",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/pdf/pdf-without-room-names.png": {
+      "sha256": "a877ce50b5e5173182b29d572dbebf612a14bd29841b4c376965abd945d1f123",
+      "test": "switching room names off in the dialog changes the PDF",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/regressions-beta4-extra/composite-after-reload.png": {
+      "sha256": "2db1a5ea6e812a1d51792553a724e4ddfabe259203ce546ed96a3e828da90ea1",
+      "test": "#1265 composite 874 native closure preserves parent, neighbour and source material through real ACK/history/reload",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/regressions-beta4-extra/dependent-corner-after-reload.png": {
+      "sha256": "613bbc5d2d3a498be34d310eadb531e1cdb5f62400caffb532f094e84a62c851",
+      "test": "#1264 native seam Resize preserves the exact dependent corner belonging only to fixed rooms",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/regressions-beta4-extra/first-floor-after-reload.png": {
+      "sha256": "75f4beaec2885871c6c68f4b470e3af170744103fdaa7de6e1000c97216a2dc0",
+      "test": "#1264 first-floor Resize minus3, Keep room-f, Resize plus1, Keep room-b has no new hidden or mixed-role material",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/regressions-beta4-extra/promotion-real-refusal.png": {
+      "sha256": "a54e939397956f7a2884d9171f49fbc6ee15a1fe293eb9213dd7930edb22a241",
+      "test": "#1265 a real refused promotion Save preserves storage and a native retry commits the exact host",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/regressions-beta4/both-faces-after-reload.png": {
+      "sha256": "61d7796cbe36241dda6e229bf379688981e38eb5e4cb1dc8c22f1bbd8f880a0b",
+      "test": "#1265 a Draw segment cut by an existing divider saves both room offers with exact shared identity",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/regressions-beta4/contact-cancel-before-next-move.png": {
+      "sha256": "44e2b5011ec9870bbbea01fabae7e4dd43d75993f438678ecfab8228a151a431",
+      "test": "#1263 one Escape cancels a contacted device drag before up, then native history and reload stay exact",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/regressions-beta4/contact-history-after-reload.png": {
+      "sha256": "c682c5ad97d51b4ebdd02e0c52cf58b3193e4b8e561408c1a032a4b6e24c561b",
+      "test": "#1263 one Escape cancels a contacted device drag before up, then native history and reload stay exact",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/regressions-beta4/held-centre-shoulders-and-tick.png": {
+      "sha256": "4def1a01faaaa2acd1970d376db5db6bf2a210aa7f218c952c3ab7d1cc8d93f6",
+      "test": "#1278 #1267 opening Escape is inert; own-wall centre snap with Shift survives ACK and reload",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/regressions-beta4/incident-material-refusal.png": {
+      "sha256": "36705a6f4f8853c652786ec61f39e65429a03eb090eb869c44b1c5434489de1d",
+      "test": "#1264 an independent incident material obstacle safely clamps Resize without a storage write",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/regressions-beta4/incident-resize-after-reload.png": {
+      "sha256": "c3741fcc9cef40c7c7feb1fd303dad86abfd409f691a15395fa3012dfd9c9ad7",
+      "test": "#1264 native Resize nodes the fixed neighbour, preserves independent material and opening child through history",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/regressions-beta4/opening-after-reload.png": {
+      "sha256": "a7c3782faca0dcedb716c3797889237617146871f04ab1868a97a8bde907aad1",
+      "test": "#1278 #1267 opening Escape is inert; own-wall centre snap with Shift survives ACK and reload",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/regressions-beta4/promotion-after-reload.png": {
+      "sha256": "219a34316cd16b87a4942d341b906c8cdc2f51771f2229abe6ea74de0c5cee6d",
+      "test": "#1265 promotion retains source atoms and the exact opening host after real Save",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/regressions-beta4/promotion-residual-after-reload.png": {
+      "sha256": "44478de021355114095180f0412dc6f3f9c69b081e2a0de8bd9b269c7183cfa2",
+      "test": "#1265 promotion-residual retains source atoms and the exact opening host after real Save",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/regressions-beta4/resize-held-before-up.png": {
+      "sha256": "3321196e96fc4beb07ffb8670e69ce931deafc46f1264f05309d0dacd784cea3",
+      "test": "#1264 native Resize nodes the fixed neighbour, preserves independent material and opening child through history",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/regressions-beta4/split-thickness-after-reload.png": {
+      "sha256": "f94e9cf820fab5dbeb3e8a1145c1ec9958a952832d50cd0e215abe02631fc2ef",
+      "test": "#1279 classic Split has one physical divider and exact all-wall thickness history",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/room-face-spurs/dangling-wall-after-real-reload.png": {
+      "sha256": "367b9134966528844d909408f10f7276544f281530dcd325162fc3c92665b36e",
+      "test": "a closed contour with a dangling wall creates one room without changing the wall or opening",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/room-face-spurs/dangling-wall-room-hover.png": {
+      "sha256": "e2d833278289900e75174fca63a091a2a31a5c3007fbcd4555ed0feb64dc77d9",
+      "test": "a closed contour with a dangling wall creates one room without changing the wall or opening",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/room-face-spurs/open-perimeter-no-room.png": {
+      "sha256": "30662a31c8680ada87f36115226dd164962be8c959aab20703cf941c37e8630e",
+      "test": "an open perimeter with a dangling wall does not offer or save a room",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/selective-invalidation/copy-after-refused-save.png": {
+      "sha256": "0c832663c261b01371ec47bd99ef25f122e97dbd8e4413a3fbc6f9b1c7da4dcd",
+      "test": "a confirmed Save refusal leaves server truth intact and does not poison subsequent Copy and history",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/selective-invalidation/copy-move-delete-history-replayed.png": {
+      "sha256": "cf27ea243094412596b6cdf4224f31c77ba957f20ef855f552c914632eacd259",
+      "test": "a confirmed Save refusal leaves server truth intact and does not poison subsequent Copy and history",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/selective-invalidation/history-final-reloaded.png": {
+      "sha256": "7dbaa3090cd9b6798e6a5224377e8f167f6dcde17c961f4583f3d0f85f9dd31e",
+      "test": "a confirmed Save refusal leaves server truth intact and does not poison subsequent Copy and history",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/selective-invalidation/inactive-floor-shown-latest.png": {
+      "sha256": "194a8b756710feebf0772232f885d861d90a7b68e3a6f267b48162a2ef2d2ed5",
+      "test": "an HA update on an inactive floor is current when that floor is shown",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/selective-invalidation/inactive-floor-source-updated.png": {
+      "sha256": "18c508eff02690b6cbdb299e34bf7d7fc996479828f52b797ee76d7ceed8d553",
+      "test": "an HA update on an inactive floor is current when that floor is shown",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/selective-invalidation/save-real-ack-held.png": {
+      "sha256": "769a5eacf3bfe41ba653272a35252a0548cf239a385f06ac020c2846f4aabe53",
+      "test": "Save remains pending until its real HA ACK, then closes and survives reload",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/selective-invalidation/save-real-ack-reloaded.png": {
+      "sha256": "70c52c5fb668385e40cedcd23ddaecddf1b5bc6e1c4c68daa9cf369db7a67854",
+      "test": "Save remains pending until its real HA ACK, then closes and survives reload",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/selective-invalidation/save-real-refusal.png": {
+      "sha256": "9ef8ec36d0518aa345b69a492b0a91a0f8f8057fd112b708a883044ff910b9dc",
+      "test": "a confirmed Save refusal leaves server truth intact and does not poison subsequent Copy and history",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/settings/general-after-reload.png": {
+      "sha256": "6e32f2c2e0dbb54d6a51792f421710ed5dfb17b936777478096851d16c948b75",
+      "test": "General settings: a toggle is saved for the whole installation",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/settings/general-changed.png": {
+      "sha256": "4fcacf20d201ad977fbc8cc351769d49588883ff3cd6ba1b42daa624026f3b38",
+      "test": "General settings: a toggle is saved for the whole installation",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/settings/marker-after-reload.png": {
+      "sha256": "c6e6cab9b40e9b1354219423472f1a3fe46564fdf1055bf20cee9c36883efc1d",
+      "test": "Device on the plan: a new display is saved and shown again",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/settings/marker-display-changed.png": {
+      "sha256": "e974bb3b865901f0bfd4fb8ef5d0b8afdc94851ef93f714e300c34e8cf7af740",
+      "test": "Device on the plan: a new display is saved and shown again",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/settings/room-after-reload.png": {
+      "sha256": "21810fa1d8d62a6fbbe0dbb22d4656eb00d9784179ca1f943528ba3db5db9428",
+      "test": "Room settings: a renamed room shows its new name on the plan",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/settings/room-renamed.png": {
+      "sha256": "ad6208b2318540d3ad1d1bb344de12c1cb19738abb8c68dab956c2239db7e537",
+      "test": "Room settings: a renamed room shows its new name on the plan",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/settings/settings-focus-dark.png": {
+      "sha256": "d514301bb9637cac540ee380b2fa55a8fb8fa7cb69ca53d6fe803f0e98986808",
+      "test": "#1428 real settings chips and compass retain one native Tab border",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/settings/settings-focus-light.png": {
+      "sha256": "4b0b179d076dbcdc8350e8d8d03b21ede3c2d0acd3fdad526484563f5d23f19c",
+      "test": "#1428 real settings chips and compass retain one native Tab border",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/settings/space-after-reload.png": {
+      "sha256": "ce13ca63549624b1f5e83744dbeae22df3c904cde485526dc0d40548da4668c6",
+      "test": "Space settings: a renamed space keeps its new name",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/settings/space-renamed.png": {
+      "sha256": "b8ccd7e1726acbfede1a414daea32be04410b3add8495b2872be75968784e668",
+      "test": "Space settings: a renamed space keeps its new name",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/space-copy-lifecycle/copy-cancel-returned-settings.png": {
+      "sha256": "d5f0a6132e4ffcc027301a7632c6e774bde59c3600742e5c6646f23b080c43cb",
+      "test": "space-copy name survives the retired HA settings shell and Cancel keeps configuration",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/space-copy-lifecycle/copy-composition-00-after-reload.png": {
+      "sha256": "63e14072ebbad46b632889eb56fe034dce7ddb9b2f0a81e85979c1fb69ad60c5",
+      "test": "space-copy furniture and decor choices persist all four combinations without changing the source",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/space-copy-lifecycle/copy-composition-01-after-reload.png": {
+      "sha256": "a98762533d4c9ca4411fc398823546f99ef308b806133f0fd89fce46135a1eb6",
+      "test": "space-copy furniture and decor choices persist all four combinations without changing the source",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/space-copy-lifecycle/copy-composition-10-after-reload.png": {
+      "sha256": "96fec043fb4a1118f85cba164a37e26afbff1baeb35a1aba2201abc63e51bca3",
+      "test": "space-copy furniture and decor choices persist all four combinations without changing the source",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/space-copy-lifecycle/copy-composition-11-after-reload.png": {
+      "sha256": "577f9e1cdfdb79a47c7c98346eb4605dde06c01a4f650d98ddb02eacaed8ab2d",
+      "test": "space-copy furniture and decor choices persist all four combinations without changing the source",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/space-copy-lifecycle/copy-name-retained.png": {
+      "sha256": "009143b8ff8b353637623785ff6b5ae3f7417bbd816080c51a0f5a9c90d1c923",
+      "test": "space-copy name survives the retired HA settings shell and Cancel keeps configuration",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/spaces/beta5-space-delete-undone.png": {
+      "sha256": "414a7938e70918e4313c7b20e474777137f1c65d050db2b12d62d327e5b4f217",
+      "test": "a space is added, kept after a reload, and deleted again",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/spaces/space-add-dialog.png": {
+      "sha256": "e63b60719d5b269f3534ecd75123d6fb384e9db7cd3fb88360cb7914b1ba79d4",
+      "test": "a space is added, kept after a reload, and deleted again",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/spaces/space-added.png": {
+      "sha256": "5ee261b5d510713ab1506a38b54934ea401a10fb84167f48b8ee170d685011df",
+      "test": "a space is added, kept after a reload, and deleted again",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/spaces/space-delete-confirm.png": {
+      "sha256": "d73d6fdb992544d82cd444789e63c5ce3c1c2ceeebd30a16ccf2f39f8a92b954",
+      "test": "a space is added, kept after a reload, and deleted again",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/spaces/space-deleted.png": {
+      "sha256": "c0b11b297acea72c3e50905d9c37242af39bc9855c883560234d955735e6e06d",
+      "test": "a space is added, kept after a reload, and deleted again",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/static-sync/config-and-legacy-refreshed.png": {
+      "sha256": "67cf634740d8daa4a8d8d8141e4412d3722a855f86d8e096f1cf49fe59957cd2",
+      "test": "new configuration refreshes config and advertised capabilities, while layout-only and legacy events retain the other half",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/static-sync/real-connection-handoff-lower-revision.png": {
+      "sha256": "898a1cb67f614dd7b57751ac97abf6ab297bb6db443e511b51ec98cfd9f82d97",
+      "test": "held old reads cannot replace newer events, and a real connection handoff drops the old revision high-water",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/static-sync/virtual-light-after-layout.png": {
+      "sha256": "8a84f84285a6cb21055f7427c21481ca25d0867e42a5b62026b99609d8d83d7c",
+      "test": "a real virtual-light event paints immediately and survives a layout-only refresh",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/summary/summary-after-reload.png": {
+      "sha256": "54199e90d2c7367ba3d816b658ddb2159408a2f06183faac94340da8a02a3538",
+      "test": "the summary panel is shown, its values are drawn and its title and values are edited",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/summary/summary-edited.png": {
+      "sha256": "0d73c0b13b326a6b7b3d7468cbbae170e3c454cdfe19c7d40a7fae54ec096fd5",
+      "test": "the summary panel is shown, its values are drawn and its title and values are edited",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/summary/summary-settings.png": {
+      "sha256": "e5a465d13064544a163c973a8db2557340991d1c881dbf98f964462ab49283d9",
+      "test": "the summary panel is shown, its values are drawn and its title and values are edited",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/transfer-export/export-full-dialog.png": {
+      "sha256": "c36edc7361232be67ba7cca08eab01cce81f51f0bd500a41e737e4148af809e2",
+      "test": "a complex plan exports as a complete ZIP with its backdrop, pictures and Zigbee snapshot",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/transfer-export/export-plan-only-dialog.png": {
+      "sha256": "27f0b4d18667c55867967995de0b14ce1cc5d3f5fd7a4f9454da4b8340b0efe7",
+      "test": "the current space exports as JSON, and as its plan only",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/transfer-export/export-report.png": {
+      "sha256": "3927f0049302ee4a45fbb258f0ece6310fc3cc22fdc6d90673627195564c285d",
+      "test": "a plan with problems: the export names them and gives the repaired, incomplete copy",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/transfer-export/export-space-dialog.png": {
+      "sha256": "ae297bef24d4337df9af7f8205e6dcf90f013db1ff53f855f33bf5d4f2099f7f",
+      "test": "the current space exports as JSON, and as its plan only",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/transfer-import/import-dirty-after-reload.png": {
+      "sha256": "e9e924000b547416145d8931487e658ec3c1f8de9b1f05a88fee1a6b0dbe11b0",
+      "test": "a dirty ZIP: the preview names every problem, the import keeps the plan sound, undo brings the old plan back",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/transfer-import/import-old-json-after-reload.png": {
+      "sha256": "1f83793eea480de878528285181f6fda9fa68ca244979456e8e324c973d6c4a9",
+      "test": "a JSON from House Plan 1.62 on another Home Assistant is migrated to the current plan model",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/transfer-import/import-old-json-preview.png": {
+      "sha256": "b5c6e6e416f48c2301661d3ce2b61f9764a640d5b7d6d97b1f3109db19cbc917",
+      "test": "a JSON from House Plan 1.62 on another Home Assistant is migrated to the current plan model",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/transfer-import/import-refused-damaged-zip.png": {
+      "sha256": "e506bb9e8a7cdbd504188c761b8b631367d4aef39b4019e8c1c8527743b8a98b",
+      "test": "damaged, wrong and invalid files are refused and the plan stays as it was",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/transfer-import/import-space-added.png": {
+      "sha256": "e20403987fd32b9c5b797dd9427c36bebecf1c293b8aba8e94a9c52f7bf9789e",
+      "test": "a space exported as JSON comes back as a new space, devices already on the plan skipped",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/transfer-import/import-undone.png": {
+      "sha256": "48487005b4b765ff50bfaa977d9208c42cb2922f2c546bf6582a1a6993d14b40",
+      "test": "a dirty ZIP: the preview names every problem, the import keeps the plan sound, undo brings the old plan back",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/zz-restart/after-restart.png": {
+      "sha256": "ff426a856e783df2f6901d128115988d380dd9f6d5cd3f26487b1e9fcf6f76bc",
+      "test": "an open plan survives a Home Assistant restart and is live again",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "first-run-admin/first-space/beta5-native-diagonal-saved.png": {
+      "sha256": "700189c3c8c5ad2821b50e83f6959b9f9a6f30945d48abbf684588f745103714",
+      "test": "from the sidebar page to a saved first space without any image",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "first-run-admin/first-space/beta5-native-optimize-no-op.png": {
+      "sha256": "1c673db64537d877992bf56f15c2eefab81d8a13f4cdc92b65f3ab9ab46f96c6",
+      "test": "from the sidebar page to a saved first space without any image",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "first-run-admin/first-space/empty-admin.png": {
+      "sha256": "67d43a8782bd0603548839ec5d612a9264bd3de4af18e3813e49dfd11cf82951",
+      "test": "from the sidebar page to a saved first space without any image",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "first-run-admin/first-space/exact-first-space-moved.png": {
+      "sha256": "43e7772d58ba96e923f7d9bc4c96f5795cdb208f9a7f73f8e234f5f238e02453",
+      "test": "from the sidebar page to a saved first space without any image",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "first-run-admin/first-space/exact-first-space-reloaded.png": {
+      "sha256": "d93f8506e1450ce1883016e8ff776fcd9be8b016fdde97e52c864e9e56763629",
+      "test": "from the sidebar page to a saved first space without any image",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "first-run-admin/first-space/first-space-created.png": {
+      "sha256": "a99aa1b7f30651fbba4f1ec63e1b8bdecbd8794cf702873b8002885fdd2e023d",
+      "test": "from the sidebar page to a saved first space without any image",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "first-run-admin/first-space/first-space-dialog.png": {
+      "sha256": "e6febbd54e024a3b6bfeb3a3c9bc00cbbab4a5ba038a87aff2e6b46655bd2bdd",
+      "test": "from the sidebar page to a saved first space without any image",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "first-run-admin/first-space/single-space-narrow-header.png": {
+      "sha256": "6bb536609c1fea5375226e56cabbbbd51d0171fb7c540c903db19a8415c0763e",
+      "test": "from the sidebar page to a saved first space without any image",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "first-run-viewer/empty/empty-viewer.png": {
+      "sha256": "8f02d954a077d82bf96e910eb9a08b2d59818995eba60257b34e4fb3e993b5cc",
+      "test": "a non-admin sees a calm read-only empty state, no create action",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "mobile/panel-kiosk/native-mobile-kiosk.png": {
+      "sha256": "712386947efb8f27469f860f166eeca49f1651f15c5218ea25b8f080edcbce29",
+      "test": "1103-6 mobile all/fixed native swipe, pinch, pan, double tap, local sizes and orientation",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "upgrade/upgrade/after-reload-new-bundle.png": {
+      "sha256": "bd186ea0f9a65bcf7204ffeeba954b5cd651899b21422afaad1605ce1aa020b9",
+      "test": "an open browser follows an integration update after the HA restart",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "upgrade/upgrade/before-update.png": {
+      "sha256": "7eb70949e611e117c8025f73b56c87916c94f11bc9eef010179574d97f96a8f5",
+      "test": "an open browser follows an integration update after the HA restart",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "viewer/panel-profiles/readonly-new-profile-new-identity.png": {
+      "sha256": "c95de50c9f16297fb0f70703f0ec6e00ec5952a0c2e9270ac19049270384f022",
+      "test": "deletion falls back live, new IDs never capture the old URL, and the screen stays read-only",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    }
+  }
 }
