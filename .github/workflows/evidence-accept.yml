@@ -1,0 +1,76 @@
+# Accept explicitly listed evidence frames of a finished E2E run
+# (houseplan-card#1920). Nothing else changes evidence/accepted.
+name: Принять кадры E2E
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "ID прогона E2E, кадры которого просмотрены"
+        required: true
+      version:
+        description: "Версия House Plan на кадрах, например v2.1.3"
+        required: true
+      decision:
+        description: "Ссылка на решение или задачу"
+        required: true
+      frames:
+        description: "Принимаемые кадры через запятую: admin/editor-plan/walls-before.png"
+        required: false
+        default: ""
+      remove:
+        description: "Кадры, исчезновение которых принято"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: evidence-accept
+  cancel-in-progress: false
+
+jobs:
+  accept:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Кадры прогона (HA stable)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ inputs.run_id }}
+        run: |
+          [[ "$RUN_ID" =~ ^[0-9]+$ ]] || { echo "run_id: только цифры"; exit 1; }
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/artifacts?per_page=100" \
+            --jq '.artifacts[].name | select(test("^evidence-[0-9]+-(journeys|first-run|upgrade)-ha-stable$"))' > names.txt
+          test -s names.txt
+          mkdir -p "$RUNNER_TEMP/raw-all"
+          while read -r name; do
+            gh run download "$RUN_ID" -n "$name" -D "$RUNNER_TEMP/$name"
+            cp -r "$RUNNER_TEMP/$name/raw/." "$RUNNER_TEMP/raw-all/"
+          done < names.txt
+          rm names.txt
+      - name: Принять перечисленные
+        env:
+          FRAMES: ${{ inputs.frames }}
+          REMOVE: ${{ inputs.remove }}
+          VERSION: ${{ inputs.version }}
+          DECISION: ${{ inputs.decision }}
+          RUN_ID: ${{ inputs.run_id }}
+        run: |
+          node scripts/evidence-accept.mjs --from="$RUNNER_TEMP/raw-all" --frames="$FRAMES" --remove="$REMOVE" \
+            --version="$VERSION" --decision="$DECISION" --execute | tee -a "$GITHUB_STEP_SUMMARY"
+          # the automatic per-release baseline this directory replaced
+          git rm -rq --ignore-unmatch evidence/stable
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A evidence
+          git commit -q -m "evidence: accept reviewed frames of $VERSION" -m "Run $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$RUN_ID. Decision: $DECISION"
+          git push origin "HEAD:$GITHUB_REF_NAME"

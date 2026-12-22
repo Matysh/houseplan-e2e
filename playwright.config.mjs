@@ -26,6 +26,8 @@ export default defineConfig({
     locale: 'en-US',
     timezoneId: 'Europe/Moscow',
     viewport: { width: 1280, height: 800 },
+    // the same rasterisation on a runner and in WSL, as in the product's golden suite
+    launchOptions: { args: ['--force-color-profile=srgb', '--font-render-hinting=none', '--disable-lcd-text'] },
   },
   projects: [
     { name: 'setup', testMatch: /auth\.setup\.mjs/ },

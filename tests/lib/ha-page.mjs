@@ -10,6 +10,8 @@ import { fileURLToPath } from 'node:url';
 import { missingHooks } from './contract.mjs';
 import { HP, hp } from './hooks.mjs';
 import { hasNamedSpaceHeaderContract } from './panel-release-contract.mjs';
+import { captureEnvironment } from '../../scripts/evidence-environment.mjs';
+import { PAGE_SPECS, VIEW_ONLY_3D } from '../../scripts/evidence-policy.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 
@@ -103,18 +105,38 @@ export async function navigateInApp(page, path) {
 /** Where the evidence frames of this run go (artifact + diff input). */
 export const EVIDENCE_DIR = resolve(ROOT, process.env.E2E_EVIDENCE_DIR || 'evidence-out');
 
+const SETTLE_MS = 250;
+const SETTLE_ATTEMPTS = 12;
+
+/** Dialogs and 3D decide how a frame is taken and compared. */
+async function frameSubject(page, spec, view) {
+  const visible = async (locator) => { for (const item of await locator.all()) if (await item.isVisible()) return true; return false; };
+  const is3d = await visible(page.locator('canvas[data-hp-plan-3d]'));
+  if ((view ?? (PAGE_SPECS.has(spec) ? 'page' : 'plan')) === 'page' || await visible(page.locator(HP.dialog()))) return { is3d, view: 'page' };
+  const host = card(page);
+  const box = await host.count() ? await stageOf(host).boundingBox().catch(() => null) : null;
+  const size = page.viewportSize();
+  if (!box || !size) return { is3d, view: 'page' };
+  const x = Math.max(0, Math.round(box.x));
+  const y = Math.max(0, Math.round(box.y));
+  const clip = { x, y, width: Math.min(size.width, Math.round(box.x + box.width)) - x, height: Math.min(size.height, Math.round(box.y + box.height)) - y };
+  return clip.width > 0 && clip.height > 0 ? { is3d, view: 'plan', clip } : { is3d, view: 'page' };
+}
+
 /**
- * A frame of evidence (houseplan-card#1010): attached to the Playwright report
- * and kept as `<project>/<spec>/<name>.png` for the per-run diff against the
- * last stable release (scripts/evidence-diff.mjs). Never an assertion: the
- * diff is material to look at, the product's golden suite owns pixel fidelity.
+ * A frame of evidence (houseplan-card#1010, #1920): attached to the Playwright
+ * report and kept as `<project>/<spec>/<name>.png` for the diff against the
+ * accepted frame (scripts/evidence-diff.mjs). Never an assertion: the product's
+ * golden suite owns pixel fidelity.
  *
  * Frames are taken the same way every time so the diff shows the product, not
- * the camera: the viewport only, CSS animations stopped at their end state
- * (alarm pulses, fades), no caret, the pointer parked in the corner (no hover
- * tooltip), fonts loaded and two frames of layout.
+ * the camera: only the plan surface (the whole viewport for interface
+ * scenarios and dialogs, scripts/evidence-policy.mjs), CSS animations stopped
+ * at their end state, no caret, the pointer parked in the corner, fonts loaded,
+ * and the picture unchanged between two consecutive captures — the plan camera
+ * moves by script, which no animation API reports.
  */
-export async function evidence(testInfo, page, name, { keepPointer = false } = {}) {
+export async function evidence(testInfo, page, name, { keepPointer = false, view } = {}) {
   const file = name.replace(/\.png$/i, '');
   if (!/^[a-z0-9][a-z0-9-]*$/.test(file)) throw new Error(`evidence name "${name}": lower-case words and dashes`);
   // a tooltip under a resting pointer is not part of the state being shown
@@ -124,10 +146,20 @@ export async function evidence(testInfo, page, name, { keepPointer = false } = {
   // endless ones (alarm pulses) are stopped by the screenshot itself
   await page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== 'running'
     || !Number.isFinite(a.effect?.getComputedTiming?.().endTime)), null, { timeout: 3_000 }).catch(() => {});
-  const body = await page.screenshot({ animations: 'disabled', caret: 'hide', scale: 'css' });
   const spec = basename(testInfo.file).replace(/\.spec\.mjs$/, '').replace(/\.(admin|viewer|mobile)$/, '');
+  let subject, body, settled = false;
+  for (let attempt = 0; attempt < SETTLE_ATTEMPTS && !settled; attempt++) {
+    if (attempt) await page.waitForTimeout(SETTLE_MS);
+    subject = await frameSubject(page, spec, view);
+    const next = await page.screenshot({ animations: 'disabled', caret: 'hide', scale: 'css', ...(subject.clip ? { clip: subject.clip } : {}) });
+    settled = !!body && next.equals(body);
+    body = next;
+  }
   const target = resolve(EVIDENCE_DIR, testInfo.project.name, spec, `${file}.png`);
   mkdirSync(dirname(target), { recursive: true });
   writeFileSync(target, body);
+  writeFileSync(target.replace(/\.png$/, '.json'), `${JSON.stringify({ test: testInfo.titlePath.slice(1).join(' › '), view: subject.view, settled,
+    ...(subject.is3d ? { viewOnly: VIEW_ONLY_3D } : {}) })}\n`);
+  writeFileSync(resolve(EVIDENCE_DIR, 'environment.json'), `${JSON.stringify(captureEnvironment(page.context().browser()?.version()))}\n`);
   await testInfo.attach(`${file}.png`, { body, contentType: 'image/png' });
 }
