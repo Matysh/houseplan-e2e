@@ -11,7 +11,8 @@
  *
  * Not a gate: the exit code does not depend on the differences. Antialiasing is
  * detected by pixelmatch and left grey. A frame is accepted only by an explicit
- * decision (scripts/evidence-accept.mjs), never by a release.
+ * review (scripts/evidence-review.mjs), never by a release. A difference that
+ * has already been reviewed and still looks the same carries that review.
  */
 import { createHash } from 'node:crypto';
 import { appendFileSync, copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -21,6 +22,7 @@ import pixelmatch from 'pixelmatch';
 import { PNG } from 'pngjs';
 import { sameEnvironment } from './evidence-environment.mjs';
 import { EXCLUDED } from './evidence-policy.mjs';
+import { knownReview, readOpen } from './evidence-open.mjs';
 
 export const DIFF_COLOR = [255, 64, 160]; // pink
 export const GREY_ALPHA = 0.35; // how strongly the accepted frame shows through
@@ -79,6 +81,12 @@ export function comparePng(acceptedBuffer, currentBuffer) {
   const diffPixels = pixelmatch(a.data, b.data, out.data, a.width, a.height, {
     threshold: 0.1, includeAA: false, alpha: GREY_ALPHA, aaColor: AA_SENTINEL, diffColor: DIFF_COLOR,
   });
+  let box = null; // where the picture differs: [left, top, right, bottom]
+  for (let i = 0; diffPixels && i < out.data.length; i += 4) {
+    if (out.data[i] !== DIFF_COLOR[0] || out.data[i + 1] !== DIFF_COLOR[1] || out.data[i + 2] !== DIFF_COLOR[2]) continue;
+    const [x, y] = [(i / 4) % a.width, Math.floor(i / 4 / a.width)];
+    box = box ? [Math.min(box[0], x), Math.min(box[1], y), Math.max(box[2], x), Math.max(box[3], y)] : [x, y, x, y];
+  }
   // pixelmatch paints antialiasing in aaColor; repaint those pixels grey
   for (let i = 0; i < out.data.length; i += 4) {
     if (out.data[i] === AA_SENTINEL[0] && out.data[i + 1] === AA_SENTINEL[1] && out.data[i + 2] === AA_SENTINEL[2]) {
@@ -88,12 +96,13 @@ export function comparePng(acceptedBuffer, currentBuffer) {
       out.data[i + 3] = 255;
     }
   }
-  return { width: a.width, height: a.height, diffPixels, diff: PNG.sync.write(out) };
+  return { width: a.width, height: a.height, diffPixels, box, diff: PNG.sync.write(out) };
 }
 
 const STATUS_ORDER = { size: 0, changed: 1, missing: 2, new: 3, 'view-only': 4, excluded: 5, same: 6 };
 
-export function diffEvidence({ current, accepted: acceptedRoot, out, results = null, excluded = EXCLUDED }) {
+export function diffEvidence({ current, accepted: acceptedRoot, open: openRoot = join(dirname(acceptedRoot), 'open'), out, results = null, excluded = EXCLUDED }) {
+  const open = readOpen(openRoot);
   const index = readAccepted(acceptedRoot);
   const currentFrames = listPngs(current);
   const environment = readJson(join(current, 'environment.json'), null);
@@ -131,12 +140,16 @@ export function diffEvidence({ current, accepted: acceptedRoot, out, results = n
       continue;
     }
     frames.push({ ...record, diff: place(frame, 'diff.png', result.diff), status: result.diffPixels ? 'changed' : 'same',
-      diffPixels: result.diffPixels, ratio: result.diffPixels / (result.width * result.height) });
+      diffPixels: result.diffPixels, ratio: result.diffPixels / (result.width * result.height), ...(result.box ? { box: result.box } : {}) });
   }
   for (const [frame, entry] of Object.entries(index.frames)) {
     if (!about.has(frame) && ran.has(`${project(frame)}\0${entry.test}`)) {
       frames.push({ frame, test: entry.test, accepted: place(frame, 'accepted.png', join(acceptedRoot, frame)), status: 'missing', diffPixels: null, ratio: null });
     }
+  }
+  for (const record of frames) {
+    const review = knownReview(open, record, { root: openRoot, current: record.current ? join(out, record.current) : null, compare: comparePng });
+    if (review) record.review = review;
   }
   frames.sort((x, y) => (STATUS_ORDER[x.status] - STATUS_ORDER[y.status]) || ((y.ratio ?? 0) - (x.ratio ?? 0)) || x.frame.localeCompare(y.frame));
   const counts = Object.fromEntries(Object.keys(STATUS_ORDER).map((s) => [s, frames.filter((f) => f.status === s).length]));
@@ -148,6 +161,7 @@ export function diffEvidence({ current, accepted: acceptedRoot, out, results = n
   return report;
 }
 
+export const REVIEW_LABELS = { bug: 'bug', disputed: 'waits for the owner', noise: 'capture noise' };
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const pct = (ratio) => (ratio == null ? '—' : `${(ratio * 100).toFixed(ratio > 0 && ratio < 0.0001 ? 4 : 2)} %`);
 
@@ -156,7 +170,7 @@ export function gallery(report) {
     ? `<a href="${esc(src)}"><img loading="lazy" src="${esc(src)}" alt="${esc(label)}"></a>`
     : '<div class="none">—</div>');
   const rows = report.frames.map((f) => `<tr class="${f.status}">
-<th scope="row"><code>${esc(f.frame)}</code><br><span class="tag">${esc(f.status)}</span> ${pct(f.ratio)}${f.diffPixels ? ` · ${f.diffPixels} px` : ''}${f.reason ? `<br>${esc(f.reason)}` : ''}${f.unsettled ? '<br>the picture kept changing' : ''}</th>
+<th scope="row"><code>${esc(f.frame)}</code><br><span class="tag">${esc(f.status)}</span> ${pct(f.ratio)}${f.diffPixels ? ` · ${f.diffPixels} px` : ''}${f.reason ? `<br>${esc(f.reason)}` : ''}${f.review ? `<br><b>${esc(REVIEW_LABELS[f.review.kind])}${f.review.issue ? ` #${f.review.issue}` : ''}</b>: ${esc(f.review.what)}` : ''}${f.unsettled ? '<br>the picture kept changing' : ''}</th>
 <td>${cell(f.accepted, 'accepted')}</td><td>${cell(f.current, 'current')}</td><td>${cell(f.diff, 'diff')}</td></tr>`).join('\n');
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -184,8 +198,8 @@ export function summaryMarkdown(report, title = 'Evidence frames', { artifact = 
     Object.entries(report.counts).map(([k, v]) => `${k}: **${v}**`).join(' · '), ''];
   const shown = report.frames.filter((f) => !['same', 'view-only', 'excluded'].includes(f.status)).slice(0, 25);
   if (shown.length) {
-    lines.push('| frame | status | differing pixels |', '| --- | --- | --- |');
-    for (const f of shown) lines.push(`| \`${f.frame}\` | ${f.status} | ${pct(f.ratio)}${f.diffPixels ? ` (${f.diffPixels})` : ''} |`);
+    lines.push('| frame | status | differing pixels | review |', '| --- | --- | --- | --- |');
+    for (const f of shown) lines.push(`| \`${f.frame}\` | ${f.status} | ${pct(f.ratio)}${f.diffPixels ? ` (${f.diffPixels})` : ''} | ${f.review ? `${REVIEW_LABELS[f.review.kind]}${f.review.issue ? ` #${f.review.issue}` : ''}` : 'not reviewed'} |`);
     lines.push('');
   }
   const where = artifact ? (link ? `[\`${artifact}\`](${link})` : `\`${artifact}\``) : 'the evidence artifact';
