@@ -49,7 +49,7 @@ jobs:
         run: |
           [[ "$RUN_ID" =~ ^[0-9]+$ ]] || { echo "run_id: только цифры"; exit 1; }
           gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/artifacts?per_page=100" \
-            --jq '.artifacts[].name | select(test("^evidence-[0-9]+-(journeys|first-run|upgrade)-ha-stable$"))' > names.txt
+            --jq '.artifacts[].name | select(test("^evidence-[0-9]+-(journeys|first-run|actions|upgrade)-ha-stable$"))' > names.txt
           test -s names.txt
           mkdir -p "$RUNNER_TEMP/raw-all"
           while read -r name; do
