@@ -15,7 +15,7 @@ export const known = (issue, title, until) => ({ known: issue, title, until });
 export const GESTURES = { wheel: 'Колесо', buttons: 'Кнопки − и +', pinch: 'Щипок', pan: 'Сдвиг', fit: 'Вписать', turn: 'Поворот' };
 const EVERY_TURN = [0, 90, 180, 270].map((turn) => `view · wheel and pan at ${turn}`);
 const NARROW = none('на этой ширине кнопок нет: они прячутся первыми');
-const PHONE = gap('ввод пальцем проверяет задача про телефон, houseplan-card#1954');
+const PHONE = { by: { file: 'tests/actions/phone-editors.spec.mjs', title: 'phone · look around with a tool · upright' } };
 export const PLACES = [
   { name: 'Просмотр, панель', cells: { wheel: EVERY_TURN, buttons: 'view · buttons', pinch: 'view · pinch', pan: EVERY_TURN, fit: ['view · buttons', 'view · double click', 'view · limits'], turn: ['view · turn and back', ...EVERY_TURN] } },
   { name: 'Просмотр, карточки на дашборде', cells: { wheel: 'fitted · dashboards', buttons: gap('те же кнопки, что в панели'), pinch: gap('тот же ввод, что в панели'), pan: 'fitted · dashboards', fit: gap('та же команда, что в панели'), turn: gap('те же кнопки, что в панели') } },
