@@ -111,7 +111,12 @@ test('camera 3d · to the flat plan and back', async ({ plan }) => {
 test('camera 3d · opened in 3d, then flat', async ({ plan }) => {
   await open(plan);
   await switch3d(plan.host, false);
-  await known({ issue: 'houseplan-card#1956' }, async () => { await new Camera(plan).fitted(); });
+  await known({ issue: 'houseplan-card#1956', until: 'v2.2.0-beta.7' }, async () => {
+    await new Camera(plan).fitted();
+    await switch3d(plan.host, true);
+    await switch3d(plan.host, false);
+    await new Camera(plan).fitted();
+  });
 });
 test('camera 3d · to an editor and back', async ({ plan }) => {
   const camera = await open(plan);
