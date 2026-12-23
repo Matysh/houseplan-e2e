@@ -1,16 +1,11 @@
-#!/usr/bin/env node
 /**
  * Accept explicitly listed evidence frames after somebody looked at them
- * (houseplan-card#1920). Only these PNGs and their index rows change.
- *
- *   node scripts/evidence-accept.mjs --from=raw --frames=admin/editor-plan/walls-before.png,… \
- *     --version=v2.1.3 --decision="houseplan-card#1920" [--remove=…] [--execute]
- *
- * --remove accepts that a frame is gone. Without --execute nothing is written.
+ * (houseplan-card#1920). Only these PNGs and their index rows change; `remove`
+ * accepts that a frame is gone. Called by scripts/evidence-review.mjs, which
+ * knows on what grounds: there is no other way to accept a frame.
  */
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
 import { PNG } from 'pngjs';
 import { readAccepted, sha256 } from './evidence-diff.mjs';
 import { EXCLUDED } from './evidence-policy.mjs';
@@ -22,8 +17,8 @@ export function acceptEvidence({ from, root, frames = [], remove = [], version =
   if (!names.length) throw new Error('name the frames to accept; there is no "all"');
   for (const name of names) if (!FRAME.test(name)) throw new Error(`not a frame name: ${name}`);
   if (new Set(names).size !== names.length) throw new Error('a frame is listed twice');
-  if (!/^v\d+\.\d+\.\d+(-[A-Za-z0-9.]+)?$/.test(version)) throw new Error('--version: the House Plan tag shown in the frames');
-  if (!decision.trim() || /[\x00-\x1f]/.test(decision)) throw new Error('--decision: a reference to the review');
+  if (!/^v\d+\.\d+\.\d+(-[A-Za-z0-9.]+)?$/.test(version)) throw new Error('version: the House Plan tag shown in the frames');
+  if (!decision.trim() || /[\x00-\x1f]/.test(decision)) throw new Error('decision: a reference to the review');
   const index = readAccepted(root);
   // Read and check everything before the first write.
   const environment = frames.length ? JSON.parse(readFileSync(join(from, 'environment.json'), 'utf8')) : null;
@@ -49,13 +44,4 @@ export function acceptEvidence({ from, root, frames = [], remove = [], version =
   mkdirSync(root, { recursive: true });
   writeFileSync(join(root, 'index.json'), `${JSON.stringify(index, null, 2)}\n`);
   return plan;
-}
-
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const arg = (name) => process.argv.find((a) => a.startsWith(`--${name}=`))?.slice(name.length + 3) ?? '';
-  const list = (name) => arg(name).split(/[\s,]+/).filter(Boolean);
-  const from = resolve(arg('from') || 'evidence-out');
-  if (!existsSync(from)) throw new Error(`no frames under ${from}`);
-  console.log(JSON.stringify(acceptEvidence({ from, root: resolve(arg('root') || 'evidence/accepted'), frames: list('frames'), remove: list('remove'),
-    version: arg('version'), decision: arg('decision'), execute: process.argv.includes('--execute') }), null, 2));
 }

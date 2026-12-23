@@ -1,4 +1,4 @@
-// Evidence frames, their diff and explicit acceptance (houseplan-card#1010, #1920).
+// Evidence frames, their diff and explicit acceptance (houseplan-card#1010, #1920, #1923).
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
@@ -8,6 +8,9 @@ import { chromium } from 'playwright';
 import { PNG } from 'pngjs';
 import { comparePng, diffEvidence, DIFF_COLOR, gallery, passedTests, readAccepted, sha256, summaryMarkdown } from '../scripts/evidence-diff.mjs';
 import { acceptEvidence } from '../scripts/evidence-accept.mjs';
+import { readOpen } from '../scripts/evidence-open.mjs';
+import { announcedBy, matchesFrame, openPage, readDeclarations, reviewEvidence } from '../scripts/evidence-review.mjs';
+import { group, strip } from '../scripts/evidence-sheet.mjs';
 import { captureEnvironment, fontIdentity, sameEnvironment } from '../scripts/evidence-environment.mjs';
 import { compareTags } from '../scripts/tags.mjs';
 
@@ -133,6 +136,95 @@ test('acceptance changes only the named frames, records the decision and checks 
   assert.deepEqual(Object.keys(readAccepted(dirs.accepted).frames), ['admin/plan/a.png'], 'refusals wrote nothing');
   accept(dirs, ['admin/plan/b.png'], { remove: ['admin/plan/a.png'] });
   assert.deepEqual(Object.keys(readAccepted(dirs.accepted).frames), ['admin/plan/b.png']); assert.equal(existsSync(join(dirs.accepted, 'admin/plan/a.png')), false);
+});
+
+const dot = (x, y = 1, rgb = [10, 10, 10]) => png(20, 20, [200, 200, 200], [{ x, y, rgb }]);
+/** A run of two suites against accepted frames, with one announced change. */
+function reviewed() {
+  const root = mkdtempSync(join(tmpdir(), 'evidence-review-'));
+  const run = join(root, 'run'), evidence = join(root, 'evidence'), first = join(root, 'first');
+  const raw = { journeys: join(run, 'journeys/raw'), upgrade: join(run, 'upgrade/raw') };
+  for (const dir of [first, ...Object.values(raw)]) write(dir, 'environment.json', JSON.stringify(ENV));
+  const known = ['announced', 'defect', 'doubt', 'wavers', 'quiet', 'gone'].map((n) => `admin/plan/${n}.png`);
+  for (const frame of known) shot(first, frame, png(20, 20));
+  acceptEvidence({ from: first, root: join(evidence, 'accepted'), frames: known, version: 'v2.1.3', decision: 'start', execute: true, excluded: {} });
+  known.slice(0, 4).forEach((frame, i) => shot(raw.journeys, frame, dot(i)));
+  shot(raw.journeys, 'admin/plan/quiet.png', png(20, 20)); shot(raw.journeys, 'admin/plan/fresh.png', png(20, 20));
+  shot(raw.upgrade, 'upgrade/start/fresh.png', png(20, 20));
+  write(join(root, 'ledger'), 'v2.1.3/50.json', JSON.stringify({ issue: 50, evidence: [{ frames: ['admin/plan/ann*'], change: 'a dot appears' }] }));
+  write(join(root, 'ledger'), 'v2.1.3/51.json', JSON.stringify({ issue: 51 }));
+  const compare = () => Object.fromEntries(Object.entries(raw).map(([suite, current]) => [suite, diffEvidence({ current, accepted: join(evidence, 'accepted'), out: join(run, suite, 'diff'), excluded: {} })]));
+  compare();
+  const declared = readDeclarations(join(root, 'ledger'));
+  const review = (items, extra = {}) => reviewEvidence({ run, root: evidence, declared, execute: true, review: { version: 'v2.2.0-beta.1', run: 'https://example.test/1', by: 'agent', items }, ...extra });
+  return { run, evidence, raw, compare, declared, review };
+}
+const item = (kind, name, extra = {}) => ({ kind, what: 'a dot in the corner', frames: [`admin/plan/${name}.png`], ...extra });
+
+test('an announced change is accepted only as announced and looked at; everything else needs the owner', () => {
+  const lab = reviewed();
+  assert.ok(matchesFrame('admin/plan/*', 'admin/plan/a.png') && !matchesFrame('admin/plan', 'admin/plan/a.png') && !matchesFrame('admin.plan/*', 'admin/plan/a.png'));
+  assert.deepEqual(announcedBy(lab.declared, 'admin/plan/announced.png'), [{ issue: 50, change: 'a dot appears' }]);
+  for (const [bad, error] of [
+    [item('expected', 'doubt', { declared: 50 }), /did not announce a change of admin\/plan\/doubt\.png: the owner decides/],
+    [item('expected', 'announced', { declared: 51 }), /did not announce/],
+    [item('expected', 'announced'), /exactly one of declared, owner, scenario/],
+    [item('expected', 'announced', { declared: 50, owner: 'houseplan-card#1' }), /exactly one/],
+    [item('expected', 'announced', { declared: 50, what: '' }), /say what is different/],
+    [item('expected', 'doubt', { scenario: 'houseplan-e2e#7' }), /only a new or a removed frame/],
+    [item('expected', 'doubt', { owner: 'he said yes' }), /exactly one/],
+    [item('disputed', 'doubt', { declared: 50 }), /only an accepted change has grounds/],
+    [item('bug', 'defect'), /a bug, and only a bug, has an issue/], [item('noise', 'wavers', { issue: 3 }), /only a bug/],
+    [item('disputed', 'quiet'), /no open difference/], [item('disputed', 'never'), /no open difference/],
+    [item('noise', 'fresh'), /is not noise/], [item('same', 'doubt'), /unknown kind/]]) assert.throws(() => lab.review([bad]), error);
+  assert.throws(() => lab.review([item('disputed', 'doubt'), item('noise', 'doubt')]), /listed twice/);
+  assert.equal(existsSync(join(lab.evidence, 'open')), false, 'refusals wrote nothing');
+  assert.deepEqual(Object.values(readAccepted(join(lab.evidence, 'accepted')).frames).map((row) => row.decision), Array(6).fill('start'));
+  const plan = lab.review([item('expected', 'announced', { declared: 50 }), { kind: 'expected', scenario: 'houseplan-e2e#7', what: 'two new scenarios', frames: ['admin/plan/fresh.png', 'upgrade/start/fresh.png'] }]);
+  assert.deepEqual(plan.accepted, ['admin/plan/announced.png', 'admin/plan/fresh.png', 'upgrade/start/fresh.png']);
+  assert.deepEqual(plan.unreviewed, ['admin/plan/defect.png', 'admin/plan/doubt.png', 'admin/plan/gone.png', 'admin/plan/wavers.png']);
+  const row = readAccepted(join(lab.evidence, 'accepted')).frames['admin/plan/announced.png'];
+  assert.equal(row.decision, 'houseplan-card#50 (agent): a dot in the corner'); assert.equal(row.version, 'v2.2.0-beta.1');
+});
+
+test('a review holds while the picture stays; the owner sees only what waits for him', () => {
+  const lab = reviewed();
+  assert.equal(lab.review([item('disputed', 'doubt')], { execute: false }).execute, false); assert.equal(existsSync(join(lab.evidence, 'open')), false);
+  lab.review([item('bug', 'defect', { issue: 60 }), item('disputed', 'doubt'), item('disputed', 'gone', { what: 'the frame is not taken' }), item('noise', 'wavers')]);
+  const reviews = () => Object.fromEntries(lab.compare().journeys.frames.filter((f) => f.review).map((f) => [f.frame.split('/').at(-1), f.review.kind]));
+  assert.deepEqual(reviews(), { 'defect.png': 'bug', 'doubt.png': 'disputed', 'gone.png': 'disputed', 'wavers.png': 'noise' });
+  const page = readFileSync(join(lab.evidence, 'open/README.md'), 'utf8');
+  assert.equal(page.match(/\.\.\/accepted\//g).length, 2, 'pictures of the disputed frames only');
+  assert.match(page, /!\[\]\(\.\.\/accepted\/admin\/plan\/doubt\.png\) \| !\[\]\(frames\/admin\/plan\/doubt\.png\) \| !\[\]\(diff\/admin\/plan\/doubt\.png\)/);
+  assert.match(page, /\[#60\].*defect\.png/);
+  for (const link of page.matchAll(/!\[\]\(([^)]+)\)/g)) assert.ok(existsSync(join(lab.evidence, 'open', link[1])), link[1]);
+  // Noise differs every time; another picture of a reviewed frame is unreviewed.
+  shot(lab.raw.journeys, 'admin/plan/wavers.png', dot(9)); shot(lab.raw.journeys, 'admin/plan/defect.png', dot(12, 12)); shot(lab.raw.journeys, 'admin/plan/doubt.png', png(20, 20));
+  assert.deepEqual(reviews(), { 'gone.png': 'disputed', 'wavers.png': 'noise' });
+  assert.match(gallery(lab.compare().journeys), /waits for the owner/); assert.match(summaryMarkdown(lab.compare().journeys), /defect\.png` \| changed .* not reviewed/);
+  // The next review: the owner agreed, a fixed frame closes itself.
+  const plan = lab.review([item('expected', 'gone', { owner: 'https://github.com/x/y/issues/1#c' })]);
+  assert.deepEqual([plan.removed, plan.closed, plan.unreviewed], [['admin/plan/gone.png'], ['admin/plan/doubt.png'], ['admin/plan/announced.png', 'admin/plan/defect.png', 'admin/plan/fresh.png', 'upgrade/start/fresh.png']]);
+  assert.deepEqual(readOpen(join(lab.evidence, 'open')).items.map((entry) => entry.kind), ['bug', 'noise']);
+  assert.equal(existsSync(join(lab.evidence, 'open/frames/admin/plan/doubt.png')), false);
+  assert.match(openPage(readOpen(join(lab.evidence, 'open'))), /Ждут решения владельца\n\nНичего\./);
+});
+
+test('the worksheet groups one cause and shows only the place that differs', () => {
+  const box = { status: 'changed', box: [1, 1, 5, 5] };
+  const rows = new Map([['a/b/1.png', box], ['a/b/2.png', box], ['a/b/3.png', { ...box, review: {} }], ['a/c/4.png', { status: 'size' }], ['a/c/5.png', { status: 'same' }]].map(([frame, row]) => [frame, { frame, ...row }]));
+  assert.deepEqual(group(rows, new Map([[9, [{ frames: ['a/c/*'], change: 'wider' }]]])).map((g) => [g.declared, g.rows.length]), [[undefined, 2], [9, 1]]);
+  const cut = PNG.sync.read(strip(png(300, 200), png(300, 200), [100, 100, 109, 104]));
+  assert.deepEqual([cut.width, cut.height], [2 * 90 + 8, 85]);
+  assert.equal(PNG.sync.read(strip(null, png(30, 20), null)).height, 20, 'a new frame has no accepted side');
+});
+
+test('the committed open differences keep the reviewed pictures and their page', () => {
+  const root = new URL('../evidence/open/', import.meta.url).pathname, state = readOpen(root);
+  if (!state.items.length) return;
+  for (const entry of state.items) for (const [frame, row] of Object.entries(entry.frames))
+    assert.equal(existsSync(join(root, 'frames', frame)), entry.kind !== 'noise' && row.status !== 'missing', frame);
+  assert.equal(readFileSync(join(root, 'README.md'), 'utf8'), openPage(state));
 });
 
 test('the committed accepted index matches its files', () => {
