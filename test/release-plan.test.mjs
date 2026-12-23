@@ -47,8 +47,8 @@ test('latest equal to stable plans a real upgrade from the preceding stable rele
     source: { ref: 'v1.78.0', version: '1.78.0' },
     target: { ref: 'v1.79.0', version: '1.79.0' },
   });
-  assert.equal(plan.matrix.include.length, 3);
-  for (const suite of ['journeys', 'first-run']) {
+  assert.equal(plan.matrix.include.length, 4);
+  for (const suite of ['journeys', 'first-run', 'actions']) {
     const entry = row(plan, suite);
     assert.equal(entry.ref, 'latest');
     assert.equal(entry.install_ref, 'v1.79.0');
@@ -108,7 +108,7 @@ test('a distinct explicit source is respected without consulting the release cat
   const { ops, calls } = fixture();
   const plan = await planRun({ targetRef: 'v1.79.0', upgradeFrom: 'v1.77.0', haVersion: '2026.9.4' }, ops);
   assert.equal(plan.upgrade.source.ref, 'v1.77.0');
-  assert.equal(plan.matrix.include.length, 3);
+  assert.equal(plan.matrix.include.length, 4);
   assert.ok(plan.matrix.include.every((entry) => entry.ha === '2026.9.4'));
   assert.equal(calls.releases, 0);
   assert.equal(row(plan, 'journeys', '2026.9.4').ref, 'v1.79.0');
@@ -136,7 +136,7 @@ test('branches resolve to SHA before reading the manifest, retaining the request
   const plan = await planRun({ targetRef: 'candidate' }, ops);
   assert.deepEqual(calls.sequence.slice(0, 2), [['commit', 'candidate'], ['version', TARGET_SHA]]);
   assert.ok(!calls.versions.includes('candidate'));
-  for (const suite of ['journeys', 'first-run']) {
+  for (const suite of ['journeys', 'first-run', 'actions']) {
     assert.equal(row(plan, suite).ref, 'candidate');
     assert.equal(row(plan, suite).install_ref, TARGET_SHA);
     assert.equal(row(plan, suite).target_ref, TARGET_SHA);
@@ -161,12 +161,12 @@ test('snapshot target with the stable manifest version triggers the stable fallb
   });
 });
 
-test('nightly has six release jobs plus one pinned dev job', async () => {
+test('nightly has eight release jobs plus one pinned dev job', async () => {
   const { ops, calls } = fixture();
   const plan = await planRun({ event: 'schedule', haVersion: 'ignored-for-nightly' }, ops);
-  assert.equal(plan.matrix.include.length, 7);
+  assert.equal(plan.matrix.include.length, 9);
   for (const ha of ['stable', 'beta']) {
-    for (const suite of ['journeys', 'first-run', 'upgrade']) {
+    for (const suite of ['journeys', 'first-run', 'upgrade', 'actions']) {
       const entry = row(plan, suite, ha);
       assert.equal(entry.target_ref, 'v1.79.0');
       assert.equal(entry.target_version, '1.79.0');
@@ -184,15 +184,17 @@ test('nightly has six release jobs plus one pinned dev job', async () => {
   assert.equal(calls.releases, 1);
 });
 
-test('push and dispatch preserve the three existing suites and project selection', async () => {
+test('push and dispatch preserve the suites and project selection', async () => {
   for (const event of ['push', 'workflow_dispatch']) {
     const { ops, calls } = fixture();
     const plan = await planRun({ event }, ops);
-    assert.equal(plan.matrix.include.length, 3);
+    assert.equal(plan.matrix.include.length, 4);
     assert.equal(row(plan, 'journeys').variant, 'house');
     assert.equal(row(plan, 'journeys').projects, '--project=admin --project=viewer --project=mobile');
     assert.equal(row(plan, 'first-run').variant, 'empty');
     assert.equal(row(plan, 'first-run').projects, '--project=first-run-admin');
+    assert.equal(row(plan, 'actions').variant, 'empty');
+    assert.equal(row(plan, 'actions').projects, '--project=actions');
     assert.equal(row(plan, 'upgrade').variant, 'house');
     assert.equal(row(plan, 'upgrade').projects, '--project=upgrade');
     assert.ok(!calls.commits.includes('dev'));
