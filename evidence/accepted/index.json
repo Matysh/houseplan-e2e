@@ -2965,12 +2965,12 @@
         "fonts": "f94cdb989e177fc4"
       }
     },
-    "admin/transfer-import/import-refused-damaged-zip.png": {
-      "sha256": "e506bb9e8a7cdbd504188c761b8b631367d4aef39b4019e8c1c8527743b8a98b",
+    "admin/transfer-import/import-refused-truncated-zip.png": {
+      "sha256": "1d5e32291f6878498f473b77d7cf45ddaf0696363251be0a07ea8e09ae3b0884",
       "test": "damaged, wrong and invalid files are refused and the plan stays as it was",
-      "version": "v2.1.3",
-      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
-      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "version": "v2.2.0-beta.6",
+      "decision": "houseplan-e2e#234 (agent): Окно импорта с отказом для damaged.zip постоянного размера 8.0 KB. Прежний кадр с растущим размером архива больше не снимается.",
+      "acceptedAt": "2026-12-23T14:52:00.280Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
