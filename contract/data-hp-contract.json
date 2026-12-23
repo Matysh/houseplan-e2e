@@ -58,10 +58,21 @@
     "vacuum-map-preview": { "elements": ["image"], "since": "1.82.0", "audience": ["test"] },
     "ecovacs-source-hint": { "elements": ["div"], "since": "1.82.0", "audience": ["test"] },
     "properties-panel": { "elements": ["aside"], "since": "1.82.0", "audience": ["styling", "test"] },
+    "editor-target-menu": { "elements": ["div"], "since": "2.2.0", "audience": ["test"] },
+    "editor-hit-choices": { "elements": ["button"], "since": "2.2.0", "audience": ["test"] },
+    "opening-context-menu": { "elements": ["div"], "since": "2.0.1-beta.2", "audience": ["test"] },
+    "roof-window": { "elements": ["g", "div"], "since": "2.0.1-beta.2", "audience": ["test"] },
+    "roof-aperture": { "elements": ["rect", "div"], "since": "2.0.1-beta.2", "audience": ["test"] },
+    "roof-rails": { "elements": ["path"], "since": "2.0.1-beta.2", "audience": ["test"] },
+    "roof-rail": { "elements": ["div"], "since": "2.0.1-beta.2", "audience": ["test"] },
+    "roof-rotate": { "elements": ["circle"], "since": "2.0.1-beta.2", "audience": ["test"] },
+    "roof-resize": { "elements": ["rect"], "since": "2.0.1-beta.2", "audience": ["test"] },
+    "roof-properties": { "elements": ["aside"], "since": "2.0.1-beta.2", "audience": ["test"] },
     "device-context-menu": { "elements": ["div"], "since": "1.82.0", "audience": ["test"] },
     "decor-context-menu": { "elements": ["div"], "since": "1.83.0", "audience": ["test"] },
     "catalog-context-menu": { "elements": ["div"], "since": "1.83.0", "audience": ["test"] },
     "node-context-menu": { "elements": ["div"], "since": "1.83.0", "audience": ["test"] },
+    "room-context-menu": { "elements": ["div"], "since": "1.85.3", "audience": ["test"] },
     "device-copy": { "elements": ["button"], "since": "1.82.0", "audience": ["test"] },
     "device-structure-pending": { "elements": ["span"], "since": "1.83.0", "audience": ["test"] },
     "device-structure-reconcile": { "elements": ["button"], "since": "1.83.0", "audience": ["test"] },
@@ -76,6 +87,7 @@
       "since": "1.81.0",
       "audience": ["test"]
     },
+    "coordinate-update-notice": { "elements": ["aside"], "since": "2.2.0", "audience": ["test"], "description": "Explains why the current HA plan is available only in View." },
     "view-runtime-notice": { "elements": ["aside"], "since": "1.81.0", "audience": ["test"] },
     "view-runtime-retry": { "elements": ["button"], "since": "1.81.0", "audience": ["test"] },
     "view-runtime-reload": { "elements": ["button"], "since": "1.81.0", "audience": ["test"] },
@@ -112,6 +124,7 @@
           "line",
           "image",
           "furniture",
+          "model3d",
           "path"
         ]
       },
@@ -167,6 +180,8 @@
       "audience": ["test"],
       "attributes": {
         "data-kind": [
+          "agent-edit",
+          "agent-floor",
           "alarm-constructor",
           "backup",
           "confirm",
@@ -179,6 +194,7 @@
           "led-picker",
           "marker",
           "marker-restore",
+          "model",
           "onboarding",
           "opening",
           "pdf",
@@ -363,6 +379,7 @@
           "ellipse",
           "erase",
           "furniture",
+          "model3d",
           "gate",
           "icon-rules",
           "image",
@@ -370,6 +387,7 @@
           "line",
           "merge",
           "opening",
+          "skylight",
           "passage",
           "rect",
           "resize",
@@ -381,7 +399,6 @@
           "stairs",
           "straight",
           "text",
-          "wall-thickness",
           "window"
         ]
       }
@@ -437,6 +454,11 @@
     "zigbee-scan-stage": {
       "elements": ["span"],
       "since": "1.80.0-beta.3",
+      "audience": ["test"]
+    },
+    "view-3d": {
+      "elements": ["button"],
+      "since": "2.0.1",
       "audience": ["test"]
     },
     "zoom-fit": {
@@ -596,7 +618,25 @@
           "wall-thickness-apply-room",
           "zigbee-incomplete-reasons",
           "zigbee-read-zha",
-          "zigbee-refresh-z2m"
+          "zigbee-refresh-z2m",
+          "backdrop-distance",
+          "background-image-gallery",
+          "background-image-pick",
+          "background-image-remove",
+          "background-image-select",
+          "decor-copy",
+          "distance-cancel",
+          "distance-save",
+          "node-delete",
+          "properties-cancel",
+          "properties-close",
+          "properties-decor-back",
+          "properties-decor-copy",
+          "properties-decor-front",
+          "properties-save",
+          "room-delete",
+          "selection-wall-apply",
+          "tv-mount"
         ]
       }
     },
@@ -1140,7 +1180,8 @@
     },
     "data-hp-state": {
       "element": "ha-card",
-      "values": ["booting", "ready"],
+      "values": ["booting", "ready", "error"],
+      "description": "A floor-preparation refusal is separate from active boot and an interactive ready frame; the retry surface is present only when that refusal belongs to the current view.",
       "since": "1.73.0-beta.7"
     }
   },
@@ -1172,6 +1213,19 @@
     "zigbee-topology-"
   ],
   "internalExactValues": [
+    "agent-edit-added",
+    "agent-edit-apply",
+    "agent-edit-cancel",
+    "agent-edit-changed",
+    "agent-edit-open",
+    "agent-edit-removed",
+    "agent-floor-copy",
+    "agent-floor-download",
+    "agent-floor-help",
+    "agent-floor-open",
+    "agent-floor-preview",
+    "agent-floor-prompt",
+    "floor-error-support",
     "wall-side-dimensions",
     "dimension-witnesses",
     "dimension-list",
@@ -1184,6 +1238,15 @@
     "archive-summary",
     "backup-recovery",
     "opening-orphan",
-    "vacuum-route-missing-group"
+    "vacuum-route-missing-group",
+    "device-resize-status",
+    "model-view-notice",
+    "stair-underside",
+    "about-furniture-catalog",
+    "catalog-read-status",
+    "catalog-refresh",
+    "catalog-download",
+    "catalog-upload",
+    "catalog-file"
   ]
 }
