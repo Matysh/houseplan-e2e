@@ -299,7 +299,7 @@ function refusals(base) {
   const huge = JSON.parse(JSON.stringify(base));
   huge.padding = 'x'.repeat(32 * 1024 * 1024);
   return [
-    ['a damaged ZIP', 'damaged.zip', 'application/zip', complex.subarray(0, Math.floor(complex.length * 0.6)), 'The ZIP backup is damaged or unsupported. Choose a valid House Plan backup.'],
+    ['a damaged ZIP', 'damaged.zip', 'application/zip', complex.subarray(0, 8192), 'The ZIP backup is damaged or unsupported. Choose a valid House Plan backup.'],
     ['a picture renamed .zip', 'picture.zip', 'application/zip', png, 'The ZIP backup is damaged or unsupported. Choose a valid House Plan backup.'],
     ['a picture renamed .json', 'picture.json', 'application/json', png, 'The selected file is not valid JSON.'],
     ['JSON that is not a House Plan backup', 'other.json', 'application/json', Buffer.from('{"version":1,"items":[]}'), 'The selected file is not a House Plan backup.'],
@@ -339,7 +339,7 @@ test('damaged, wrong and invalid files are refused and the plan stays as it was'
         expect(reply.preview).toBeUndefined();
         await expect(dialog.getByRole('alert')).toContainText(message);
         await expect(dialog.locator(HP.dialogConfirm)).toHaveCount(0);
-        if (what === 'a damaged ZIP') await evidence(testInfo, page, 'import-refused-damaged-zip');
+        if (what === 'a damaged ZIP') await evidence(testInfo, page, 'import-refused-truncated-zip');
         await footerCancel(dialog).click();
         await expect(dialog).toBeHidden();
         expect(await transferState(), `${what}: entire pair, revisions and Undo are unchanged`).toEqual(before);
