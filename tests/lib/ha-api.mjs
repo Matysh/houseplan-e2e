@@ -11,6 +11,10 @@ const tokens = new Map();
  * takes longer (houseplan-card#1921): a kept token is replaced a while before. */
 const RENEW_BEFORE_MS = 10 * 60_000;
 
+export function discardRejectedAccessToken(role, token) {
+  if (tokens.get(role)?.token === token) tokens.delete(role);
+}
+
 export async function accessToken(role = 'admin', now = Date.now) {
   const kept = tokens.get(role);
   if (kept && now() < kept.renewAt) return kept.token;

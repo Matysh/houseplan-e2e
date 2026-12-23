@@ -7,7 +7,7 @@ import {coordinateWriteFields,planConfig,planLayout,spaceOf,waitForConfig,wsCall
 import {callService,getState,waitForState} from './lib/ha-api.mjs';
 import {USERS,HA_URL} from '../scripts/users.mjs';
 import {restoreSeedAfterEach} from './lib/seed-guard.mjs';
-import {centreOf,clickFloor,dragClient,enterEditor,field,leaveEditor,selectSpace,settle,stage,gridStep,toClient,useTool} from './lib/plan.mjs';
+import {centreOf,clickFloor,dragClient,enterEditor,field,leaveEditor,selectSpace,settle,stage,gridStep,toClient,useTool,zoomInVisible} from './lib/plan.mjs';
 import {visiblePlanSegment} from './lib/visible-plan-target.mjs';
 
 requireHooks(test,'empty-plan','empty-plan-edit','node-attach-target','wall-node','room-settings','stair');
@@ -113,16 +113,30 @@ test('dangling endpoint attach keeps exact graph identity through ACK, Undo Redo
  for(const item of patterns){
   const{host,id}=await annex(page,'1.85 attach '+item.name);expect((await planConfig()).wall_node_attach_api).toBe(1);
   await useTool(host,'draw');await field(host,'wall-thickness').fill('0');await field(host,'wall-thickness').press('Enter');
+  // Chromium dispatches native pointer coordinates at whole CSS pixels.
+  // At the initial annex zoom, one centimetre can be half a pixel (#1952).
+  const svg=stage(host),step=await gridStep(host);
+  const cellPixels=()=>svg.evaluate((node,grid)=>grid*Math.hypot(node.getScreenCTM().a,node.getScreenCTM().b),step);
+  for(let i=0;i<16&&await cellPixels()<2;i++){
+   await zoomInVisible(host,1);
+   await settle(host);
+  }
+  expect(await cellPixels(),'one grid cell can be hit accurately with a native pointer').toBeGreaterThanOrEqual(2);
   const pattern=item.room?[[[0,0],[3,0]],[[3,0],[3,2]],[[3,2],[0,2]],[[0,2],[0,0]],item.source]:[item.host,item.source];
-  const targets=await stage(host).evaluate(visiblePlanSegment,{step:await gridStep(host),pixels:65,clearInterior:true,pattern});
+  const targets=await svg.evaluate(visiblePlanSegment,{step,pixels:65,clearInterior:true,pattern});
   const hostLine=targets.segments[0],source=targets.segments.at(-1);
   const points=item.room?[...targets.segments.slice(0,4).map(s=>s.a),hostLine.a]:[hostLine.a,hostLine.b];
   for(const p of points)await clickFloor(page,host,p.x,p.y);
   if(item.room){const d=host.locator(HP.dialog('room')).first();await expect(d).toBeVisible();await field(d,'room-name').fill('Attach contour');await d.locator(HP.dialogConfirm).filter({hasText:/save room/i}).first().click();await expect(d).toBeHidden();}
   else await page.keyboard.press('Escape');
   await useTool(host,'draw');for(const p of[source.a,source.b])await clickFloor(page,host,p.x,p.y);await page.keyboard.press('Escape');
-  await waitForConfig(c=>(graph(c,id)?.edges.length||0)>=(item.room?5:2));await useTool(host,'select');await settle(host);
-  const before=await planConfig(),g=graph(before.config,id),node=g.nodes.find(n=>JSON.stringify(n.p)===JSON.stringify(wire(source.b)));expect(node).toBeTruthy();
+  const endpoint=wire(source.b),findEndpoint=g=>g?.nodes.find(n=>JSON.stringify(n.p)===JSON.stringify(endpoint));
+  await waitForConfig(c=>{
+    const g=graph(c,id);
+    return (g?.edges.length||0)>=(item.room?5:2)&&!!findEndpoint(g);
+  },{message:`stored ${item.name} endpoint at ${endpoint.slice(1).join(', ')} cm`});
+  await useTool(host,'select');await settle(host);
+  const before=await planConfig(),g=graph(before.config,id),node=findEndpoint(g);expect(node).toBeTruthy();
   const target={x:hostLine.a.x+(hostLine.b.x-hostLine.a.x)/3,y:hostLine.a.y+(hostLine.b.y-hostLine.a.y)/3};
   const from=await centreOf(host.locator(hp('wall-node',{node:node.id})).first()),to=await toClient(host,target.x,target.y);
   await page.mouse.move(from.x,from.y);await page.mouse.down();await page.mouse.move(to.x,to.y,{steps:10});

@@ -110,13 +110,13 @@ export async function checkWallBaseRelease(page, info) {
     await evidence(info,subject,'iso-wall-base-real-panel');
     if(native){
       const before=await svg.getAttribute('viewBox'), box=await svg.boundingBox();
-      const observation=observeNativeWheel(host,{green:false});
       await subject.mouse.move(box.x+box.width*.68,box.y+box.height*.46);
-      for(let i=0;i<13;i++){
-        await subject.mouse.wheel(0,-100);
-        await subject.waitForTimeout(85);
-      }
-      const frames=await observation;
+      const frames=await observeNativeWheel(host,async(sample)=>{
+        for(let i=0;i<13;i++){
+          await subject.mouse.wheel(0,-100);
+          await sample();
+        }
+      },{green:false});
       expect(frames.active,'paint the live canvas during DPR2 wheel input').toBeGreaterThan(0);
       expect(frames.paints,'repaint geometry at distinct crops').toBeGreaterThan(1);
       await settle(host);
