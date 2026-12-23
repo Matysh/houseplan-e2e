@@ -7,9 +7,13 @@ import { HA_URL, USERS } from '../../scripts/users.mjs';
 
 const CLIENT_ID = `${HA_URL}/`;
 const tokens = new Map();
+/** Home Assistant's access tokens live for 30 minutes and the journeys suite
+ * takes longer (houseplan-card#1921): a kept token is replaced a while before. */
+const RENEW_BEFORE_MS = 10 * 60_000;
 
-export async function accessToken(role = 'admin') {
-  if (tokens.has(role)) return tokens.get(role);
+export async function accessToken(role = 'admin', now = Date.now) {
+  const kept = tokens.get(role);
+  if (kept && now() < kept.renewAt) return kept.token;
   const user = USERS[role];
   const start = await fetch(`${HA_URL}/auth/login_flow`, {
     method: 'POST',
@@ -28,7 +32,7 @@ export async function accessToken(role = 'admin') {
     body: new URLSearchParams({ grant_type: 'authorization_code', code: step.result, client_id: CLIENT_ID }),
   }).then((r) => r.json());
   if (!token.access_token) throw new Error(`token for ${role}: ${JSON.stringify(token)}`);
-  tokens.set(role, token.access_token);
+  tokens.set(role, { token: token.access_token, renewAt: now() + (token.expires_in ?? 1800) * 1000 - RENEW_BEFORE_MS });
   return token.access_token;
 }
 
