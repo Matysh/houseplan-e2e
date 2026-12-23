@@ -5,7 +5,8 @@ import { readFileSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ACTIONS, ACTIONS_3D, OBJECTS, OBJECTS_3D, OTHER_TOOLS, testOf, VIEW_3D } from '../tests/actions/matrix.mjs';
-import { readme, written } from '../scripts/actions-table.mjs';
+import { AFTER, FITTED, GESTURES, PLACES, STATES, titlesOf, TOOLS } from '../tests/actions/camera-matrix.mjs';
+import { cameraReadme, cameraWritten, readme, written } from '../scripts/actions-table.mjs';
 import { difference } from '../tests/lib/actions-difference.mjs';
 import { flatDocuments } from '../tests/lib/actions-flat.mjs';
 
@@ -22,7 +23,8 @@ const listed = (() => {
   return found;
 })();
 const exists = (file, title) => listed.has(`${file} › ${title}`);
-const ownTitles = [...listed].filter((name) => name.startsWith('tests/actions/')).map((name) => name.split(' › ').slice(1).join(' › '));
+const folder = [...listed].filter((name) => name.startsWith('tests/actions/')).map((name) => name.split(' › ').slice(1).join(' › '));
+const ownTitles = folder.filter((title) => !title.startsWith('camera '));
 
 const cells = [
   ...OBJECTS.flatMap((row) => [...Object.keys(ACTIONS).map((action) => [row, action, row.cells[action]]), ...Object.entries(row.more ?? {}).map(([action, cell]) => [row, action, cell])]),
@@ -53,7 +55,29 @@ test('every tool and decor kind of the product belongs to a row', () => {
   assert.deepEqual([...tools].filter((tool) => !contract.hooks.tool.attributes['data-tool'].includes(tool)), [], 'the product no longer has these tools');
 });
 
-test('README.md is made from the table', () => assert.equal(written(), readme(), 'run npm run actions:table'));
+test('README.md and CAMERA.md are made from the tables', () => {
+  assert.equal(written(), readme(), 'run npm run actions:table');
+  assert.equal(cameraWritten(), cameraReadme(), 'run npm run actions:table');
+});
+
+test('the camera table names every camera test, every tool, and a reason for what is not checked', () => {
+  const all = [...PLACES.flatMap((row) => Object.keys(GESTURES).map((key) => row.cells[key])), ...TOOLS.flatMap((row) => Object.keys(STATES).map((key) => row.cells[key])), ...[...FITTED, ...AFTER].map(([, cell]) => cell)];
+  const flat = all.flatMap((cell) => (Array.isArray(cell) ? cell : [cell]));
+  for (const cell of flat) {
+    assert.ok(cell, 'every cell has a status');
+    if (cell.by) assert.ok(exists(cell.by.file, cell.by.title), `there is no test "${cell.by.title}"`);
+    else if (typeof cell !== 'string' && !cell.known) assert.ok((cell.none ?? cell.gap)?.length > 5, 'a reason');
+  }
+  const named = new Set(all.flatMap(titlesOf).map((title) => `camera ${title}`)), camera = folder.filter((title) => title.startsWith('camera '));
+  assert.deepEqual([...named].filter((title) => !camera.includes(title)), [], 'the table names tests that do not exist');
+  assert.deepEqual(camera.filter((title) => !named.has(title)), [], 'tests outside the table');
+  const tools = new Set(TOOLS.flatMap((row) => row.tools));
+  assert.deepEqual(contract.hooks.tool.attributes['data-tool'].filter((tool) => !tools.has(tool)), [], 'a new tool needs a row in camera-matrix.mjs');
+  // a defect is marked in the table and in the test alike
+  const source = ['camera-view', 'camera-editors', 'camera-3d'].map((file) => readFileSync(resolve(ROOT, `tests/actions/${file}.spec.mjs`), 'utf8')).join('');
+  const marked = [...new Set([...source.matchAll(/'houseplan-card#(\d+)'/g)].map((match) => Number(match[1])))].sort();
+  assert.deepEqual([...new Set(flat.filter((cell) => cell.known).map((cell) => cell.known))].sort(), marked);
+});
 
 const flat = () => structuredClone(flatDocuments({ settings: {} }, { image: 'i', model: 'm', plan: '/p.png' }));
 test('the comparison names the changed field in centimetres and nothing else', () => {
