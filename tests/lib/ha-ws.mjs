@@ -9,12 +9,22 @@
  * through the real UI.
  */
 import { HA_URL } from '../../scripts/users.mjs';
-import { accessToken } from './ha-api.mjs';
+import { accessToken, discardRejectedAccessToken } from './ha-api.mjs';
 
 const WS_URL = `${HA_URL.replace(/^http/, 'ws')}/api/websocket`;
 
 export async function connect(role = 'admin') {
   const token = await accessToken(role);
+  try {
+    return await authenticate(token);
+  } catch (error) {
+    if (error.code !== 'auth_invalid') throw error;
+    discardRejectedAccessToken(role, token);
+    return authenticate(await accessToken(role));
+  }
+}
+
+async function authenticate(token) {
   const socket = new WebSocket(WS_URL);
   const pending = new Map();
   let nextId = 1;
@@ -24,7 +34,8 @@ export async function connect(role = 'admin') {
     const msg = JSON.parse(String(event.data));
     if (msg.type === 'auth_required') socket.send(JSON.stringify({ type: 'auth', access_token: token }));
     else if (msg.type === 'auth_ok') authed.resolveReady();
-    else if (msg.type === 'auth_invalid') authed.rejectReady(new Error(`websocket auth: ${msg.message}`));
+    else if (msg.type === 'auth_invalid') authed.rejectReady(
+      Object.assign(new Error(`websocket auth: ${msg.message}`), { code: 'auth_invalid' }));
     else if (msg.type === 'result' && pending.has(msg.id)) {
       const { resolveCall, rejectCall, type } = pending.get(msg.id);
       pending.delete(msg.id);
@@ -33,7 +44,12 @@ export async function connect(role = 'admin') {
     }
   });
   socket.addEventListener('error', () => authed.rejectReady(new Error(`websocket ${WS_URL} failed`)));
-  await ready;
+  try {
+    await ready;
+  } catch (error) {
+    socket.close();
+    throw error;
+  }
   return {
     call(message) {
       const id = nextId++;

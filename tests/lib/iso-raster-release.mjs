@@ -43,14 +43,15 @@ export function usesPhysicalCamera(version=installedRecord()?.version){
   return !!version&&compareTags('v'+version,'v2.1.0-beta.1')>=0;
 }
 
-export async function observeNativeWheel(host,options={}){
-  const frames=[];
-  const until=Date.now()+3500;
-  while(Date.now()<until){
-    const frame=await stage(host).evaluate(liveFrame,options);
+export async function observeNativeWheel(host,gesture,options={}){
+  const frames=[],svg=stage(host);
+  await gesture(async()=>{
+    // Sample after this wheel event reaches the browser's paint loop. A timer
+    // running in parallel can expire before the later wheel events on a loaded runner.
+    await svg.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+    const frame=await svg.evaluate(liveFrame,options);
     if(frame)frames.push(frame);
-    await new Promise(resolve=>setTimeout(resolve,45));
-  }
+  });
   return {active:frames.length,coloured:Math.max(0,...frames.map(frame=>frame.wall)),
     vectorChanges:new Set(frames.map(frame=>frame.view)).size,paints:new Set(frames.map(frame=>frame.signature)).size,
     freeCameraPaints:new Set(frames.filter(frame=>frame.freeCamera)
@@ -115,7 +116,7 @@ export async function checkReleaseRaster(page,info){
     },{timeout:60000,message:'the settled HA floor must paint a coloured live 3D canvas or build the legacy gesture raster'}).toBeTruthy();
     const samples=[];
     for(const direction of [1,-1]){
-      const observing=renderer==='webgl'?observeNativeWheel(host):stage(host).evaluate(async svg=>{
+      const legacyObservation=renderer==='webgl'?null:stage(host).evaluate(async svg=>{
         const root=svg.getRootNode(),end=performance.now()+3500;
         let active=0,coloured=0,maxArea=0,vectorChanges=0,view=svg.getAttribute('viewBox');
         const observer=new MutationObserver(()=>{const next=svg.getAttribute('viewBox');if(next!==view){vectorChanges++;view=next;}});
@@ -143,14 +144,22 @@ export async function checkReleaseRaster(page,info){
         return{active,coloured,maxArea,vectorChanges};
       });
       const box=await stage(host).boundingBox();await page.mouse.move(box.x+box.width*.75,box.y+box.height*.72);
-      let lightUpdate;
-      for(let i=0;i<12;i++){
-        await page.mouse.wheel(0,direction*100);
-        if(direction===1&&i===3)lightUpdate=callService('light',originalLight.state==='on'?'turn_off':'turn_on',{entity_id:lamp});
-        await page.waitForTimeout(100);
+      const wheel=async(sample)=>{
+        let lightUpdate;
+        for(let i=0;i<12;i++){
+          await page.mouse.wheel(0,direction*100);
+          if(direction===1&&i===3)lightUpdate=callService('light',originalLight.state==='on'?'turn_off':'turn_on',{entity_id:lamp});
+          if(sample)await sample();
+          else await page.waitForTimeout(100);
+        }
+        await lightUpdate;
+      };
+      let result;
+      if(renderer==='webgl')result=await observeNativeWheel(host,wheel);
+      else{
+        await wheel();
+        result=await legacyObservation;
       }
-      await lightUpdate;
-      const result=await observing;
       expect(result.active,'real HA panel must paint during wheel').toBeGreaterThan(0);
       expect(result.coloured,'the visible output retains opaque coloured wall pixels').toBeGreaterThan(30);
       if(renderer==='webgl'){

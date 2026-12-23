@@ -16,7 +16,7 @@ export default defineConfig({
   timeout: 90_000,
   expect: { timeout: 20_000 },
   reporter: CI
-    ? [['list'], ['github'], ['html', { open: 'never' }]]
+    ? [['list'], ['github'], ['html', { open: 'never' }], ['./scripts/flaky-summary.mjs']]
     : [['list'], ['html', { open: 'on-failure' }]],
   use: {
     baseURL: HA_URL,
