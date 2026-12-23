@@ -10,6 +10,7 @@
 
 - [#1949](https://github.com/Matysh/houseplan-card/issues/1949): План открыт не вписанным, часть этажа за краем экрана. С v2.2.0-beta.6: `admin/panel-profiles/profile-url-local-precedence.png`, `admin/spaces/space-deleted.png`, `mobile/panel-kiosk/native-mobile-kiosk.png`.
 - [#1950](https://github.com/Matysh/houseplan-card/issues/1950): Новая надпись получает размер 4,8 см и не видна на большом этаже. По решению владельца нужно 30 см. С v2.2.0-beta.6: `admin/editor-decor/text-after-reload.png`, `admin/editor-decor/text-dialog.png`.
+- [#1951](https://github.com/Matysh/houseplan-card/issues/1951): План вписан по одному дивану, контур из стен нулевой толщины остался за краем экрана. С v2.2.0-beta.6: `admin/space-copy-lifecycle/copy-composition-10-after-reload.png`.
 
 ## Шум съёмки, причину нужно убрать
 

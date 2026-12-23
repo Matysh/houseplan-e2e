@@ -2693,11 +2693,11 @@
       }
     },
     "admin/space-copy-lifecycle/copy-composition-10-after-reload.png": {
-      "sha256": "cc4bf66519d0172295abe83a38e9f9aa4c4aa81d8682ce827ec0b4e21c04575e",
+      "sha256": "96fec043fb4a1118f85cba164a37e26afbff1baeb35a1aba2201abc63e51bca3",
       "test": "space-copy furniture and decor choices persist all four combinations without changing the source",
-      "version": "v2.2.0-beta.6",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/1923#issuecomment-7996168515 (agent): На этаже один диван, и он занимает весь экран. Раньше вокруг оставалось место.",
-      "acceptedAt": "2026-12-23T14:25:45.623Z",
+      "version": "v2.1.3",
+      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
+      "acceptedAt": "2026-12-22T23:03:36.962Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",

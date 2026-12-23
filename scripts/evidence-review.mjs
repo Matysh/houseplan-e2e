@@ -26,6 +26,7 @@ import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync,
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { acceptEvidence } from './evidence-accept.mjs';
+import { readAccepted } from './evidence-diff.mjs';
 import { OPEN_KINDS, readOpen } from './evidence-open.mjs';
 
 const OPEN = ['changed', 'size', 'new', 'missing'];
@@ -34,14 +35,15 @@ const GROUNDS = { declared: (v) => Number.isSafeInteger(v) && v > 0, owner: (v) 
 /** `*` stands for any part of a frame name. */
 export const matchesFrame = (pattern, frame) => new RegExp(`^${pattern.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*')}$`).test(frame);
 
-/** Announced changes by issue, from docs/release-ledger of House Plan (every
- * cycle: a difference may wait for its review into the next one). */
+/** Changes announced in the current cycle, by issue, from docs/release-ledger of
+ * House Plan. An announcement of a published stable explains nothing new. */
 export function readDeclarations(root) {
   const declared = new Map();
-  if (root && !existsSync(root)) throw new Error(`no release entries under ${root}`);
-  for (const file of root ? readdirSync(root, { recursive: true }) : []) {
-    if (!/(^|[\\/])\d+\.json$/.test(file)) continue;
-    const entry = JSON.parse(readFileSync(join(root, file), 'utf8'));
+  if (!root) return declared;
+  const cycle = join(root, JSON.parse(readFileSync(join(root, 'cycle.json'), 'utf8')).baseStable);
+  for (const file of existsSync(cycle) ? readdirSync(cycle) : []) {
+    if (!/^\d+\.json$/.test(file)) continue;
+    const entry = JSON.parse(readFileSync(join(cycle, file), 'utf8'));
     if (Array.isArray(entry.evidence)) declared.set(entry.issue, entry.evidence);
   }
   return declared;
@@ -125,7 +127,9 @@ export function reviewEvidence({ run, root, review, declared = new Map(), execut
   }
   state.items = state.items.filter((entry) => Object.keys(entry.frames).length);
   const kept = new Set(state.items.flatMap((entry) => Object.keys(entry.frames)));
-  plan.unreviewed = [...rows.values()].filter((row) => OPEN.includes(row.status) && !named.has(row.frame) && !(row.review && kept.has(row.frame))).map((row) => row.frame).sort();
+  // The comparison of the run may be older than the acceptance of its frames.
+  const known = readAccepted(accepted).frames;
+  plan.unreviewed = [...rows.values()].filter((row) => OPEN.includes(row.status) && known[row.frame]?.sha256 !== row.sha256 && !named.has(row.frame) && !(row.review && kept.has(row.frame))).map((row) => row.frame).sort();
   if (!execute) return plan;
   for (const frame of new Set([...named, ...plan.closed])) for (const place of ['frames', 'diff']) rmSync(join(open, place, frame), { force: true });
   for (const item of review.items) if (['bug', 'disputed'].includes(item.kind)) for (const frame of item.frames) {

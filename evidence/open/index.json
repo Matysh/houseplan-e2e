@@ -56,6 +56,21 @@
           "ratio": 0.006176215277777778
         }
       }
+    },
+    {
+      "kind": "bug",
+      "what": "План вписан по одному дивану, контур из стен нулевой толщины остался за краем экрана.",
+      "issue": 1951,
+      "version": "v2.2.0-beta.6",
+      "run": "https://github.com/Matysh/houseplan-e2e/actions/runs/51328182559",
+      "by": "agent",
+      "at": "2026-12-23T14:42:32.401Z",
+      "frames": {
+        "admin/space-copy-lifecycle/copy-composition-10-after-reload.png": {
+          "status": "changed",
+          "ratio": 0.5426973998091603
+        }
+      }
     }
   ]
 }
