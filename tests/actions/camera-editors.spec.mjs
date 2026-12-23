@@ -194,10 +194,12 @@ test('camera decor · pan with a selection', async ({ plan }) => {
   const camera = await start(plan, 'decor');
   await camera.click([110, 510]);
   await expect(field(panel(plan), 'properties-w')).toHaveValue('180');
-  await known({ issue: 'houseplan-card#1955' }, async () => {
+  await known({ issue: 'houseplan-card#1955', until: 'v2.2.0-beta.7' }, async () => {
     await camera.pan({ dx: 90, dy: -60 }, { at: await camera.pixel([450, 500]) });
     await expect(field(panel(plan), 'properties-w')).toHaveValue('180', { timeout: 2_000 });
   });
+  await camera.click([450, 500]);
+  await expect(field(panel(plan), 'properties-w'), 'a click on empty space still clears it').toHaveCount(0);
 });
 test('camera decor · the backdrop', async ({ plan }) => {
   await plan.open('decor', { space: BACKDROP, area: null });

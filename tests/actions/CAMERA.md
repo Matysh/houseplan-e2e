@@ -39,41 +39,41 @@
 | План: проёмы | ✅ 40 | — 37 | — 37 | — 37 |
 | План: мансардное окно | ✅ 41 | — 37 | — 37 | — 37 |
 | План: лестницы | ✅ 42, 43 | — 37 | — 37 | — 37 |
-| Подложка: выбор | ✅ 44 | ✅ 45, 46, 47, 🐞 [#1955](https://github.com/Matysh/houseplan-card/issues/1955) | ✅ 48 | — 37 |
-| Подложка: фигуры | ✅ 49, 31 | — 37 | — 37 | — 37 |
-| Подложка: линия | ✅ 50 | — 37 | — 37 | ✅ 50 |
-| Подложка: текст | ✅ 51 | — 37 | — 37 | — 37 |
-| Подложка: картинка | ✅ 52 | — 37 | — 37 | ✅ 52 |
-| Подложка: мебель | ✅ 53 | — 37 | — 37 | ✅ 53 |
-| Подложка: 3D-модель | ✅ 54 | — 37 | — 37 | ✅ 54 |
-| Подложка: сама подложка | ✅ 55 | — 37 | — 37 | — 37 |
-| Подложка: ластик | ✅ 56 | — 37 | — 37 | — 37 |
-| Устройства: выбор | ✅ 57 | ✅ 58 | ⚠️ 59 | — 37 |
+| Подложка: выбор | ✅ 44 | ✅ 45, 46, 47, 48 | ✅ 49 | — 37 |
+| Подложка: фигуры | ✅ 50, 31 | — 37 | — 37 | — 37 |
+| Подложка: линия | ✅ 51 | — 37 | — 37 | ✅ 51 |
+| Подложка: текст | ✅ 52 | — 37 | — 37 | — 37 |
+| Подложка: картинка | ✅ 53 | — 37 | — 37 | ✅ 53 |
+| Подложка: мебель | ✅ 54 | — 37 | — 37 | ✅ 54 |
+| Подложка: 3D-модель | ✅ 55 | — 37 | — 37 | ✅ 55 |
+| Подложка: сама подложка | ✅ 56 | — 37 | — 37 | — 37 |
+| Подложка: ластик | ✅ 57 | — 37 | — 37 | — 37 |
+| Устройства: выбор | ✅ 58 | ✅ 59 | ⚠️ 60 | — 37 |
 | Устройства: LED-лента | ✅ 32 | — 37 | — 37 | ✅ 32 |
 
 ## План виден и вписан
 
-- Открытие и перезагрузка панели: ✅ 60
-- Масштаб, который выбрал пользователь, помнится для этажа: ✅ 61
-- Другой этаж и обратно: ✅ 62
-- Этаж удалён: ✅ 63
+- Открытие и перезагрузка панели: ✅ 61
+- Масштаб, который выбрал пользователь, помнится для этажа: ✅ 62
+- Другой этаж и обратно: ✅ 63
+- Этаж удалён: ✅ 64
 - Вход в редакторы и выход: ✅ 29
-- Узкое и низкое окно: ✅ 64, 65
+- Узкое и низкое окно: ✅ 65, 66
 - Карточки на дашбордах: ✅ 10
-- Киоск: ✅ 66
-- Киоск на втором этаже: ✅ 67
-- Киоск на повёрнутом экране: ✅ 68
-- 3D после перезагрузки: ✅ 69
-- 2D после открытия сразу в 3D: 🐞 [#1956](https://github.com/Matysh/houseplan-card/issues/1956)
-- Копия пространства без комнат: ⚠️ 70
-- Сводка и боковая панель: ⚠️ 71
+- Киоск: ✅ 67
+- Киоск на втором этаже: ✅ 68
+- Киоск на повёрнутом экране: ✅ 69
+- 3D после перезагрузки: ✅ 70
+- 2D после открытия сразу в 3D: ✅ 71
+- Копия пространства без комнат: ⚠️ 72
+- Сводка и боковая панель: ⚠️ 73
 
 ## После камеры
 
-- Нажатие попадает в видимый объект на повёрнутом и сдвинутом плане: ✅ 72
-- То же в 3D: ✅ 73
+- Нажатие попадает в видимый объект на повёрнутом и сдвинутом плане: ✅ 74
+- То же в 3D: ✅ 75
 - Свободный вид 3D сохраняется после перехода в 2D: ✅ 23
-- И после работы в редакторе: ✅ 74
+- И после работы в редакторе: ✅ 76
 
 ## Примечания
 
@@ -124,30 +124,32 @@
 45. `camera decor · furniture selected`
 46. `camera decor · a picture selected`
 47. `camera decor · a line selected`
-48. `camera decor · a number typed`
-49. `camera decor · rectangle`
-50. `camera decor · a line begun`
-51. `camera decor · text`
-52. `camera decor · a picture in the hand`
-53. `camera decor · furniture in the hand`
-54. `camera decor · a model in the hand`
-55. `camera decor · the backdrop`
-56. `camera decor · eraser`
-57. `camera devices · nothing selected`
-58. `camera devices · a device selected`
-59. Не проверяется: те же «Свойства», что в плане.
-60. `camera fitted · open and reload`
-61. `camera fitted · the scale of a floor is remembered`
-62. `camera fitted · another floor and back`
-63. `camera fitted · a deleted floor`. До v2.2.0-beta.6 включительно ловит [#1949](https://github.com/Matysh/houseplan-card/issues/1949)
-64. `camera fitted · a narrow window`
-65. `camera fitted · a low window`
-66. `camera kiosk · open`. До v2.2.0-beta.6 включительно ловит [#1949](https://github.com/Matysh/houseplan-card/issues/1949)
-67. `camera kiosk · second floor`. До v2.2.0-beta.6 включительно ловит [#1949](https://github.com/Matysh/houseplan-card/issues/1949)
-68. `camera kiosk · a turned screen`. До v2.2.0-beta.6 включительно ловит [#1949](https://github.com/Matysh/houseplan-card/issues/1949)
-69. `camera 3d · reload`
-70. Не проверяется: рамка не учитывает стены нулевой толщины, houseplan-card#1951.
-71. Не проверяется: сводка на этой квартире пуста; её камеру проверяют smoke_summary_camera* в houseplan-card.
-72. `camera view · a click after moving`
-73. `camera 3d · a click after moving`
-74. `camera 3d · to an editor and back`
+48. `camera decor · pan with a selection`. До v2.2.0-beta.7 включительно ловит [#1955](https://github.com/Matysh/houseplan-card/issues/1955)
+49. `camera decor · a number typed`
+50. `camera decor · rectangle`
+51. `camera decor · a line begun`
+52. `camera decor · text`
+53. `camera decor · a picture in the hand`
+54. `camera decor · furniture in the hand`
+55. `camera decor · a model in the hand`
+56. `camera decor · the backdrop`
+57. `camera decor · eraser`
+58. `camera devices · nothing selected`
+59. `camera devices · a device selected`
+60. Не проверяется: те же «Свойства», что в плане.
+61. `camera fitted · open and reload`
+62. `camera fitted · the scale of a floor is remembered`
+63. `camera fitted · another floor and back`
+64. `camera fitted · a deleted floor`. До v2.2.0-beta.6 включительно ловит [#1949](https://github.com/Matysh/houseplan-card/issues/1949)
+65. `camera fitted · a narrow window`
+66. `camera fitted · a low window`
+67. `camera kiosk · open`. До v2.2.0-beta.6 включительно ловит [#1949](https://github.com/Matysh/houseplan-card/issues/1949)
+68. `camera kiosk · second floor`. До v2.2.0-beta.6 включительно ловит [#1949](https://github.com/Matysh/houseplan-card/issues/1949)
+69. `camera kiosk · a turned screen`. До v2.2.0-beta.6 включительно ловит [#1949](https://github.com/Matysh/houseplan-card/issues/1949)
+70. `camera 3d · reload`
+71. `camera 3d · opened in 3d, then flat`. До v2.2.0-beta.7 включительно ловит [#1956](https://github.com/Matysh/houseplan-card/issues/1956)
+72. Не проверяется: рамка не учитывает стены нулевой толщины, houseplan-card#1951.
+73. Не проверяется: сводка на этой квартире пуста; её камеру проверяют smoke_summary_camera* в houseplan-card.
+74. `camera view · a click after moving`
+75. `camera 3d · a click after moving`
+76. `camera 3d · to an editor and back`

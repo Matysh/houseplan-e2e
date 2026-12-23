@@ -38,7 +38,7 @@ export const TOOLS = [
   { name: 'План: проёмы', tools: ['opening', 'door', 'window', 'passage', 'gate'], cells: place('plan · door') },
   { name: 'План: мансардное окно', tools: ['skylight'], cells: place('plan · skylight') },
   { name: 'План: лестницы', tools: ['stairs', 'straight', 'spiral'], cells: place(['plan · straight stairs', 'plan · spiral stairs']) },
-  { name: 'Подложка: выбор', tools: ['select'], cells: { idle: 'decor · nothing selected', selected: ['decor · furniture selected', 'decor · a picture selected', 'decor · a line selected', known(1955, 'decor · pan with a selection')], typed: 'decor · a number typed', begun: NO } },
+  { name: 'Подложка: выбор', tools: ['select'], cells: { idle: 'decor · nothing selected', selected: ['decor · furniture selected', 'decor · a picture selected', 'decor · a line selected', known(1955, 'decor · pan with a selection', 'v2.2.0-beta.7')], typed: 'decor · a number typed', begun: NO } },
   { name: 'Подложка: фигуры', tools: ['shapes', 'rect', 'ellipse'], cells: place(['decor · rectangle', 'decor · oval']) },
   { name: 'Подложка: линия', tools: ['line'], cells: place('decor · a line begun', 'decor · a line begun') },
   { name: 'Подложка: текст', tools: ['text'], cells: place('decor · text') },
@@ -64,7 +64,7 @@ export const FITTED = [
   ['Киоск на втором этаже', known(1949, 'kiosk · second floor', 'v2.2.0-beta.6')],
   ['Киоск на повёрнутом экране', known(1949, 'kiosk · a turned screen', 'v2.2.0-beta.6')],
   ['3D после перезагрузки', '3d · reload'],
-  ['2D после открытия сразу в 3D', known(1956, '3d · opened in 3d, then flat')],
+  ['2D после открытия сразу в 3D', known(1956, '3d · opened in 3d, then flat', 'v2.2.0-beta.7')],
   ['Копия пространства без комнат', gap('рамка не учитывает стены нулевой толщины, houseplan-card#1951')],
   ['Сводка и боковая панель', gap('сводка на этой квартире пуста; её камеру проверяют smoke_summary_camera* в houseplan-card')],
 ];
