@@ -132,21 +132,34 @@ for (const size of Object.keys(SIZES)) test.describe(() => {
 
   test(`phone · a pinch that begins on an object · ${size}`, async ({ plan }) => {
     const objects = { plan: { stairs: [560, 75], passage: [550, 300], column: [660, 40] }, decor: { sofa: [110, 510], image: [610, 400] }, devices: { lamp: [280, 120] } };
-    await known({ issue: 'houseplan-card#1962' }, async () => {
       for (const [editor, list] of Object.entries(objects)) for (const [name, at] of Object.entries(list)) {
         await plan.prepare();
         await plan.open(editor);
-        const before = await plan.read(), look = await plan.camera.still();
-        const p = await plan.camera.pixel(at), q = { x: p.x + (p.x > 200 ? -80 : 80), y: p.y };
-        await plan.fingers.down(p, q);
-        await plan.fingers.move([p, q], [{ x: p.x + (p.x > q.x ? 25 : -25), y: p.y }, { x: q.x + (p.x > q.x ? -25 : 25), y: q.y }]);
+        if (editor === 'plan') await plan.tool('select');
+        const before = await plan.read();
+        const look = await plan.camera.still();
+        const stage = await stageBox(plan.host);
+        const p = await plan.camera.pixel(at), inward = p.x > stage.x + stage.width / 2 ? -1 : 1;
+        const initial = { x: p.x + inward * 15, y: p.y + 11 };
+        // The first press may mount a quick-action tray under the object.
+        // Put the second finger toward the middle of the stage, on the plan
+        // rather than on a toolbar (where a pinch is intentionally ignored).
+        const q = { x: p.x + inward * 80, y: stage.y + stage.height / 2 };
+        // The first finger has already moved by the time the second arrives.
+        // Also cover both contacts in a single native sample in landscape.
+        if (size === 'upright') {
+          await plan.fingers.down(p);
+          await plan.fingers.move([p], [initial], 4);
+          await plan.fingers.down(initial, q);
+        } else await plan.fingers.down(p, q);
+        const a = size === 'upright' ? initial : p;
+        await plan.fingers.move([a, q], [{ x: a.x - inward * 15, y: a.y }, { x: q.x + inward * 45, y: q.y }]);
         await plan.fingers.up();
         const now = await plan.camera.still();
         await plan.page.waitForTimeout(700);
         expect(await plan.read(), `two fingers on ${name} change nothing in the plan`).toEqual(before);
         expect(now.scale, `two fingers on ${name} bring the plan closer`).toBeGreaterThan(look.scale * 1.2);
       }
-    });
   });
 
   test(`phone · quick actions · ${size}`, async ({ plan }) => {
@@ -159,8 +172,10 @@ for (const size of Object.keys(SIZES)) test.describe(() => {
         const box = await stageBox(plan.host), [p, hand] = [await plan.camera.pixel(at), await plan.camera.pixel(free)];
         await plan.camera.pan({ dx: 0, dy: box.y + box.height - 35 - p.y }, { at: hand });
       }
+      const camera = await plan.camera.still();
       await plan.click(at);
       await expect(plan.quick).toBeVisible();
+      await plan.camera.same(camera, 'selecting the object does not move the camera');
       const [bar, p] = [await plan.quick.boundingBox(), await plan.camera.pixel(at)];
       return p.x > bar.x - 4 && p.x < bar.x + bar.width + 4 && p.y > bar.y - 4 && p.y < bar.y + bar.height + 4;
     };
@@ -175,9 +190,7 @@ for (const size of Object.keys(SIZES)) test.describe(() => {
         expect(Math.min(box.width, box.height), `«${name}» is large enough for a finger`).toBeGreaterThanOrEqual(39);
       }
     }
-    await known({ issue: 'houseplan-card#1963' }, async () => {
-      for (const [editor, object] of Object.entries(objects)) expect(await select(editor, object, true), `${editor}: the actions lie over an object low on the screen`).toBe(false);
-    });
+    for (const [editor, object] of Object.entries(objects)) expect(await select(editor, object, true), `${editor}: the actions lie over an object low on the screen`).toBe(false);
   });
 });
 

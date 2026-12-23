@@ -3,7 +3,6 @@
 // phone-view.spec.mjs: Playwright can press with two fingers only in Chromium.
 // An emulated phone is not the phone: its own keyboard, bars and app stay unchecked.
 import { BACKDROP, FLAT } from '../lib/actions-flat.mjs';
-import { known } from '../lib/camera.mjs';
 import { callService, waitForState } from '../lib/ha-api.mjs';
 import { HP, hp } from '../lib/hooks.mjs';
 import { field } from '../lib/plan.mjs';
@@ -21,9 +20,7 @@ for (const size of Object.keys(SIZES)) test.describe(() => {
     await waitForState(LIGHT, 'off');
     await plan.prepare({ light: LIGHT });
     await plan.open();
-    // the first camera is now and then taken before the header has its second row
-    if (size === 'sideways') await known({ issue: 'houseplan-card#1964', sometimes: true }, () => plan.camera.fitted());
-    await expect(async () => { await plan.open(); await plan.camera.fitted(); }).toPass({ timeout: 40_000 });
+    await plan.camera.fitted();
     const stored = await plan.read(), whole = await plan.camera.still();
     await plan.click([640, 220]);
     await waitForState(LIGHT, 'on');
