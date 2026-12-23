@@ -5,7 +5,7 @@ import { card, evidence, expectPlanDrawn } from './lib/ha-page.mjs';
 import { coordinateWriteFields, planConfig, planLayout, spaceOf, waitForConfig, waitForLayout, wsCall } from './lib/ha-ws.mjs';
 import { headerActionTarget } from './lib/header-actions.mjs';
 import { HP, hp } from './lib/hooks.mjs';
-import { centreOf, enterEditor, field, leaveEditor, openPlan, stage, toFloor } from './lib/plan.mjs';
+import { centreOf, enterEditor, field, hasThicknessTool, leaveEditor, openPlan, stage, toFloor } from './lib/plan.mjs';
 import { restoreSeedAfterEach } from './lib/seed-guard.mjs';
 
 const SPACE = 'f1';
@@ -81,8 +81,15 @@ async function clickStrip(page, host, id, button = 'left') {
 
 async function openHeightSettings(page, host, item) {
   if (item.isStrip) {
-    await clickStrip(page, host, item.id);
-    await field(properties(host), 'properties-settings').click();
+    if (hasThicknessTool()) {
+      await clickStrip(page, host, item.id);
+      await field(properties(host), 'properties-settings').click();
+    } else {
+      // Test the new target menu's command for the bound LED's device settings.
+      await clickStrip(page, host, item.id, 'right');
+      const menu = host.locator('[data-hp=editor-target-menu]:not([inert])');
+      await menu.getByRole('menuitem',{name:'Device settings',exact:true}).click();
+    }
   } else {
     const at = await centreOf(device(host, item.id));
     await page.mouse.dblclick(at.x, at.y);

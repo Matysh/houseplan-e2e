@@ -8,7 +8,7 @@ import {HP,hp} from './lib/hooks.mjs';
 import {card,evidence,expectPlanDrawn} from './lib/ha-page.mjs';
 import {planConfig,planLayout,waitForConfig,waitForLayout} from './lib/ha-ws.mjs';
 import {restoreSeedAfterEach} from './lib/seed-guard.mjs';
-import {openPlan,enterEditor,useTool,settle,toClient,centreOf,dragClient,clickFloor,field,action,hasThicknessTool,useThicknessTool,typeThickness} from './lib/plan.mjs';
+import {openPlan,enterEditor,useTool,settle,toClient,centreOf,dragClient,clickFloor,field,action,hasThicknessTool,useThicknessTool} from './lib/plan.mjs';
 import {fixture,pair,installFixture,watchWrites,history,reloadUnchanged,saveRoom,settledViewport,
  importedFixtureScale,assertPhysicalFixtureOpening} from './lib/beta4-regressions.mjs';
 
@@ -157,9 +157,18 @@ test('#1279 classic Split has one physical divider and exact all-wall thickness 
   await field(host,'wall-thickness').fill('10');
   const apply=action(host,'wall-thickness-apply-room');await expect(apply).toBeVisible();await apply.click();await expect(apply).toBeHidden();
  }else{
-  await useTool(host,'select');await clickFloor(page,host,500*scale,600*scale);await typeThickness(host,10);
+  // A single-wall Properties save does not exercise all-wall semantics.
+  // The compact wall command still accepts a value and room scope atomically.
+  await page.setViewportSize({width:840,height:950});await settledViewport(host);
+  await useTool(host,'select');await clickFloor(page,host,300*scale,100*scale);
+  const tray=host.locator('.editor-quick[data-selection=contour]');
+  await field(tray,'selection-wall-thickness').fill('10');
+  await field(tray,'wall-entire-room').check();
+  expect((await planConfig()).config.spaces[0]).toEqual(sp);
+  await tray.getByRole('button',{name:'Save',exact:true}).click();
  }
  const thick=await waitForConfig(c=>c.spaces[0].wall_segments.find(w=>w.id===shared[0]).cm===10),walls=thick.spaces[0].wall_segments;
+ expect([a,b].some(room=>room.wall_ids.every(id=>walls.find(wall=>wall.id===id)?.cm===10))).toBe(true);
  const free=walls.filter(w=>w.a[0]===.9*scale&&w.b[0]===.9*scale);
  expect(free.length).toBeGreaterThan(0);
  expect(free.every(w=>w.cm===0)).toBe(true);
