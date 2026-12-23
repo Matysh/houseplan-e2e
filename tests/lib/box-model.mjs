@@ -1,0 +1,1 @@
+sha256:42698ccd55af788358c6542eb49ec7a955e9cc2593f27e2e6bebda8fd6955532:/home/claude/e2e/tests/lib/box-model.mjs
