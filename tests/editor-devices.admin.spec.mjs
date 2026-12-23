@@ -11,8 +11,7 @@ import { card, evidence, expectPlanDrawn } from './lib/ha-page.mjs';
 import { planConfig, planLayout, waitForConfig, waitForLayout } from './lib/ha-ws.mjs';
 import { HP, hp } from './lib/hooks.mjs';
 import {
-  centreOf, dragClient, enterEditor, field, leaveEditor, openPlan, settle, snap, toClient, toFloor, zoomInVisible,
-} from './lib/plan.mjs';
+  centreOf, dragClient, enterEditor, field, leaveEditor, openPlan, settle, snap, toClient, toFloor, zoomInVisible, commitTyped } from './lib/plan.mjs';
 import { restoreSeedAfterEach } from './lib/seed-guard.mjs';
 import { hasBeta4PanelContract } from './lib/panel-release-contract.mjs';
 
@@ -131,7 +130,7 @@ test('the Properties panel changes the size of the selected device', async ({ pa
   const old = Number(await size.inputValue());
   const wanted = old >= 150 ? 100 : 150;
   await size.fill(String(wanted));
-  await size.press('Enter');
+  await commitTyped(host, size);
   await evidence(testInfo, page, 'properties-size');
   const stored = await waitForConfig((c) => {
     const m = markerOf(c, THERMO);

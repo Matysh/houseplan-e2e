@@ -8,8 +8,8 @@ import { HP } from './lib/hooks.mjs';
 import { card, expectPlanDrawn, spaceEntries, evidence } from './lib/ha-page.mjs';
 import { hasBeta4PanelContract, hasBeta5UiPolishContract, hasNamedSpaceHeaderContract, hasHeaderPolishContract } from './lib/panel-release-contract.mjs';
 import { expectPanelShell, expectNativeDrawerEntry, nativeSidebarEntry } from './lib/panel-shell.mjs';
-import { enterEditor } from './lib/plan.mjs';
-import { headerActionTarget, expectIntrinsicHeader } from './lib/header-actions.mjs';
+import { enterEditor, hasThicknessTool } from './lib/plan.mjs';
+import { headerActionTarget, expectIntrinsicHeader, narrowEditorEnd } from './lib/header-actions.mjs';
 import { hasSingleBorderFocus, tabTo, oneBorder, noOuterFocus } from './lib/button-focus.mjs';
 import { createStaticDashboard } from './lib/static-sync.mjs';
 
@@ -209,12 +209,7 @@ test('editor close glyph stays centered in full and compact modes with real HA i
       if(hasHeaderPolishContract()) {
         const close=host.locator('.editbar-end '+HP.editorClose);
         await centered(close,null,{width:page.viewportSize().width,presentation:'stacked-controls',size:40});
-        await expect.poll(()=>close.evaluate(button=>{
-          const rows=[...button.parentElement.querySelectorAll('button')].map(el=>({close:el===button,r:el.getBoundingClientRect()}))
-            .filter(v=>v.r.width).sort((a,b)=>a.r.y-b.r.y);
-          return rows.length===3&&rows[0].close&&rows.every((v,i)=>Math.abs(v.r.width-40)<.01&&Math.abs(v.r.height-40)<.01
-            &&Math.abs(v.r.x-rows[0].r.x)<.01&&(i===0||Math.abs(v.r.y-rows[i-1].r.y-44)<.01));
-        }),{message:'Close/Undo/Redo keep40px targets on one axis with4px gaps'}).toBe(true);
+        await expect.poll(()=>narrowEditorEnd(close.locator('..'),hasThicknessTool()||modeName!=='decor'),{message:'Close/Undo/Redo keep 40px targets with 4px gaps'}).toBe(true);
         const box=await close.boundingBox(),owner=await host.boundingBox();
         expect(box.x).toBeGreaterThanOrEqual(owner.x);expect(box.x+box.width).toBeLessThanOrEqual(owner.x+owner.width+1);
         await testInfo.attach('close-'+modeName+'-stacked',{body:await close.locator('..').screenshot(),contentType:'image/png'});

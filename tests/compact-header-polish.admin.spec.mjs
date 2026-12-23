@@ -2,7 +2,8 @@ import {test,expect} from '@playwright/test';
 import {requireHooks} from './lib/contract.mjs';
 import {expectPlanDrawn,evidence} from './lib/ha-page.mjs';
 import {expectNativeDrawerEntry} from './lib/panel-shell.mjs';
-import {enterEditor} from './lib/plan.mjs';
+import {narrowEditorEnd} from './lib/header-actions.mjs';
+import {enterEditor,hasThicknessTool} from './lib/plan.mjs';
 requireHooks(test,'panel-menu@aria-expanded','header-actions-menu','header-actions-trigger','stage');
 const panelHost=page=>page.locator('houseplan-panel houseplan-card');
 async function open(page,width=390){await page.setViewportSize({width,height:1000});await page.goto('/houseplan');const host=panelHost(page);await expectPlanDrawn(page,host);return host;}
@@ -38,7 +39,7 @@ test('#1371 real HA keeps two ordinary rows and a bounded disclosure with stacke
  for(const mode of ['plan','devices','decor']){
   await page.setViewportSize({width:1800,height:1000});await enterEditor(host,mode);const end=host.locator('.editbar-end');await expect(end).toBeVisible();const disabled=await end.locator(':scope > .btn').evaluateAll(items=>items.map(b=>({hp:b.dataset.hp,disabled:b.disabled})));
   await page.setViewportSize({width:390,height:1000});await expect(trigger).toBeVisible();
-  await expect.poll(async()=>end.locator(':scope > .btn').evaluateAll(items=>{const b=items.map(e=>e.getBoundingClientRect()).sort((a,b)=>a.y-b.y);return b.length===3&&b.every(r=>Math.abs(r.width-40)<.01&&Math.abs(r.height-40)<.01&&Math.abs(r.x-b[0].x)<.01)&&Math.abs(b[1].y-b[0].y-44)<.01&&Math.abs(b[2].y-b[1].y-44)<.01;})).toBe(true);
+  await expect.poll(()=>narrowEditorEnd(end,hasThicknessTool()||mode!=='decor')).toBe(true);
   expect(await end.locator(':scope > .btn').evaluateAll(items=>items.map(b=>({hp:b.dataset.hp,disabled:b.disabled})))).toEqual(disabled);
   await end.locator('.barclose').click();await expect(end).toBeHidden();
  }

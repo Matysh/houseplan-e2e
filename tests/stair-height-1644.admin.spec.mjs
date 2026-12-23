@@ -4,7 +4,7 @@ import { compareTags } from '../scripts/tags.mjs';
 import { history } from './lib/beta4-regressions.mjs';
 import { coordinateWriteFields, planConfig, spaceOf, waitForConfig, wsCall } from './lib/ha-ws.mjs';
 import { hp } from './lib/hooks.mjs';
-import { enterEditor, field, openPlan, useTool } from './lib/plan.mjs';
+import { enterEditor, field, openPlan, useTool, commitTyped } from './lib/plan.mjs';
 import { restoreSeedAfterEach } from './lib/seed-guard.mjs';
 
 requireHooks(test, 'stair', 'field', 'action');
@@ -40,7 +40,7 @@ test('#1644 stair height saves through HA, survives Undo Redo and reload, and ca
   let { host, height } = await prepare();
   await expect(height).toHaveValue('');
   await height.fill('280');
-  await height.press('Enter');
+  await commitTyped(host, height);
   expect(stairOf(await serverStair(stair => stair.height_cm === 280))).toEqual({ ...original, height_cm: 280 });
 
   await history(host, 'undo');
@@ -52,6 +52,6 @@ test('#1644 stair height saves through HA, survives Undo Redo and reload, and ca
   ({ host, height } = await prepare());
   await expect(height).toHaveValue('280');
   await height.fill('');
-  await height.press('Enter');
+  await commitTyped(host, height);
   expect(stairOf(await serverStair(stair => !Object.hasOwn(stair, 'height_cm')))).toEqual(original);
 });
