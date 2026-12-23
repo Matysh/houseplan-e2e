@@ -77,6 +77,8 @@ export async function planRun({ event = 'workflow_dispatch', targetRef = 'latest
       projects: '--project=admin --project=viewer --project=mobile' },
     { suite: 'first-run', variant: 'empty', ref: targetRef, install_ref: target.ref, install_version: target.version,
       projects: '--project=first-run-admin' },
+    { suite: 'actions', variant: 'empty', ref: targetRef, install_ref: target.ref, install_version: target.version,
+      projects: '--project=actions' },
     { suite: 'upgrade', variant: 'house', ref: source.ref, install_ref: source.ref, install_version: source.version,
       projects: '--project=upgrade' },
   ];

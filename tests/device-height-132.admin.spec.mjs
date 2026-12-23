@@ -71,7 +71,12 @@ async function clickStrip(page, host, id, button = 'left') {
     const { x, y } = new DOMPoint(point.x, point.y).matrixTransform(path.getScreenCTM());
     return { x, y };
   });
-  await page.mouse.click(at.x, at.y, { button });
+  // a pointer that jumps onto the thin strip loses its press in Chromium: travel there
+  await page.mouse.move(at.x - 60, at.y - 60);
+  await page.mouse.move(at.x, at.y, { steps: 12 });
+  await page.waitForTimeout(150);
+  await page.mouse.down({ button });
+  await page.mouse.up({ button });
 }
 
 async function openHeightSettings(page, host, item) {

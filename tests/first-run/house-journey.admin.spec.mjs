@@ -11,7 +11,7 @@ import { requireHooks } from '../lib/contract.mjs';
 import { card, evidence, expectPlanDrawn, stageOf } from '../lib/ha-page.mjs';
 import { planConfig, planLayout, waitForConfig } from '../lib/ha-ws.mjs';
 import { HP, hp } from '../lib/hooks.mjs';
-import { centreOf, dragClient, enterEditor, field, leaveEditor, selectSpace, settle, toFloor, useTool } from '../lib/plan.mjs';
+import { centreOf, commitTyped, dragClient, enterEditor, field, hasThicknessTool, leaveEditor, selectSpace, settle, toFloor, typeThickness, useThicknessTool, useTool } from '../lib/plan.mjs';
 import { clickCm, facts, identities, pixel, showArea, UNITS_PER_CM, wallKey } from '../lib/house-journey.mjs';
 import { seedVariant } from '../lib/ha-ctl.mjs';
 
@@ -89,8 +89,9 @@ test('a home is built from an empty space and survives undo, optimize and a relo
     const input = field(host.locator(hp('properties-panel')).first(), `properties-${name}`);
     const same = Number(await input.inputValue()) === value;
     await input.fill(String(value));
-    await input.press('Enter');
-    if (!same) await expect.poll(async () => (await planConfig()).rev, { message: `Properties: ${name} is saved` }).toBeGreaterThan(rev);
+    if (same) return;
+    await commitTyped(host, input);
+    await expect.poll(async () => (await planConfig()).rev, { message: `Properties: ${name} is saved` }).toBeGreaterThan(rev);
   };
   const outlineOf = (...corners) => corners.map((c) => c.join(',')).sort();
   const without = (object, ...keys) => Object.fromEntries(Object.entries(object).filter(([key]) => !keys.includes(key)));
@@ -178,10 +179,16 @@ test('a home is built from an empty space and survives undo, optimize and a relo
 
   // the wall that has just been moved becomes thicker, then takes the window
   await step('thickness', async () => {
-    await useTool(host, 'wall-thickness');
-    await clickCm(page, host, [450, 150]);
-    await field(host, 'wall-thickness').fill('40');
-    await host.locator(HP.action('wall-thickness-apply')).first().click();
+    if (hasThicknessTool()) {
+      await useThicknessTool(host);
+      await clickCm(page, host, [450, 150]);
+      await field(host, 'wall-thickness').fill('40');
+      await host.locator(HP.action('wall-thickness-apply')).first().click();
+    } else {
+      await useTool(host, 'select');
+      await clickCm(page, host, [450, 150]);
+      await typeThickness(host, 40);
+    }
   }, (was) => ({ walls: { ...was.walls, [wallKey([450, 0], [450, 300])]: 40 } }));
 
   await step('door', () => placeOpening('door', [150, 150], 90),

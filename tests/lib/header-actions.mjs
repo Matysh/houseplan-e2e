@@ -79,3 +79,19 @@ export async function headerActionTarget(host, selector, { tap = false } = {}) {
   const target=sheet.getByRole('menuitem',{name:label,exact:true});
   return paintedTarget(target);
 }
+
+/**
+ * Close, Undo and Redo at the end of a narrow edit bar: 40 px targets 4 px
+ * apart, in one column with Close on top. The Background editor
+ * of houseplan-card#1924 keeps Undo and Redo side by side under Close.
+ * `bar` is the element that holds the buttons.
+ */
+export const narrowEditorEnd = (bar, column) => bar.evaluate((el, one) => {
+  const rows = [...el.querySelectorAll(':scope > button, :scope > .btn')].map((b) => ({ close: b.matches('.barclose,[data-hp="editor-close"]'), r: b.getBoundingClientRect() }))
+    .filter((v) => v.r.width).sort((a, b) => a.r.y - b.r.y || a.r.x - b.r.x);
+  const near = (a, b) => Math.abs(a - b) < 0.01;
+  if (rows.length !== 3 || !rows[0].close || !rows.every((v) => near(v.r.width, 40) && near(v.r.height, 40))) return false;
+  const [close, undo, redo] = rows.map((v) => v.r);
+  return one ? near(undo.x, close.x) && near(redo.x, close.x) && near(undo.y - close.y, 44) && near(redo.y - undo.y, 44)
+    : near(redo.x, close.x) && near(redo.x - undo.x, 44) && near(undo.y, redo.y) && near(undo.y - close.y, 44);
+}, column);

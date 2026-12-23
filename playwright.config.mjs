@@ -7,7 +7,7 @@ export default defineConfig({
   testDir: './tests',
   // first-run/ and upgrade/ need their own Home Assistant (empty seed, older
   // integration) and run as separate CI jobs via --project
-  testIgnore: ['**/first-run/**', '**/upgrade/**', '**/legacy/**'],
+  testIgnore: ['**/first-run/**', '**/actions/**', '**/upgrade/**', '**/legacy/**'],
   // One Home Assistant, one plan: journeys mutate shared state (lights, the
   // plan itself), so they run one after another, in file order.
   fullyParallel: false,
@@ -70,6 +70,16 @@ export default defineConfig({
       // creating it is not repeatable, so no retry
       dependencies: ['setup', 'first-run-viewer'],
       retries: 0,
+      use: { ...devices['Desktop Chrome'], storageState: USERS.admin.storageState },
+    },
+    {
+      // one entity, one action per test, on a flat of its own (tests/actions/README.md)
+      name: 'actions',
+      testDir: './tests/actions',
+      testIgnore: [],
+      testMatch: /.*\.spec\.mjs/,
+      dependencies: ['setup'],
+      timeout: 60_000,
       use: { ...devices['Desktop Chrome'], storageState: USERS.admin.storageState },
     },
     {

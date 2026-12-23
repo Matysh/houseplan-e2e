@@ -10,6 +10,7 @@
 import { expect } from '@playwright/test';
 import { readCurrentSpace } from './current-space.mjs';
 import { card, expectPlanDrawn } from './ha-page.mjs';
+import { declaresValue, historicalHp, installedContract } from './contract.mjs';
 import { HP, hp } from './hooks.mjs';
 import { hasBeta4PanelContract } from './panel-release-contract.mjs';
 import { headerActionTarget } from './header-actions.mjs';
@@ -192,4 +193,26 @@ export async function toastId(host) {
   const toast = host.locator(hp('toast')).last();
   await expect(toast).toBeVisible();
   return toast.getAttribute('data-id');
+}
+
+/**
+ * Until 2.2.0-beta.6 the thickness of a wall had a tool of its own; since then
+ * it is a number in the Properties of the selected wall (houseplan-card#1924).
+ */
+export const hasThicknessTool = (installed = installedContract()) => !!installed && declaresValue(installed, 'tool@data-tool', 'wall-thickness');
+export const useThicknessTool = (host) => host.locator(`${historicalHp('tool')}[data-tool="wall-thickness"]`).first().click();
+/**
+ * Store what was typed into a field of the Properties panel: the older editors
+ * save each value on Enter, the new ones keep a draft with a Save button.
+ */
+export async function commitTyped(host, input) {
+  if (hasThicknessTool()) return input.press('Enter');
+  await input.press('Tab');
+  await action(host.locator(hp('properties-panel')).first(), 'properties-save').click();
+}
+/** Set the thickness of the wall whose Properties are open. */
+export async function typeThickness(host, cm) {
+  const input = field(host.locator(hp('properties-panel')).first(), 'properties-cm');
+  await input.fill(String(cm));
+  await commitTyped(host, input);
 }

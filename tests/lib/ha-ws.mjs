@@ -64,6 +64,8 @@ export const planLayout = (extra = {}) => wsCall({ type: 'houseplan/layout/get',
  * unchanged: stale-client and permission witnesses use it intentionally. */
 export const coordinateWriteFields = configResponse =>
   configResponse.coordinate_api === 1 ? { coordinate_api: 1 } : {};
+/** Same for a document with a user's 3D model: an integration that keeps models asks a writer to know them. */
+export const modelWriteFields = (configResponse) => (configResponse.model_assets_api === 1 ? { model_assets_api: 1 } : {});
 
 export const spaceOf = (config, spaceId) => config.spaces.find((s) => s.id === spaceId);
 
@@ -126,7 +128,7 @@ export async function restorePlan(snapshot) {
             external_screens: { version: liveScreens.version, screens: [], ...savedScreens, next_id: liveScreens.next_id },
           } }
           : snapshotConfig;
-        await connection.call({ type: 'houseplan/config/set', config: restored, expected_rev: config.rev, ...coordinates,
+        await connection.call({ type: 'houseplan/config/set', config: restored, expected_rev: config.rev, ...coordinates, ...modelWriteFields(config),
           ...(config.window_sections_api === 2 ? { opening_features_api: 2 }
             : config.opening_features_api === 1 ? { opening_features_api: 1 } : {}) });
         const layout = await connection.call({ type: 'houseplan/layout/get' });

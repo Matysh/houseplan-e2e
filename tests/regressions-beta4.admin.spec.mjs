@@ -8,7 +8,7 @@ import {HP,hp} from './lib/hooks.mjs';
 import {card,evidence,expectPlanDrawn} from './lib/ha-page.mjs';
 import {planConfig,planLayout,waitForConfig,waitForLayout} from './lib/ha-ws.mjs';
 import {restoreSeedAfterEach} from './lib/seed-guard.mjs';
-import {openPlan,enterEditor,useTool,settle,toClient,centreOf,dragClient,clickFloor,field,action} from './lib/plan.mjs';
+import {openPlan,enterEditor,useTool,settle,toClient,centreOf,dragClient,clickFloor,field,action,hasThicknessTool,useThicknessTool,typeThickness} from './lib/plan.mjs';
 import {fixture,pair,installFixture,watchWrites,history,reloadUnchanged,saveRoom,settledViewport,
  importedFixtureScale,assertPhysicalFixtureOpening} from './lib/beta4-regressions.mjs';
 
@@ -152,9 +152,13 @@ test('#1279 classic Split has one physical divider and exact all-wall thickness 
  await saveRoom(host,'Right child');const split=await waitForConfig(c=>c.spaces[0].rooms.length===2),sp=split.spaces[0];
  const [a,b]=sp.rooms,shared=a.wall_ids.filter(id=>b.wall_ids.includes(id));expect(shared).toHaveLength(1);
  expect(sp.wall_segments.filter(w=>w.a[0]===.5*scale&&w.b[0]===.5*scale)).toHaveLength(1);
- await useTool(host,'wall-thickness');await clickFloor(page,host,300*scale,100*scale);
- await field(host,'wall-thickness').fill('10');
- const apply=action(host,'wall-thickness-apply-room');await expect(apply).toBeVisible();await apply.click();await expect(apply).toBeHidden();
+ if(hasThicknessTool()){
+  await useThicknessTool(host);await clickFloor(page,host,300*scale,100*scale);
+  await field(host,'wall-thickness').fill('10');
+  const apply=action(host,'wall-thickness-apply-room');await expect(apply).toBeVisible();await apply.click();await expect(apply).toBeHidden();
+ }else{
+  await useTool(host,'select');await clickFloor(page,host,500*scale,600*scale);await typeThickness(host,10);
+ }
  const thick=await waitForConfig(c=>c.spaces[0].wall_segments.find(w=>w.id===shared[0]).cm===10),walls=thick.spaces[0].wall_segments;
  const free=walls.filter(w=>w.a[0]===.9*scale&&w.b[0]===.9*scale);
  expect(free.length).toBeGreaterThan(0);

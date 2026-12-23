@@ -1,10 +1,11 @@
 # Honest end-to-end run: a real Home Assistant in Docker, House Plan installed
 # from the exact release asset HACS ships, two real users, a real browser.
 #
-# Three suites, each with its own Home Assistant:
+# Four suites, each with its own Home Assistant:
 #   journeys  — the seeded house: sidebar page, dashboards, roles, phone, PDF, HA restart,
 #               every editor and settings dialog, backups (houseplan-card#1010)
 #   first-run — the same HA without any plan: the administrator's first contact
+#   actions   — one object, one action per test on a prepared flat, 2D and 3D (houseplan-card#1922)
 #   upgrade   — an older House Plan open in a browser, then the update + restart
 #   journeys-dev — the journeys suite against the dev branch snapshot (frontend built from it)
 #
