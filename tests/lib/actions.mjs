@@ -36,7 +36,7 @@ const read = async () => {
   return { config: config.config, layout: layout.layout };
 };
 
-class Plan {
+export class Plan {
   constructor(page, testInfo) { this.page = page; this.testInfo = testInfo; this.space = FLAT; }
 
   /** The flat with a different start: see installFlat. */
@@ -99,8 +99,9 @@ class Plan {
   /** The stored plan differs from `before` in exactly `expected`. */
   async differs(before, { changed = {}, added = [], removed = [], other = {} } = {}) {
     if (!Object.keys({ ...changed, ...other }).length && !added.length && !removed.length) throw new Error('name what the action changes');
-    // nodes appear in no particular order
-    const order = (list) => [...list].sort((a, b) => (JSON.stringify(a.at ?? '') < JSON.stringify(b.at ?? '') ? -1 : 1));
+    // nodes and walls appear in no particular order
+    const place = (item) => JSON.stringify(item.at ?? (item.a ? [item.a, item.b] : ''));
+    const order = (list) => [...list].sort((a, b) => (place(a) < place(b) ? -1 : 1));
     const expected = { changed, added: order(added).map((item) => expect.objectContaining(item)), removed: [...removed].sort(), other };
     let after;
     await expect.poll(async () => { const d = difference(before, after = await read(), this.space); return { ...d, added: order(d.added) }; },
@@ -118,7 +119,7 @@ class Plan {
     const after = await this.differs(before, expected);
     await expect(this.host.locator(hp('toast'))).toHaveCount(0);
     await settle(this.host);
-    await evidence(this.testInfo, this.page, this.frame());
+    await this.evidence();
     if (!reload) return after;
     await this.page.reload();
     this.host = card(this.page);

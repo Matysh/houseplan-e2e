@@ -173,12 +173,16 @@ export function flatDocuments(config, { image, model, plan }, volume = false) {
 }
 
 /** Put the prepared flat into Home Assistant, whatever the previous test left; `volume` opens View in 3D, `without` leaves some openings out,
- * `stairsTo` makes the spiral stairs lead to a space. */
-export async function installFlat({ volume = false, without = [], stairsTo = null } = {}) {
+ * `stairsTo` makes the spiral stairs lead to a space, `light` puts a light of Home Assistant into the bedroom. */
+export async function installFlat({ volume = false, without = [], stairsTo = null, light = null } = {}) {
   const { config } = await planConfig();
   const documents = flatDocuments(config, await uploaded(), volume);
   const [space] = documents.config.spaces;
   space.openings = space.openings.filter((o) => !without.includes(o.id));
   space.stairs.find((s) => s.id === 'spiral').target_space_id = stairsTo;
+  if (light) {
+    documents.config.markers.push({ id: 'light', name: 'Light', binding: `entity:${light}`, space: FLAT, room_id: 'bedroom', tap_action: 'toggle' });
+    documents.layout.light = { s: FLAT, x: u(640), y: u(220) };
+  }
   await restorePlan(documents);
 }
