@@ -112,7 +112,7 @@ WebSocket greeting и identity установленного frontend; auth/confi
 ## Запуск локально
 
 ```sh
-npm ci && npx playwright install chromium
+npm ci && npx playwright install chromium webkit
 npm run seed                                  # seed → run/
 node scripts/install-houseplan.mjs --ref=latest --out=run
 npm run ha:up -- --version=stable --dir="$PWD/run"

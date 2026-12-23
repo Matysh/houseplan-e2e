@@ -238,14 +238,14 @@ export class Camera {
  * A check that fails because of a filed defect. The failure is written into the
  * report and does not make the run red. The task that fixes the defect names in
  * `until` the last release that has it: newer releases and builds from source
- * are checked in earnest.
+ * are checked in earnest. `sometimes` is a defect that does not show every time.
  */
-export async function known({ issue, until }, check) {
+export async function known({ issue, until, sometimes = false }, check) {
   const record = installedRecord();
   if (until && (!record || !/^release /.test(record.installed) || compareTags(`v${record.version}`, until) > 0)) return check();
   let failure;
   try { await check(); } catch (error) { failure = String(error.message).split('\n')[0]; }
-  const text = `${issue}: ${failure ?? 'the check passes: name the last release with the defect in `until`'}`;
+  const text = `${issue}: ${failure ?? (sometimes ? 'did not show this time' : 'the check passes: name the last release with the defect in `until`')}`;
   test.info().annotations.push({ type: 'known defect', description: text });
   console.log(`known defect · ${test.info().title} · ${text}`);
 }

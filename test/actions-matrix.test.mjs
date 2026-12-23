@@ -6,7 +6,8 @@ import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ACTIONS, ACTIONS_3D, OBJECTS, OBJECTS_3D, OTHER_TOOLS, testOf, VIEW_3D } from '../tests/actions/matrix.mjs';
 import { AFTER, FITTED, GESTURES, PLACES, STATES, titlesOf, TOOLS } from '../tests/actions/camera-matrix.mjs';
-import { cameraReadme, cameraWritten, readme, written } from '../scripts/actions-table.mjs';
+import { PHONE, phoneTitles } from '../tests/actions/phone-matrix.mjs';
+import { cameraReadme, cameraWritten, phoneReadme, phoneWritten, readme, written } from '../scripts/actions-table.mjs';
 import { difference } from '../tests/lib/actions-difference.mjs';
 import { flatDocuments } from '../tests/lib/actions-flat.mjs';
 
@@ -24,7 +25,7 @@ const listed = (() => {
 })();
 const exists = (file, title) => listed.has(`${file} › ${title}`);
 const folder = [...listed].filter((name) => name.startsWith('tests/actions/')).map((name) => name.split(' › ').slice(1).join(' › '));
-const ownTitles = folder.filter((title) => !title.startsWith('camera '));
+const ownTitles = folder.filter((title) => !/^(camera|phone) /.test(title));
 
 const cells = [
   ...OBJECTS.flatMap((row) => [...Object.keys(ACTIONS).map((action) => [row, action, row.cells[action]]), ...Object.entries(row.more ?? {}).map(([action, cell]) => [row, action, cell])]),
@@ -55,9 +56,10 @@ test('every tool and decor kind of the product belongs to a row', () => {
   assert.deepEqual([...tools].filter((tool) => !contract.hooks.tool.attributes['data-tool'].includes(tool)), [], 'the product no longer has these tools');
 });
 
-test('README.md and CAMERA.md are made from the tables', () => {
+test('README.md, CAMERA.md and PHONE.md are made from the tables', () => {
   assert.equal(written(), readme(), 'run npm run actions:table');
   assert.equal(cameraWritten(), cameraReadme(), 'run npm run actions:table');
+  assert.equal(phoneWritten(), phoneReadme(), 'run npm run actions:table');
 });
 
 test('the camera table names every camera test, every tool, and a reason for what is not checked', () => {
@@ -77,6 +79,13 @@ test('the camera table names every camera test, every tool, and a reason for wha
   const source = ['camera-view', 'camera-editors', 'camera-3d'].map((file) => readFileSync(resolve(ROOT, `tests/actions/${file}.spec.mjs`), 'utf8')).join('');
   const marked = [...new Set([...source.matchAll(/'houseplan-card#(\d+)'/g)].map((match) => Number(match[1])))].sort();
   assert.deepEqual([...new Set(flat.filter((cell) => cell.known).map((cell) => cell.known))].sort(), marked);
+});
+
+test('the phone list names every phone test, and its defects are the ones the tests know', () => {
+  assert.deepEqual(folder.filter((title) => title.startsWith('phone ')).sort(), phoneTitles().sort());
+  const source = ['view', 'editors', 'webkit'].map((file) => readFileSync(resolve(ROOT, `tests/actions/phone-${file}.spec.mjs`), 'utf8')).join('');
+  const marked = [...new Set([...source.matchAll(/'houseplan-card#(\d+)'/g)].map((match) => Number(match[1])))].sort();
+  assert.deepEqual(PHONE.flatMap(({ rows }) => rows.flatMap((row) => row.defect ?? [])).sort(), marked);
 });
 
 const flat = () => structuredClone(flatDocuments({ settings: {} }, { image: 'i', model: 'm', plan: '/p.png' }));

@@ -9,6 +9,9 @@ import { HP, hp } from '../lib/hooks.mjs';
 import { enterEditor, leaveEditor } from '../lib/plan.mjs';
 import { onScreen, painted, switch3d } from '../lib/scene-3d.mjs';
 
+// a test machine draws 3D in software: a minute is not always enough there
+test.describe.configure({ timeout: 150_000 });
+
 /** The corners of the flat on the floor; what stands above them does not matter here. */
 const MARKS = [[0, 0], [700, 0], [700, 300], [0, 300], [350, 560]];
 

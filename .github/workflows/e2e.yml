@@ -78,7 +78,7 @@ jobs:
     # recognises the run it dispatched by ` · HP <tag> · ` in these names.
     name: "${{ matrix.suite }} · HP ${{ matrix.ref }} · HA ${{ matrix.ha }}"
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    timeout-minutes: 90
     strategy:
       fail-fast: false
       matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
@@ -103,7 +103,7 @@ jobs:
       - name: Зависимости и браузер
         run: |
           npm ci
-          npx playwright install --with-deps chromium
+          npx playwright install --with-deps chromium webkit
 
       - name: Контракт data-hp — все селекторы объявлены
         run: node scripts/contract.mjs lint

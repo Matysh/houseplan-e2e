@@ -3,6 +3,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ACTIONS, ACTIONS_3D, OBJECTS, OBJECTS_3D, VIEW_3D } from '../tests/actions/matrix.mjs';
+import { PHONE, PHONE_GAPS } from '../tests/actions/phone-matrix.mjs';
 import { AFTER, FITTED, GESTURES, PLACES, STATES, TOOLS } from '../tests/actions/camera-matrix.mjs';
 
 const FILE = resolve(dirname(fileURLToPath(import.meta.url)), '..', 'tests/actions/README.md');
@@ -22,7 +23,7 @@ export function readme() {
 
 Короткие проверки: один объект, одно действие мышью и клавиатурой в настоящем Home Assistant
 ([houseplan-card#1922](https://github.com/Matysh/houseplan-card/issues/1922)). Файл собран из \`matrix.mjs\`
-командой \`npm run actions:table\` — править таблицу нужно там. Зум, сдвиг и вращение — в [CAMERA.md](CAMERA.md).
+командой \`npm run actions:table\` — править таблицу нужно там. Зум, сдвиг и вращение — в [CAMERA.md](CAMERA.md), телефон — в [PHONE.md](PHONE.md).
 
 - Перед каждой проверкой план возвращается к одной и той же квартире (\`tests/lib/actions-flat.mjs\`), поэтому каждая запускается отдельно и в любом порядке.
 - Сверяется весь сохранённый план по объектам, в сантиметрах: изменилось только названное. Затем страница перезагружается, и план тот же.
@@ -122,9 +123,38 @@ ${notes.map((text, i) => `${i + 1}. ${text}`).join('\n')}
 }
 export const cameraWritten = () => readFileSync(CAMERA, 'utf8');
 
+const PHONES = resolve(dirname(FILE), 'PHONE.md');
+/** PHONE.md from phone-matrix.mjs (houseplan-card#1954). */
+export function phoneReadme() {
+  const section = ({ name, rows }) => `## ${name}\n\n| Что | Проверка \`phone · …\` | Положение |\n|---|---|---|\n${rows.map((r) =>
+    `| ${r.what} | ${r.defect && !r.until ? `🐞 [#${r.defect}](https://github.com/Matysh/houseplan-card/issues/${r.defect}) ` : ''}${r.title}${r.until ? `. До ${r.until} включительно ловит [#${r.defect}](https://github.com/Matysh/houseplan-card/issues/${r.defect})` : ''} | ${r.sizes ? 'оба' : 'одно или поворот'} |`).join('\n')}`;
+  return `# Телефон: действия пальцем
+
+Основные действия на экране телефона в настоящем Home Assistant
+([houseplan-card#1954](https://github.com/Matysh/houseplan-card/issues/1954)). Файл собран из \`phone-matrix.mjs\`
+командой \`npm run actions:table\` — править список нужно там. Квартира та же, что в [README](README.md).
+
+- Всё делается касаниями. Нажатие мыши в любом месте проверки роняет её.
+- Два положения: вертикально, 390 × 780, и лёжа, 844 × 390.
+- Правка сверяется по всему сохранённому плану и после перезагрузки, просмотр не меняет в плане ничего.
+- Просмотр на касаниях обещан полностью, редакторы — по мере возможности (\`docs/TOUCH-SUPPORT.md\` в houseplan-card).
+  Поэтому в редакторах проверены частые правки и главное обещание: просмотр плана пальцами не меняет сам план.
+
+🐞 — проверка ловит заведённую ошибку и обёрнута в \`known(…)\`: прогон остаётся зелёным, ошибка видна в отчёте.
+
+${PHONE.map(section).join('\n\n')}
+
+## Не проверяется
+
+${PHONE_GAPS.map((text) => `- ${text}`).join('\n')}
+`;
+}
+export const phoneWritten = () => readFileSync(PHONES, 'utf8');
+
 if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
   writeFileSync(FILE, readme());
   writeFileSync(CAMERA, cameraReadme());
-  console.log('tests/actions/README.md, tests/actions/CAMERA.md');
+  writeFileSync(PHONES, phoneReadme());
+  console.log('tests/actions/README.md, CAMERA.md, PHONE.md');
 }
 export const written = () => readFileSync(FILE, 'utf8');
