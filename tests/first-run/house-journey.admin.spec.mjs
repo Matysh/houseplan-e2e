@@ -83,14 +83,21 @@ test('a home is built from an empty space and survives undo, optimize and a relo
     await dialog.locator(HP.dialogConfirm).first().click();
     await expect(dialog).toBeHidden();
   };
-  /** Type a number for the selected object in the Properties panel; every value is its own save. */
-  const property = async (name, value) => {
+  /** One explicit panel save applies the selected object's entire form draft. */
+  const properties = async (values) => {
     const { rev } = await planConfig();
-    const input = field(host.locator(hp('properties-panel')).first(), `properties-${name}`);
-    const same = Number(await input.inputValue()) === value;
-    await input.fill(String(value));
-    await input.press('Enter');
-    if (!same) await expect.poll(async () => (await planConfig()).rev, { message: `Properties: ${name} is saved` }).toBeGreaterThan(rev);
+    const panel = host.locator(hp('properties-panel')).first();
+    let active;
+    for (const [name, value] of values) {
+      const input = field(panel, `properties-${name}`);
+      if (Number(await input.inputValue()) === value) continue;
+      await input.fill(String(value));
+      active = input;
+    }
+    if (active) {
+      await active.press('Control+Enter');
+      await expect.poll(async () => (await planConfig()).rev, { message: 'Properties draft is saved' }).toBeGreaterThan(rev);
+    }
   };
   const outlineOf = (...corners) => corners.map((c) => c.join(',')).sort();
   const without = (object, ...keys) => Object.fromEntries(Object.entries(object).filter(([key]) => !keys.includes(key)));
@@ -178,10 +185,9 @@ test('a home is built from an empty space and survives undo, optimize and a relo
 
   // the wall that has just been moved becomes thicker, then takes the window
   await step('thickness', async () => {
-    await useTool(host, 'wall-thickness');
+    await useTool(host, 'select');
     await clickCm(page, host, [450, 150]);
-    await field(host, 'wall-thickness').fill('40');
-    await host.locator(HP.action('wall-thickness-apply')).first().click();
+    await properties([['cm', 40]]);
   }, (was) => ({ walls: { ...was.walls, [wallKey([450, 0], [450, 300])]: 40 } }));
 
   await step('door', () => placeOpening('door', [150, 150], 90),
@@ -200,7 +206,7 @@ test('a home is built from an empty space and survives undo, optimize and a relo
     await useTool(host, 'straight');
     await drag([210, 60], [390, 60]);
     // stairs are drawn freely, to a pixel; the panel gives them exact numbers
-    for (const [name, value] of [['length', 200], ['w', 80], ['x', 300], ['y', 60]]) await property(name, value);
+    await properties([['length', 200], ['w', 80], ['x', 300], ['y', 60]]);
   }, { stairs: [{ kind: 'straight', x: 300, y: 60, length: 200, width: 80, angle: 0, direction: 'forward' }] });
 
   await step('furniture', async () => {
@@ -217,7 +223,7 @@ test('a home is built from an empty space and survives undo, optimize and a relo
   }, (was) => ({ furniture: [{ ...was.furniture[0], x: -90, y: 180 }] }));
 
   await step('furniture-rotated', async () => {
-    await property('angle', 90);
+    await properties([['angle', 90]]);
   }, (was) => ({ furniture: [{ ...was.furniture[0], angle: 90 }] }));
 
   await step('device', async () => {
