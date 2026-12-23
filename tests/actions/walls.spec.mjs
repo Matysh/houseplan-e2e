@@ -1,25 +1,50 @@
 // Rooms, their walls and nodes, partitions and columns (houseplan-card#1922).
-import { near, test } from '../lib/actions.mjs';
+import { expect, near, test } from '../lib/actions.mjs';
 import { HP, hp } from '../lib/hooks.mjs';
+import { requireHooks } from '../lib/contract.mjs';
 
 const open = async (plan, ...tools) => { await plan.open('plan'); await plan.tool(...tools); };
 
+const mergeRooms = async (plan) => {
+  await plan.click([300, 250]);
+  await plan.click([600, 250]);
+};
+
+const mergedRooms = {
+  // two rooms are one, and what is left of the outline is four straight walls
+  changed: {
+    living: { poly: [[0, 0], [700, 0], [700, 300], [0, 300]] },
+    'bedroom-top': { a: [0, 0] }, 'bedroom-bottom': { b: [0, 300] }, 'living-left-low': { b: [0, 0] }, gate: { host: 'bedroom-bottom' },
+  },
+  removed: ['bedroom', 'divider', 'living-top', 'living-bottom', 'living-left-up', 'mid', 'n', 's'],
+};
+
 test('room · merge', async ({ plan }) => {
-  // no door in the shared wall: what happens to one is an open question (tests/actions/README.md)
   await plan.prepare({ without: ['door'] });
   await open(plan, 'rooms', 'merge');
   await plan.does(async () => {
-    await plan.click([300, 250]);
-    await plan.click([600, 250]);
+    await mergeRooms(plan);
     await plan.confirm('room');
-  }, {
-    // two rooms are one, and what is left of the outline is four straight walls
-    changed: {
-      living: { poly: [[0, 0], [700, 0], [700, 300], [0, 300]] },
-      'bedroom-top': { a: [0, 0] }, 'bedroom-bottom': { b: [0, 300] }, 'living-left-low': { b: [0, 0] }, gate: { host: 'bedroom-bottom' },
-    },
-    removed: ['bedroom', 'divider', 'living-top', 'living-bottom', 'living-left-up', 'mid', 'n', 's'],
-  }, { hides: ['bedroom'] });
+  }, mergedRooms, { hides: ['bedroom'] });
+});
+
+test('room · merge with an opening', async ({ plan }) => {
+  requireHooks(test, 'merge-removed-openings');
+  await open(plan, 'rooms', 'merge');
+  const dialog = plan.dialog('room');
+  const before = await plan.read();
+  await mergeRooms(plan);
+  await expect(dialog.locator(hp('merge-removed-openings')).getByRole('listitem')).toHaveText([/door/i]);
+  await dialog.locator(hp('dialog-cancel')).last().click();
+  await expect(dialog).toBeHidden();
+  expect(await plan.read()).toEqual(before);
+
+  await plan.does(async () => {
+    await mergeRooms(plan);
+    await expect(dialog.locator(hp('merge-removed-openings')).getByRole('listitem')).toHaveText([/door/i]);
+    await plan.confirm('room');
+  }, { ...mergedRooms, removed: [...mergedRooms.removed, 'door'] },
+  { hides: ['bedroom', 'door'], shows: ['gate', 'window', 'passage'] });
 });
 
 test('room · delete with walls', async ({ plan }) => {

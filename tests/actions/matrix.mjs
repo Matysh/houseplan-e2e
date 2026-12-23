@@ -33,8 +33,7 @@ export const TITLES = { undo: 'undo and redo' };
 export const OBJECTS = [
   { id: 'room', name: 'Комната', tools: ['draw', 'rooms', 'resize', 'merge', 'split', 'delete-room'],
     cells: { create: plan('walls drawn into a closed contour become a saved room'), move: none('комнату целиком не двигают, тянут её стену'), change: RESIZE, delete: plan('a room deleted with its walls kept is created again in the same walls'), undo: own },
-    more: { 'merge': own, 'delete with walls': own, 'split': by('regressions-beta4.admin.spec.mjs', '#1279 classic Split has one physical divider and exact all-wall thickness history') },
-    gaps: ['Объединение комнат, когда в общей стене есть дверь: дверь остаётся на плане висеть без стены. Нужно решение, как должно быть.'] },
+    more: { 'merge': own, 'merge with an opening': own, 'delete with walls': own, 'split': by('regressions-beta4.admin.spec.mjs', '#1279 classic Split has one physical divider and exact all-wall thickness history') } },
   { id: 'wall', name: 'Стена комнаты', tools: ['draw'],
     cells: { create: plan('walls drawn into a closed contour become a saved room'), move: RESIZE, change: own, delete: none('отдельно не удаляется, уходит вместе с комнатой'), undo: own } },
   { id: 'node', name: 'Узел стены', tools: [],
