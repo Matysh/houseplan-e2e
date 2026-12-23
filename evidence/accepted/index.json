@@ -1,6 +1,1085 @@
 {
   "schema": 1,
   "frames": {
+    "actions/decor/backdrop-change.png": {
+      "sha256": "b85d203609ebb757c00451608d41ae298d8410830c5a65776fd2c7632f89fe28",
+      "test": "backdrop · change",
+      "version": "v2.2.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
+      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "actions/decor/backdrop-create.png": {
+      "sha256": "f9679c26f3174538d7f5579dfaa5773008d248ea660d66a60c077dfd76ae66fd",
+      "test": "backdrop · create",
+      "version": "v2.2.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
+      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "actions/decor/backdrop-delete.png": {
+      "sha256": "3ca70abdca967ddb976e1ea87ca884e4b05ecb4cc63baf881e2a6e7d832d866e",
+      "test": "backdrop · delete",
+      "version": "v2.2.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
+      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "actions/decor/backdrop-undo-and-redo.png": {
+      "sha256": "76ff7bcd7a261e6880fc11bb0b6384af4c5e2083db5b0a7c7a954b89064abb13",
+      "test": "backdrop · undo and redo",
+      "version": "v2.2.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
+      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "actions/decor/furniture-change.png": {
+      "sha256": "abcbf91d2d647b25d0ac609c30d76c90bb2174150b6023ef5857c2c47352b3e7",
+      "test": "furniture · change",
+      "version": "v2.2.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
+      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "actions/decor/furniture-delete.png": {
+      "sha256": "bc2333bab8bb1902d2ea49c53039a8cd70e7627943756e19915f20c29ce81db3",
+      "test": "furniture · delete",
+      "version": "v2.2.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
+      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "actions/decor/furniture-move.png": {
+      "sha256": "f62c4bf152ed94d84782cde1a130e6b1c2ab18f7f0eea62d905ad8e7d612a971",
+      "test": "furniture · move",
+      "version": "v2.2.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
+      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "actions/decor/furniture-undo-and-redo.png": {
+      "sha256": "f62c4bf152ed94d84782cde1a130e6b1c2ab18f7f0eea62d905ad8e7d612a971",
+      "test": "furniture · undo and redo",
+      "version": "v2.2.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
+      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "actions/decor/image-change.png": {
+      "sha256": "71ff39f24e6e320242666759a5f3f707b3e66465e5d393b75aea4d08fd2eb9cf",
+      "test": "image · change",
+      "version": "v2.2.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
+      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "actions/decor/image-delete.png": {
+      "sha256": "dcfe74cee6255d41f9ab4feb11bbd0ee03155141c36ccb0d8e52151f307efd5f",
+      "test": "image · delete",
+      "version": "v2.2.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
+      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "actions/decor/image-move.png": {
+      "sha256": "37cd19f34a1bdcee687a20c5b22ed33ca4eec5751968e5e93c907132791d0b4a",
+      "test": "image · move",
+      "version": "v2.2.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
+      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "actions/decor/image-undo-and-redo.png": {
+      "sha256": "37cd19f34a1bdcee687a20c5b22ed33ca4eec5751968e5e93c907132791d0b4a",
+      "test": "image · undo and redo",
+      "version": "v2.2.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
+      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "actions/decor/line-change.png": {
+      "sha256": "3df9e53abbd8d9ad1200f45b1ab4c2e7599354c137c24a20ea3d3e6f427c6306",
+      "test": "line · change",
+      "version": "v2.2.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
+      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "actions/decor/line-delete.png": {
+      "sha256": "2703952577918d906c5bfbe408c01272c239d46cc671187a6e1bf73804bd6da0",
+      "test": "line · delete",
+      "version": "v2.2.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
+      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "actions/decor/line-move.png": {
+      "sha256": "a5a5145f438a3b05e0471b08576bd1c0a63b10bc020bfbfb6b064c56999fd810",
+      "test": "line · move",
+      "version": "v2.2.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
+      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "actions/decor/line-undo-and-redo.png": {
+      "sha256": "a5a5145f438a3b05e0471b08576bd1c0a63b10bc020bfbfb6b064c56999fd810",
+      "test": "line · undo and redo",
+      "version": "v2.2.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
+      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "actions/decor/model-change.png": {
+      "sha256": "30bcedc1fb632198a62983dd42345ca609be68b5bc14042954637193e37d4b46",
+      "test": "model · change",
+      "version": "v2.2.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
+      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "actions/decor/model-create.png": {
+      "sha256": "cd8cf6501acd5cf0e110f159abfb98351c797f4dcf4298dc2c493c5e12521c61",
+      "test": "model · create",
+      "version": "v2.2.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
+      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "actions/decor/model-delete.png": {
+      "sha256": "41b52dc74e75961538d511ca17d1c1d3e42fb5db92738e01fd26f0ffc551be68",
+      "test": "model · delete",
+      "version": "v2.2.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
+      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "actions/decor/model-move.png": {
+      "sha256": "984ac0577d066a40ce08c3d0223f41f0adc8cc639409adedd7a90e037899a315",
+      "test": "model · move",
+      "version": "v2.2.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
+      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "actions/decor/model-undo-and-redo.png": {
+      "sha256": "984ac0577d066a40ce08c3d0223f41f0adc8cc639409adedd7a90e037899a315",
+      "test": "model · undo and redo",
+      "version": "v2.2.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
+      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "actions/decor/shape-change.png": {
+      "sha256": "2e72a6e842f29729d6a52aba1e02c4ebc0a5213b6c2064f2434c652ec677cfe0",
+      "test": "shape · change",
+      "version": "v2.2.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
+      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "actions/decor/shape-delete.png": {
+      "sha256": "e694fb5c325e70ad89a2d8b02ce9fb279dd9eaf588e000f717e00b28f3bca8b0",
+      "test": "shape · delete",
+      "version": "v2.2.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
+      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "actions/decor/shape-move.png": {
+      "sha256": "0895b3f271c0e9353dab2d11977d81fca6086ebc18530465ea6b0bf192c0643e",
+      "test": "shape · move",
+      "version": "v2.2.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
+      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "actions/decor/shape-undo-and-redo.png": {
+      "sha256": "0895b3f271c0e9353dab2d11977d81fca6086ebc18530465ea6b0bf192c0643e",
+      "test": "shape · undo and redo",
+      "version": "v2.2.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
+      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "actions/decor/text-change.png": {
+      "sha256": "a00e01cba226c480445fdec455965c674efd3588366853e3d577469f3275689a",
+      "test": "text · change",
+      "version": "v2.2.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
+      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "actions/decor/text-delete.png": {
+      "sha256": "5e83ade1c5972a4aa5fb4a07bc3192e689b3d38261194e639f8773464b5e35df",
+      "test": "text · delete",
+      "version": "v2.2.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
+      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "actions/decor/text-move.png": {
+      "sha256": "d9144607923f078ec1f9ee7df7f431c27d89f71f31af287f55d63de085cf32d9",
+      "test": "text · move",
+      "version": "v2.2.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
+      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "actions/decor/text-undo-and-redo.png": {
+      "sha256": "d9144607923f078ec1f9ee7df7f431c27d89f71f31af287f55d63de085cf32d9",
+      "test": "text · undo and redo",
+      "version": "v2.2.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
+      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "actions/devices/strip-change.png": {
+      "sha256": "0fc11d893c7bfd58bb9d55734cd5124b32f1e2d1fe7c323846695f41ec5433c4",
+      "test": "strip · change",
+      "version": "v2.2.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
+      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "actions/devices/strip-create.png": {
+      "sha256": "3492779b65e570d0ec2eefcffe9d611a187aeb7a323aa378cb7405c6248c48d8",
+      "test": "strip · create",
+      "version": "v2.2.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
+      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "actions/devices/strip-delete.png": {
+      "sha256": "a5f5d7276869b3400e4ba083971eec51a483191178080154c4401d3455538993",
+      "test": "strip · delete",
+      "version": "v2.2.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
+      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "actions/devices/strip-move.png": {
+      "sha256": "36f9eedb7f00e531397bd02038189c6a1772f11cdc54f0a7236bd212c0347d86",
+      "test": "strip · move",
+      "version": "v2.2.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
+      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "actions/devices/strip-undo-and-redo.png": {
+      "sha256": "36f9eedb7f00e531397bd02038189c6a1772f11cdc54f0a7236bd212c0347d86",
+      "test": "strip · undo and redo",
+      "version": "v2.2.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
+      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "actions/openings/door-change.png": {
+      "sha256": "dd6bc94259a5eea1fcf1ce02c2b36a31a72b87ded0a7a84acbb93ec8d300c07e",
+      "test": "door · change",
+      "version": "v2.2.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
+      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "actions/openings/door-create.png": {
+      "sha256": "83e456304b1191bd0a1b7a2e50b7ae03a01a902445ee9b68867fafd9d0c4f2f1",
+      "test": "door · create",
+      "version": "v2.2.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
+      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "actions/openings/door-delete.png": {
+      "sha256": "d1c6a936667d6a53dab0016953087987e9c04c903c0fe17fe83dc09e6f3b3c3d",
+      "test": "door · delete",
+      "version": "v2.2.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
+      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "actions/openings/door-move.png": {
+      "sha256": "e0464bff8e3dc2be45928dcb4c1bdc3f4289db508b2efb3b45c9d33eca76e3e4",
+      "test": "door · move",
+      "version": "v2.2.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
+      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "actions/openings/door-undo-and-redo.png": {
+      "sha256": "e0464bff8e3dc2be45928dcb4c1bdc3f4289db508b2efb3b45c9d33eca76e3e4",
+      "test": "door · undo and redo",
+      "version": "v2.2.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
+      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "actions/openings/gate-change.png": {
+      "sha256": "3a48230cf2bc86ea1c9afefb1bc9a13d640a3a42d8340c47c8589b61cd1eddf1",
+      "test": "gate · change",
+      "version": "v2.2.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
+      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "actions/openings/gate-create.png": {
+      "sha256": "398e00792da36fbc68469d31de166d78fb6cea12e71c5f579b10280293642ba7",
+      "test": "gate · create",
+      "version": "v2.2.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
+      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "actions/openings/gate-delete.png": {
+      "sha256": "a901d60cf1b61f034133fe2286316a0391d2042ee35bb6c5dfa98b71a1d876b1",
+      "test": "gate · delete",
+      "version": "v2.2.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
+      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "actions/openings/gate-move.png": {
+      "sha256": "ae1ca4cc658f849bbb8cb56403ef58fdca7745577b14c856e50f18f631d3d5c2",
+      "test": "gate · move",
+      "version": "v2.2.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
+      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "actions/openings/gate-undo-and-redo.png": {
+      "sha256": "ae1ca4cc658f849bbb8cb56403ef58fdca7745577b14c856e50f18f631d3d5c2",
+      "test": "gate · undo and redo",
+      "version": "v2.2.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
+      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "actions/openings/passage-change.png": {
+      "sha256": "2c9c27a32faa2963049e5bd3ef4452eed47472252b8ed8a5f81e168a96a110d6",
+      "test": "passage · change",
+      "version": "v2.2.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
+      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "actions/openings/passage-create.png": {
+      "sha256": "c1bd110d82599b37a7be65ee725eb07e6145dad273d6273e05c12baa09c57d1d",
+      "test": "passage · create",
+      "version": "v2.2.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
+      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "actions/openings/passage-delete.png": {
+      "sha256": "f3ba57d2962318988e47d07f7ca80838ef343ba579e7c8c737de907d69653d01",
+      "test": "passage · delete",
+      "version": "v2.2.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
+      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "actions/openings/passage-move.png": {
+      "sha256": "9a8c6707299e2e37879bbcc2aa3ed72ff88b3922b17c0f71de141ee4f9b540d3",
+      "test": "passage · move",
+      "version": "v2.2.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
+      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "actions/openings/passage-undo-and-redo.png": {
+      "sha256": "9a8c6707299e2e37879bbcc2aa3ed72ff88b3922b17c0f71de141ee4f9b540d3",
+      "test": "passage · undo and redo",
+      "version": "v2.2.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
+      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "actions/openings/skylight-change.png": {
+      "sha256": "33a7a169e3cc80eb756decd59272a2bcc8160c9e03e70bb2aba89edbdac8d809",
+      "test": "skylight · change",
+      "version": "v2.2.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
+      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "actions/openings/skylight-create.png": {
+      "sha256": "84aa1c266388f481ab1f9b646e4d3d8fec5a83b58f1858b93c64e2bba300e866",
+      "test": "skylight · create",
+      "version": "v2.2.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
+      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "actions/openings/skylight-delete.png": {
+      "sha256": "d63ac9a697d30f5535222756268f9f027005f632e287f23673055f2575d1ec3f",
+      "test": "skylight · delete",
+      "version": "v2.2.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
+      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "actions/openings/skylight-move.png": {
+      "sha256": "8781797a5b157be948cda5367b43aa7586ffec007934b2012202f98d8b3992be",
+      "test": "skylight · move",
+      "version": "v2.2.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
+      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "actions/openings/skylight-undo-and-redo.png": {
+      "sha256": "8781797a5b157be948cda5367b43aa7586ffec007934b2012202f98d8b3992be",
+      "test": "skylight · undo and redo",
+      "version": "v2.2.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
+      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "actions/openings/window-change.png": {
+      "sha256": "86c0967ff2f71d095ecf47ede6dd1ec45abe502177f380a3f82adc2c988ca3bb",
+      "test": "window · change",
+      "version": "v2.2.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
+      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "actions/openings/window-create.png": {
+      "sha256": "49e086ef9619ed22400d2725b7132bc4472179f713984159ea41188b5b31bd85",
+      "test": "window · create",
+      "version": "v2.2.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
+      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "actions/openings/window-delete.png": {
+      "sha256": "5e6dd264373c90e4b7b90d9bcf67e98067d573220324183f7b98a44cc08c60e4",
+      "test": "window · delete",
+      "version": "v2.2.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
+      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "actions/openings/window-move.png": {
+      "sha256": "f24bea2b13fc56a3160a6ccb57dc779c0e71be6ba9d29869b3f1f083e9fafcac",
+      "test": "window · move",
+      "version": "v2.2.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
+      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "actions/openings/window-undo-and-redo.png": {
+      "sha256": "f24bea2b13fc56a3160a6ccb57dc779c0e71be6ba9d29869b3f1f083e9fafcac",
+      "test": "window · undo and redo",
+      "version": "v2.2.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
+      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "actions/stairs/spiral-change.png": {
+      "sha256": "7ebf686a02f17f85daeb3c15c6d2b425f6bcc1d489f0f582f590d3c380009b4b",
+      "test": "spiral · change",
+      "version": "v2.2.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
+      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "actions/stairs/spiral-delete.png": {
+      "sha256": "63e2c97ada6d5e1e16975ed52135d13cecff913469a4f3c6b8667cf2b16e40f5",
+      "test": "spiral · delete",
+      "version": "v2.2.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
+      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "actions/stairs/spiral-move.png": {
+      "sha256": "ed4b5cce51f2a2cb892151eaecf621e21f40ec4867bc649673fbdad10bf012a7",
+      "test": "spiral · move",
+      "version": "v2.2.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
+      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "actions/stairs/spiral-undo-and-redo.png": {
+      "sha256": "ed4b5cce51f2a2cb892151eaecf621e21f40ec4867bc649673fbdad10bf012a7",
+      "test": "spiral · undo and redo",
+      "version": "v2.2.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
+      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "actions/stairs/stairs-change.png": {
+      "sha256": "5dec45769b2e6af73f122051cb3b0e722d09d8e21ce4d6993f6549560d3c7bf8",
+      "test": "stairs · change",
+      "version": "v2.2.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
+      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "actions/stairs/stairs-delete.png": {
+      "sha256": "2a5f216c306b767ace50e97d0108cffaa250888d24886016070fc5cdc0dd1fcd",
+      "test": "stairs · delete",
+      "version": "v2.2.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
+      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "actions/stairs/stairs-move.png": {
+      "sha256": "b8158284786f446fd3f7a8971817b82cc6f0d10ac103d6b77fbe326e940bd508",
+      "test": "stairs · move",
+      "version": "v2.2.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
+      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "actions/stairs/stairs-undo-and-redo.png": {
+      "sha256": "b8158284786f446fd3f7a8971817b82cc6f0d10ac103d6b77fbe326e940bd508",
+      "test": "stairs · undo and redo",
+      "version": "v2.2.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
+      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "actions/walls/column-change.png": {
+      "sha256": "532ac9b55a958bf39f5f95f77ff839903ed414425d08892e7ad774e9f81cb792",
+      "test": "column · change",
+      "version": "v2.2.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
+      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "actions/walls/column-create.png": {
+      "sha256": "454c6b62a2662225448928b804ba0be51c8f70eae5942a80d95611ac1c4c565b",
+      "test": "column · create",
+      "version": "v2.2.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
+      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "actions/walls/column-delete.png": {
+      "sha256": "e55f1990615378ca6bf8fc00e5165288f70f5ef174310dd2b86b5c2b161cff7b",
+      "test": "column · delete",
+      "version": "v2.2.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
+      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "actions/walls/column-move.png": {
+      "sha256": "50190f192ca669fdeb4cfa9cfe85979bc0f956cc1a0835bcf98425791573be0b",
+      "test": "column · move",
+      "version": "v2.2.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
+      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "actions/walls/column-undo-and-redo.png": {
+      "sha256": "58ccabb4f1720cd135e96fdfd29d045cbdc1a12d43a23ebef57e3c3653503e97",
+      "test": "column · undo and redo",
+      "version": "v2.2.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
+      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "actions/walls/node-delete.png": {
+      "sha256": "130cb594484d4a38c53b754a439c452b8542cdc59648fa9ea4f88e921b63334b",
+      "test": "node · delete",
+      "version": "v2.2.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
+      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "actions/walls/partition-change.png": {
+      "sha256": "601768f1a648a9b4d7c040ec79921eb0f9eb98dbf0d79cc226c47a4371f728e0",
+      "test": "partition · change",
+      "version": "v2.2.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
+      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "actions/walls/partition-create.png": {
+      "sha256": "61bee11cbb32154d4e04f983f527ef2783f51c31480b98486ffc7006c59dede7",
+      "test": "partition · create",
+      "version": "v2.2.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
+      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "actions/walls/partition-delete.png": {
+      "sha256": "26a0fba425580f4fdb68055bfefdccc182f29cebed04c81994cd0f5ea3721724",
+      "test": "partition · delete",
+      "version": "v2.2.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
+      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "actions/walls/partition-move.png": {
+      "sha256": "d5fb80d5a831e5dec7da2bb4bcb64f1c00742b450ce3866a5bfab1bc7e57deaa",
+      "test": "partition · move",
+      "version": "v2.2.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
+      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "actions/walls/partition-undo-and-redo.png": {
+      "sha256": "6310013f981f15840661298d5c9582f7b895dddedb8f34b321e6701929c0a4ec",
+      "test": "partition · undo and redo",
+      "version": "v2.2.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
+      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "actions/walls/room-delete-with-walls.png": {
+      "sha256": "a613d7943c498bf39fb1547855d77b33e51cf0e1365c40801e0d078e0510007d",
+      "test": "room · delete with walls",
+      "version": "v2.2.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
+      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "actions/walls/room-merge.png": {
+      "sha256": "0fbf49487b600731913b041d57288be59f0542913116d89e29c6c88ecfd0615e",
+      "test": "room · merge",
+      "version": "v2.2.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
+      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "actions/walls/room-undo-and-redo.png": {
+      "sha256": "1c1d6690c95efa6be471069a0d7233ebc66ffb36417d4c9ea4b4fa8710f8475b",
+      "test": "room · undo and redo",
+      "version": "v2.2.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
+      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "actions/walls/wall-change.png": {
+      "sha256": "13d62439ba25e53fe271f4c441cce8ca2a722d2c7474c69ad90b690197bb74b1",
+      "test": "wall · change",
+      "version": "v2.2.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
+      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "actions/walls/wall-undo-and-redo.png": {
+      "sha256": "13d62439ba25e53fe271f4c441cce8ca2a722d2c7474c69ad90b690197bb74b1",
+      "test": "wall · undo and redo",
+      "version": "v2.2.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
+      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
     "admin/00-vacuum-trail/vacuum-stored-trail.png": {
       "sha256": "b13add20c07fd14b3638d35b366f92926484c0455a70c19867bd0823f28934d8",
       "test": "the stored trail is drawn, a live run moves the robot and draws a trail the server keeps",
