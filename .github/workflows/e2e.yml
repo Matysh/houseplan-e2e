@@ -89,6 +89,9 @@ jobs:
       HA_URL: http://127.0.0.1:8123
       E2E_RUN_DIR: ${{ github.workspace }}/run
       E2E_EVIDENCE_DIR: ${{ github.workspace }}/evidence-out
+      # what failed, for the nightly task; the job name is how it finds the job
+      E2E_JOB: "${{ matrix.suite }} · HP ${{ matrix.ref }} · HA ${{ matrix.ha }}"
+      E2E_FAILURES_FILE: ${{ github.workspace }}/failures/failures.json
       GITHUB_TOKEN: ${{ github.token }}
       TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
       TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
@@ -168,6 +171,16 @@ jobs:
           retention-days: 14
           if-no-files-found: ignore
 
+      - name: Список упавших сценариев
+        if: always() && github.event_name == 'schedule'
+        uses: actions/upload-artifact@v4
+        with:
+          name: failures-${{ github.run_number }}-${{ matrix.suite }}-ha-${{ matrix.ha }}
+          path: failures
+          retention-days: 14
+          overwrite: true
+          if-no-files-found: ignore
+
       # frames and diffs live longer than the report: raw/ is what evidence-review.yml
       # accepts from, diff/index.html is the gallery to open
       - name: Артефакт кадров (90 дней)
@@ -190,37 +203,32 @@ jobs:
         if: always()
         run: node scripts/ha.mjs down
 
-  nightly-notify:
-    name: Уведомить о красной ночи
+  # Every failure of the night gets a task (scripts/nightly-issue.mjs). A job
+  # killed by its time limit ends as `cancelled`, so anything but success counts;
+  # a run stopped by hand does not.
+  nightly-issue:
+    name: Завести задачу о красной ночи
     needs: [plan, e2e]
-    if: always() && github.event_name == 'schedule' && (needs.plan.result == 'failure' || needs.e2e.result == 'failure')
+    if: "!cancelled() && github.event_name == 'schedule' && (needs.plan.result != 'success' || needs.e2e.result != 'success')"
     runs-on: ubuntu-latest
     permissions:
+      actions: read
+      contents: read
       issues: write
     steps:
-      - uses: actions/github-script@v7
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
-          script: |
-            const repo = context.repo;
-            const marker = '<!-- houseplan-e2e-nightly-alert -->';
-            const runMarker = `<!-- run:${context.runId} -->`;
-            const link = `${process.env.GITHUB_SERVER_URL}/${repo.owner}/${repo.repo}/actions/runs/${context.runId}`;
-            const body = `${runMarker}\nНочной E2E завершился с ошибкой. [Прогон и сводка](${link}).`;
-            const issues = await github.paginate(github.rest.issues.listForRepo, {
-              ...repo, state: 'open', creator: 'github-actions[bot]', per_page: 100,
-            });
-            const alert = issues.find(issue => issue.body?.startsWith(marker));
-            if (!alert) {
-              await github.rest.issues.create({
-                ...repo, title: 'Ночной E2E требует внимания', body: `${marker}\n\n${body}`,
-                assignees: [repo.owner],
-              });
-              return;
-            }
-            if (alert.body.includes(runMarker)) return;
-            const comments = await github.paginate(github.rest.issues.listComments, {
-              ...repo, issue_number: alert.number, per_page: 100,
-            });
-            if (!comments.some(comment => comment.body?.includes(runMarker))) {
-              await github.rest.issues.createComment({ ...repo, issue_number: alert.number, body });
-            }
+          node-version: 22
+      # without the lists the task still names the broken jobs and steps
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: failures-*
+          path: failures
+      - name: Задача в houseplan-card
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          HP_ISSUES_TOKEN: ${{ secrets.HP_ISSUES_TOKEN }}
+          MATRIX: ${{ needs.plan.outputs.matrix }}
+        run: node scripts/nightly-issue.mjs
