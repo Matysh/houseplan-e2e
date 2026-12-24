@@ -4,6 +4,7 @@ import {expectPlanDrawn,evidence} from './lib/ha-page.mjs';
 import {expectNativeDrawerEntry} from './lib/panel-shell.mjs';
 import {narrowEditorEnd} from './lib/header-actions.mjs';
 import {enterEditor,hasThicknessTool} from './lib/plan.mjs';
+import {known} from './lib/camera.mjs';
 requireHooks(test,'panel-menu@aria-expanded','header-actions-menu','header-actions-trigger','stage');
 const panelHost=page=>page.locator('houseplan-panel houseplan-card');
 async function open(page,width=390){await page.setViewportSize({width,height:1000});await page.goto('/houseplan');const host=panelHost(page);await expectPlanDrawn(page,host);return host;}
@@ -94,4 +95,26 @@ test('#1371 native scene pan survives double click in real HA', async ({page}, i
     expect(await page.evaluate(() => window.__nativeDrag1371)).toEqual([]);
   }
   await evidence(info, page, 'pan-after-double-click');
+});
+
+// houseplan-card#1957: HA assigns `narrow` and hass separately. A compact menu
+// opened between the width change and the next unrelated state_changed must
+// survive that hass update. The probe entity exists only during this test.
+test('#1957 a real HA state change after the narrow switch keeps the open compact menu',async({page})=>{
+ const host=await open(page,1440),probe='sensor.houseplan_e2e_1957';
+ const setProbe=(method,state)=>page.evaluate(([method,probe,state])=>document.querySelector('home-assistant').hass.callApi(method,'states/'+probe,state===undefined?undefined:{state}),[method,probe,state]);
+ try{
+  await page.setViewportSize({width:390,height:1000});
+  const trigger=host.locator('[data-hp="header-actions-trigger"]');await expect(trigger).toBeVisible();
+  await expect(host.locator('[data-hp="panel-menu"]')).toBeVisible();
+  await known({issue:'houseplan-card#1957',until:'v2.2.0-beta.7'},async()=>{
+   await trigger.click();const menu=host.locator('[data-hp="header-actions-menu"]:not([inert])');await expect(menu).toBeVisible();
+   const state=String(Date.now());await setProbe('POST',state);
+   // The panel's public hass input carries the change; then give Lit two frames.
+   await expect.poll(()=>host.evaluate((card,probe)=>card.hass?.states?.[probe]?.state,probe)).toBe(state);
+   await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+   await expect(menu).toBeVisible();await expect(trigger).toHaveAttribute('aria-expanded','true');
+  });
+  await page.keyboard.press('Escape');
+ }finally{await setProbe('DELETE').catch(()=>{});}
 });
