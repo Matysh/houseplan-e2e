@@ -12,8 +12,8 @@
 import { test, expect } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { repairsBackups, requireHooks } from './lib/contract.mjs';
-import { archive, complexPlan, CREATED_AT, dirtyPlan, geometryRefusalPlans, INVALID_CONFIG_TEXT, legacy10OpeningPlan, oldJsonPlan, seedExport, structuralGeometry } from './lib/backup-fixtures.mjs';
+import { refusesPregraphPlans, repairsBackups, requireHooks } from './lib/contract.mjs';
+import { archive, complexPlan, CREATED_AT, dirtyPlan, geometryRefusalPlans, gridJsonPlan, INVALID_CONFIG_TEXT, legacy10OpeningPlan, OBSOLETE_PLAN_TEXT, oldJsonPlan, seedExport, structuralGeometry } from './lib/backup-fixtures.mjs';
 import { assertPhysicalBackupGeometry, physicalBackupGeometry } from './lib/backup-geometry-oracle.mjs';
 import { chooseBackup, footerCancel, openMaintenance, previewReply } from './lib/backup.mjs';
 import { card, evidence, expectPlanDrawn, spaceEntry } from './lib/ha-page.mjs';
@@ -180,6 +180,7 @@ test('a dirty ZIP: the preview names every problem, the import keeps the plan so
 });
 
 test('a JSON from House Plan 1.62 on another Home Assistant is migrated to the current plan model', async ({ page }, testInfo) => {
+  test.skip(refusesPregraphPlans(), 'this House Plan refuses plans without a graph (houseplan-card#1975)');
   const { document, expected } = oldJsonPlan();
   const raw = Buffer.from(JSON.stringify(document, null, 1));
   await testInfo.attach('houseplan-1.62-full.json', { body: raw, contentType: 'application/json' });
@@ -251,6 +252,80 @@ test('a JSON from House Plan 1.62 on another Home Assistant is migrated to the c
     expect((await planLayout()).layout).toEqual(previous.layout);
   });
 
+});
+
+test('a JSON from House Plan 2.1.3 on another Home Assistant is converted to centimetres', async ({ page }, testInfo) => {
+  const { document, expected } = gridJsonPlan();
+  const source = document.payload;
+  const raw = Buffer.from(JSON.stringify(document, null, 1));
+  await testInfo.attach('houseplan-2.1.3-full.json', { body: raw, contentType: 'application/json' });
+  const { host, settings } = await openMaintenance(page);
+  const replied = previewReply(page);
+  const dialog = await chooseBackup(page, host, settings, { name: 'houseplan-full-2026-10-22.json', mimeType: 'application/json', buffer: raw });
+  const response = await replied, reply = await response.json();
+  expect(response.status(), JSON.stringify(reply)).toBe(200);
+  expect(reply.preview).toMatchObject({ model_version: expected.model, source: 'foreign' });
+  await expect(dialog).toContainText(`Card 2.1.3; integration 2.1.3; data model ${expected.model}`);
+  if (reply.preview.confirmation_required) await field(dialog, 'backup-confirm-missing').check();
+  await dialog.locator(HP.dialogConfirm).first().click();
+  await expect(toast(host, 'backup.full_done')).toBeVisible();
+
+  // the same physical house: every length times the size of its floor's cell
+  const [after, placed] = [(await planConfig()).config, (await planLayout()).layout];
+  expect(after.spaces.map((space) => space.id)).toEqual(source.config.spaces.map((space) => space.id));
+  for (const old of source.config.spaces) {
+    const space = byId(after.spaces, old.id);
+    const factor = space.coordinate_version === 1 ? expected.factors.get(old.id) : 1;
+    if (space.coordinate_version === 1) expect(space.cell_cm).toBe(1);
+    expect(space.plan_graph?.edges.length).toBe(old.plan_graph.edges.length);
+    expect(space.rooms.map((room) => room.id)).toEqual(old.rooms.map((room) => room.id));
+    for (const room of old.rooms) {
+      const { poly } = byId(space.rooms, room.id);
+      expect(poly).toHaveLength(room.poly.length);
+      room.poly.forEach((point, i) => point.forEach((value, axis) => expect(poly[i][axis]).toBeCloseTo(value * factor, 6)));
+    }
+    for (const opening of old.openings ?? []) {
+      const next = byId(space.openings, opening.id);
+      for (const key of ['x', 'y', 'length']) expect(next[key]).toBeCloseTo(opening[key] * factor, 6);
+    }
+  }
+  for (const [id, at] of Object.entries(source.layout)) {
+    const factor = byId(after.spaces, at.s).coordinate_version === 1 ? expected.factors.get(at.s) : 1;
+    expect(placed[id].s).toBe(at.s);
+    expect(placed[id].x).toBeCloseTo(at.x * factor, 6);
+    expect(placed[id].y).toBeCloseTo(at.y * factor, 6);
+  }
+  await page.reload();
+  await expectPlanDrawn(page, card(page));
+  await evidence(testInfo, page, 'import-grid-json-after-reload');
+});
+
+test('a backup without a plan graph is refused with the way to convert it', async ({ page }, testInfo) => {
+  test.skip(!refusesPregraphPlans(), 'this House Plan still migrates plans without a graph (houseplan-card#1975)');
+  const old = oldJsonPlan().document;
+  const cases = [['houseplan-1.62-full.json', old], ['legacy10-off-wall.json', legacy10OpeningPlan(old.payload.config.settings).document]];
+  const before = await transferState();
+  const { host, settings } = await openMaintenance(page);
+  let maintenance = settings;
+  for (const [name, document] of cases) {
+    await test.step(name, async () => {
+      const buffer = Buffer.from(JSON.stringify(document));
+      await testInfo.attach(name, { body: buffer, contentType: 'application/json' });
+      const replied = previewReply(page);
+      const dialog = await chooseBackup(page, host, maintenance, { name, mimeType: 'application/json', buffer });
+      const response = await replied, reply = await response.json();
+      expect(response.ok(), JSON.stringify(reply)).toBe(false);
+      expect(reply.error).toBe('obsolete_plan_format');
+      expect(reply.token).toBeUndefined();
+      await expect(dialog.getByRole('alert')).toContainText(OBSOLETE_PLAN_TEXT);
+      await expect(dialog.locator(HP.dialogConfirm)).toHaveCount(0);
+      if (document === old) await evidence(testInfo, page, 'import-refused-no-graph');
+      await footerCancel(dialog).click();
+      await expect(dialog).toBeHidden();
+      expect(await transferState(), `${name}: entire pair, revisions and Undo are unchanged`).toEqual(before);
+      ({ settings: maintenance } = await reopenMaintenance(host));
+    });
+  }
 });
 
 test('a space exported as JSON comes back as a new space, devices already on the plan skipped', async ({ page }, testInfo) => {

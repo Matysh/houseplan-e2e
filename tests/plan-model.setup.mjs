@@ -1,14 +1,13 @@
-// The seed plan is an old document (plan model 5, from the public demo stand).
-// The product migrates it on the first structural edit, after which the
-// integration refuses an older document from a client — so a scenario could
-// not put the seed back after editing it. One real edit through the editor,
-// undone at once, brings the stored plan to the product's current model before
-// any journey snapshots it. It is also a check of its own: an old plan
-// survives that first migrating edit with every room, opening and wall.
+// The seed plan was saved by House Plan 2.1.3: plan model 11 with a graph,
+// still in grid cells. A newer product converts it to centimetres at startup.
+// One real edit through the editor, undone at once, brings the stored plan to
+// the form this product writes before any journey snapshots it, so a scenario
+// can put it back. It is also a check of its own: a plan of an older version
+// survives the conversion and the first edit with every room, opening and wall.
 import { test as setup, expect } from '@playwright/test';
 import { seedVariant } from './lib/ha-ctl.mjs';
 import { requireHooks } from './lib/contract.mjs';
-import { planConfig, waitForConfig } from './lib/ha-ws.mjs';
+import { planConfig, planLayout, restorePlan, snapshotPlan, waitForConfig } from './lib/ha-ws.mjs';
 import { action, clickFloor, enterEditor, leaveEditor, openPlan, stage, gridStep, useTool } from './lib/plan.mjs';
 import { visiblePlanSegment } from './lib/visible-plan-target.mjs';
 import { USERS } from '../scripts/users.mjs';
@@ -25,6 +24,8 @@ setup('the seed plan reaches the current plan model through one undone edit', as
   // a product without the editor hooks has nothing that edits the plan: skipped, not failed
   requireHooks(setup, 'stage@data-grid-step', 'action');
   const before = await planConfig();
+  const placed = (await planLayout()).layout;
+  expect(before.config.model_version).toBe(11);
   const host = await openPlan(page, { space: YARD });
   await enterEditor(host, 'plan');
   await useTool(host, 'draw');
@@ -48,4 +49,15 @@ setup('the seed plan reaches the current plan model through one undone edit', as
   const after = await planConfig();
   expect(after.config.model_version).toBeGreaterThanOrEqual(before.config.model_version);
   expect(census(after.config)).toEqual(census(before.config));
+
+  // Positions of the older version are stored with its own last digit; the
+  // first write rounds them the way this product does. Make that write here:
+  // the journeys compare the pair before and after an edit exactly.
+  await restorePlan(await snapshotPlan());
+  const rounded = (await planLayout()).layout;
+  expect(Object.keys(rounded).sort()).toEqual(Object.keys(placed).sort());
+  for (const [id, at] of Object.entries(placed)) {
+    expect(rounded[id].s).toBe(at.s);
+    expect(Math.hypot(rounded[id].x - at.x, rounded[id].y - at.y), id).toBeLessThan(1e-9);
+  }
 });

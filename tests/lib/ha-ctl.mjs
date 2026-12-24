@@ -18,6 +18,21 @@ export function restartHa() {
   execFileSync('node', [resolve(ROOT, 'scripts/ha.mjs'), 'wait', '--timeout=300'], { stdio: 'inherit' });
 }
 
+/**
+ * Restart Home Assistant on other stored documents (`{ 'houseplan.config': path }`).
+ * They are replaced while it is stopped: a running one writes its own back.
+ */
+export function restartHaWithStore(files) {
+  execFileSync('docker', ['stop', CONTAINER], { stdio: 'inherit' });
+  for (const [name, path] of Object.entries(files)) {
+    execFileSync('docker', ['cp', path, `${CONTAINER}:/config/.storage/${name}`], { stdio: 'inherit' });
+  }
+  restartHa();
+}
+
+/** A stored Home Assistant document exactly as it lies on disk. */
+export const storedFile = (name) => readFileSync(resolve(RUN, '.storage', name), 'utf8');
+
 /** Replace custom_components/houseplan in the run directory (no restart). */
 export function installHouseplan(ref) {
   // HA (root inside the container) has written __pycache__ into the old
