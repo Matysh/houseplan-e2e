@@ -15,7 +15,7 @@ import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { PNG } from 'pngjs';
-import { repairsBackups } from './contract.mjs';
+import { refusesPregraphPlans, repairsBackups } from './contract.mjs';
 import { wsCall } from './ha-ws.mjs';
 import { writeZip } from './zip.mjs';
 import { assertPhysicalBackupGeometry, physicalBackupGeometry } from './backup-geometry-oracle.mjs';
@@ -52,6 +52,9 @@ function currentDirtyGeometry(space) {
  */
 export const INVALID_CONFIG_TEXT = /The backup contains an invalid House Plan configuration\.|The House Plan configuration in the backup is damaged\. The current plan is unchanged\. Choose another backup or export it again\./;
 
+/** houseplan-card#1975: how the dialog refuses a file without the v1.84.0 graph. */
+export const OBSOLETE_PLAN_TEXT = 'This backup has no graph in the format introduced by House Plan v1.84.0. The current plan is unchanged. Import the file in House Plan v2.2.0, export a new copy, and try again.';
+
 /** Explicit current-corruption and genuine legacy10 invalid-cycle inputs. */
 export function geometryRefusalPlans(base) {
   if (base.model_version < 11) return [];
@@ -70,7 +73,8 @@ export function geometryRefusalPlans(base) {
     'independent literal witness: edges0/2 cross properly, not numerical noise');
   return [
     ['current graph/projection disagreement', 'projection-mismatch.json', 'application/json', json(mismatch), INVALID_CONFIG_TEXT, 'invalid_config'],
-    ['a genuine legacy10 zero-area crossing room', 'legacy10-bowtie.json', 'application/json', json(bowtie), 'invalid_plan_graph', 'invalid_plan_graph'],
+    ['a genuine legacy10 zero-area crossing room', 'legacy10-bowtie.json', 'application/json', json(bowtie),
+      ...(refusesPregraphPlans() ? [OBSOLETE_PLAN_TEXT, 'obsolete_plan_format'] : ['invalid_plan_graph', 'invalid_plan_graph'])],
   ];
 }
 
@@ -322,14 +326,15 @@ export function archive({ document, files = new Map(), topics = null }) {
 /**
  * «Прежний JSON»: what House Plan 1.62 wrote — the first export format
  * (export_version 1), stamped with the stored model of the plan it exported —
- * around the seed exactly as it is stored on disk (data model 5, before the
+ * around the seed house as that version stored it (data model 5, before the
  * wall-segment model), from another Home Assistant. Two references went
  * stale since: a lamp that is no longer in Home Assistant and a room whose
- * area was deleted. The import migrates it to the current model.
+ * area was deleted. House Plan up to 2.2 migrates it to the current model;
+ * later versions refuse it (houseplan-card#1975).
  */
 export function oldJsonPlan() {
-  const { config } = JSON.parse(readFileSync(resolve(ROOT, 'seed/.storage/houseplan.config'), 'utf8')).data;
-  const { layout } = JSON.parse(readFileSync(resolve(ROOT, 'seed/.storage/houseplan.layout'), 'utf8')).data;
+  const { config } = JSON.parse(readFileSync(resolve(ROOT, 'fixtures/backups/model5-store-config.json'), 'utf8')).data;
+  const { layout } = JSON.parse(readFileSync(resolve(ROOT, 'fixtures/backups/model5-store-layout.json'), 'utf8')).data;
   const { model_version: model, ...rest } = copy(config);
   rest.markers.push({ id: 'e2e_old_gone', binding: 'entity:light.e2e_old_gone_lamp', space: 'f1', hidden: false, name: 'Old gone lamp', icon: 'mdi:lamp' });
   const placed = { ...copy(layout), e2e_old_gone: { s: 'f1', x: 0.5, y: 0.4 } };
@@ -352,5 +357,38 @@ export function oldJsonPlan() {
       transfer: { dropped_marker_links: 0 },
     },
     expected: { model, missingBindings: 1, missingAreas: ['e2e_old_gone_area'] },
+  };
+}
+
+/**
+ * «JSON из 2.1.3»: what House Plan 2.1.3, the last version that stored a plan in
+ * grid cells, wrote for the seed house. The seed on disk is that version's own
+ * store: plan model 11 with a graph on every floor, no `coordinate_version`.
+ * The import converts it to centimetres. `expected.factors` is the size of a
+ * cell of every floor, read from the seed and not from the import.
+ */
+export function gridJsonPlan() {
+  const read = (name) => JSON.parse(readFileSync(resolve(ROOT, `seed/.storage/houseplan.${name}`), 'utf8')).data[name];
+  const { model_version: model, ...config } = read('config');
+  const layout = read('layout');
+  assert.equal(model, 11);
+  assert.ok(config.spaces.every((space) => space.plan_graph && space.coordinate_version === undefined));
+  const markers = new Map(config.markers.map((marker) => [marker.id, marker]));
+  return {
+    document: {
+      format: 'houseplan-export', export_version: 2, kind: 'full', created_at: '2026-10-22T12:00:00Z',
+      source_fingerprint: `sha256:${sha256('e2e: another Home Assistant')}`,
+      card_version: '2.1.3', integration_version: '2.1.3', model_version: model,
+      payload: { config, layout },
+      placement_manifest: Object.entries(layout).map(([key, at]) => ({
+        layout_id: key, space_id: at.s, owner: 'marker', owner_id: key, binding: markers.get(key)?.binding ?? null,
+      })),
+      content_manifest: config.spaces.filter((space) => space.plan_url).map((space) => ({
+        kind: 'plan', owner: 'space', owner_id: space.id, field: 'plan_url', url: space.plan_url,
+        storage: 'internal', exists_at_export: true,
+      })),
+      transfer: { dropped_marker_links: 0 },
+    },
+    expected: { model, factors: new Map(config.spaces.map((space) => [space.id, space.cell_cm])) },
   };
 }

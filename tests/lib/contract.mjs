@@ -83,6 +83,18 @@ export function drawsLinesByClicks(version = installedRecord()?.version) {
   return !version || compareTags(`v${version}`, LINE_BY_CLICKS) >= 0;
 }
 
+/**
+ * houseplan-card#1975: the installed product refuses a plan saved or exported
+ * before the graph of v1.84.0 instead of rebuilding it. No hook changes and a
+ * `dev` snapshot carries the previous version, so the refusal is recognised by
+ * the Home Assistant text it ships. Unknown product (a foreign HA_URL): the newest.
+ */
+export function refusesPregraphPlans(dir = runDir()) {
+  const file = resolve(dir, 'custom_components/houseplan/strings.json');
+  if (!existsSync(file)) return true;
+  return !!JSON.parse(readFileSync(file, 'utf8')).issues?.plan_upgrade_obsolete_plan_format;
+}
+
 /** Specs (`hook` or `hook@data-attr`) the installed product does not declare. */
 export function missingHooks(specs, installed = installedContract()) {
   for (const spec of specs) {

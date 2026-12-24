@@ -132,8 +132,9 @@ This is what House Plan 1.62 wrote, the first export format:
 - `content_manifest`
 - stamped with the stored model of the plan
 
-Inside it is the seed exactly as it is stored on disk (data model 5, before
-the wall-segment model), from another Home Assistant. Two references went
+Inside it is the seed house as that version stored it (data model 5, before
+the wall-segment model: `model5-store-config.json`, `model5-store-layout.json`),
+from another Home Assistant. Two references went
 stale since:
 
 - a lamp that is no longer in Home Assistant
@@ -148,8 +149,18 @@ The preview must show:
 - the first floor backdrop as «will be detached», because a JSON carries no
   files
 
-The import migrates the plan: rooms get their wall segments, legacy spans
-go away.
+House Plan up to 2.2 migrates the plan: rooms get their wall segments, legacy
+spans go away. A product with houseplan-card#1975 refuses it, and the literal
+model 10 plan, with `obsolete_plan_format`; the stored plan stays unchanged. The
+`upgrade` suite also starts such a product on the model 5 store: Repairs names
+the way to convert it and both files stay as they were.
+
+## JSON from House Plan 2.1.3 — `gridJsonPlan()`
+
+The seed exactly as it is stored on disk: plan model 11 with a graph on every
+floor, still in grid cells. 2.1.3 was the last version that stored it so. The
+import converts it to centimetres; every room corner, opening and device is
+compared with the source times the size of its floor's cell.
 
 ## Space JSON round trip
 
