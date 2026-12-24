@@ -171,5 +171,5 @@ revisions stay unchanged:
 | a PNG named `.json` | `invalid_json` | The selected file is not valid JSON. |
 | JSON that is not a House Plan export | `invalid_format` | The selected file is not a House Plan backup. |
 | JSON over 8 MiB | `too_large` | The backup exceeds the 8 MiB limit. |
-| a full ZIP with a rectangle of zero width | `invalid_config` | The backup contains an invalid House Plan configuration. |
+| a full ZIP with a rectangle of zero width | `invalid_config` | The backup contains an invalid House Plan configuration. After v2.2.0-beta.8 (#1864): The House Plan configuration in the backup is damaged… |
 | a JSON with a door moved off its wall (products before #1033; newer ones repair it, see the dirty plan) | `invalid_config` | (same) |

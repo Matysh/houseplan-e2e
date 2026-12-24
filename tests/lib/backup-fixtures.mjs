@@ -44,6 +44,14 @@ function currentDirtyGeometry(space) {
   for (const key of ['wall_segments', 'partitions', 'walls', 'plan_graph']) space[key] = next[key];
 }
 
+/**
+ * The refusal of a damaged configuration. houseplan-card#1864 (after
+ * v2.2.0-beta.8) also says that the plan is unchanged and what to do. A dev
+ * snapshot keeps the beta.8 version string, so both complete texts are named
+ * here instead of a version gate; the code stays `invalid_config` in both.
+ */
+export const INVALID_CONFIG_TEXT = /The backup contains an invalid House Plan configuration\.|The House Plan configuration in the backup is damaged\. The current plan is unchanged\. Choose another backup or export it again\./;
+
 /** Explicit current-corruption and genuine legacy10 invalid-cycle inputs. */
 export function geometryRefusalPlans(base) {
   if (base.model_version < 11) return [];
@@ -61,7 +69,7 @@ export function geometryRefusalPlans(base) {
     && orient(points[2], points[3], points[0]) * orient(points[2], points[3], points[1]) < 0,
     'independent literal witness: edges0/2 cross properly, not numerical noise');
   return [
-    ['current graph/projection disagreement', 'projection-mismatch.json', 'application/json', json(mismatch), 'The backup contains an invalid House Plan configuration.', 'invalid_config'],
+    ['current graph/projection disagreement', 'projection-mismatch.json', 'application/json', json(mismatch), INVALID_CONFIG_TEXT, 'invalid_config'],
     ['a genuine legacy10 zero-area crossing room', 'legacy10-bowtie.json', 'application/json', json(bowtie), 'invalid_plan_graph', 'invalid_plan_graph'],
   ];
 }

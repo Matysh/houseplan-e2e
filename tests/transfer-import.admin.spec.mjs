@@ -13,7 +13,7 @@ import { test, expect } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { repairsBackups, requireHooks } from './lib/contract.mjs';
-import { archive, complexPlan, CREATED_AT, dirtyPlan, geometryRefusalPlans, legacy10OpeningPlan, oldJsonPlan, seedExport, structuralGeometry } from './lib/backup-fixtures.mjs';
+import { archive, complexPlan, CREATED_AT, dirtyPlan, geometryRefusalPlans, INVALID_CONFIG_TEXT, legacy10OpeningPlan, oldJsonPlan, seedExport, structuralGeometry } from './lib/backup-fixtures.mjs';
 import { assertPhysicalBackupGeometry, physicalBackupGeometry } from './lib/backup-geometry-oracle.mjs';
 import { chooseBackup, footerCancel, openMaintenance, previewReply } from './lib/backup.mjs';
 import { card, evidence, expectPlanDrawn, spaceEntry } from './lib/ha-page.mjs';
@@ -305,8 +305,8 @@ function refusals(base) {
     ['JSON that is not a House Plan backup', 'other.json', 'application/json', Buffer.from('{"version":1,"items":[]}'), 'The selected file is not a House Plan backup.'],
     ['JSON over the 32 MiB portable-document limit', 'huge.json', 'application/json', Buffer.from(JSON.stringify(huge)), 'The backup exceeds the 8 MiB limit.'],
     ...geometryRefusalPlans(base),
-    ['a shape of zero width', 'zero-size.zip', 'application/zip', archive(zeroSize), 'The backup contains an invalid House Plan configuration.'],
-    ...(repairsBackups() ? [] : [['an opening off its wall', 'off-wall.json', 'application/json', Buffer.from(JSON.stringify(offWall.document)), 'The backup contains an invalid House Plan configuration.']]),
+    ['a shape of zero width', 'zero-size.zip', 'application/zip', archive(zeroSize), INVALID_CONFIG_TEXT, 'invalid_config'],
+    ...(repairsBackups() ? [] : [['an opening off its wall', 'off-wall.json', 'application/json', Buffer.from(JSON.stringify(offWall.document)), INVALID_CONFIG_TEXT]]),
   ];
 }
 
