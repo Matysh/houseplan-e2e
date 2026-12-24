@@ -80,7 +80,8 @@ test('camera 3d · eight views', async ({ plan }) => {
   expect(await plan.read(), 'looking stores nothing').toEqual(stored);
 });
 test('camera 3d · by hand and back to an exact view', async ({ plan }) => {
-  test.setTimeout(120_000);
+  // about 80 s on a usual CI machine and over two minutes on a slow one
+  test.setTimeout(240_000);
   const camera = await open(plan);
   await camera.press('rotate-right');
   const exact = await camera.press('rotate-right');
@@ -141,6 +142,7 @@ test('camera 3d · reload', async ({ plan }) => {
   await plan.page.reload();
   plan.host = card(plan.page);
   await expectPlanDrawn(plan.page, plan.host);
+  await painted(plan.host); // the time to load 3D is not a part of the comparison
   await camera.same(exact, 'the exact view after a reload');
   await camera.fitted();
 });
