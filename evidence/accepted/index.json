@@ -1028,6 +1028,19 @@
         "fonts": "f94cdb989e177fc4"
       }
     },
+    "actions/walls/room-merge-with-an-opening.png": {
+      "sha256": "0fbf49487b600731913b041d57288be59f0542913116d89e29c6c88ecfd0615e",
+      "test": "room · merge with an opening",
+      "version": "v2.2.1-beta.2",
+      "decision": "houseplan-e2e#235, решение владельца, 25.12.2026 (agent): Комнаты объединены, двери из убранной общей стены нет; ворота, окно и проход на месте.",
+      "acceptedAt": "2026-12-25T17:31:40.979Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
     "actions/walls/room-merge.png": {
       "sha256": "0fbf49487b600731913b041d57288be59f0542913116d89e29c6c88ecfd0615e",
       "test": "room · merge",
@@ -1094,11 +1107,11 @@
       }
     },
     "admin/beta185/185-attach-diagonal.png": {
-      "sha256": "1dc67647d237bd0d41fb49c2fb134b1c07125b176766e1d2e9556e813e0bce86",
+      "sha256": "b4d10296a2143e61d23af6949fbb4e510f667f5fa5d7958c4de56b148d55cdff",
       "test": "dangling endpoint attach keeps exact graph identity through ACK, Undo Redo and reload",
-      "version": "v2.1.3",
-      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
-      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "version": "v2.2.1-beta.2",
+      "decision": "houseplan-card#1951, решение владельца, 25.12.2026 (agent): План вписан вместе со стенами нулевой толщины: чертёж виден целиком, состав прежний.",
+      "acceptedAt": "2026-12-25T17:31:40.979Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -1107,11 +1120,11 @@
       }
     },
     "admin/beta185/185-attach-room-wall.png": {
-      "sha256": "97a68baba33557a4ba9cc5df4e8c4d7b6e17eda2b5204bdd9e48e652ffb88b87",
+      "sha256": "da1f4d23d1e177eabbdd8e893bb1a8b7508442c4090999f1990d03f40d9453ef",
       "test": "dangling endpoint attach keeps exact graph identity through ACK, Undo Redo and reload",
-      "version": "v2.1.3",
-      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
-      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "version": "v2.2.1-beta.2",
+      "decision": "houseplan-card#1951, решение владельца, 25.12.2026 (agent): План вписан вместе со стенами нулевой толщины: чертёж виден целиком, состав прежний.",
+      "acceptedAt": "2026-12-25T17:31:40.979Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -1120,11 +1133,11 @@
       }
     },
     "admin/beta185/185-attach-vertical.png": {
-      "sha256": "0552dd5baa1799e2ba04b7336d6d588fa9230f72ac3d8e40643cda567cb6308b",
+      "sha256": "83187485369067f938604a682ee87f2dcd6dd7c1bb678b2fba21c662b173fee1",
       "test": "dangling endpoint attach keeps exact graph identity through ACK, Undo Redo and reload",
-      "version": "v2.1.3",
-      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
-      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "version": "v2.2.1-beta.2",
+      "decision": "houseplan-card#1951, решение владельца, 25.12.2026 (agent): План вписан вместе со стенами нулевой толщины: чертёж виден целиком, состав прежний.",
+      "acceptedAt": "2026-12-25T17:31:40.979Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -1289,11 +1302,11 @@
       }
     },
     "admin/editor-decor/backdrop-after-reload.png": {
-      "sha256": "41d4cf862fdc431a8ff075a5a67f521002c50d44d8bd33d05359a21ccb791228",
+      "sha256": "363cf0934fd668ded80edbf6477f5877273138c264d2de64e8b49a2ee46a54ba",
       "test": "the backdrop image of a space is moved in its own tool",
-      "version": "v2.2.0-beta.6",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/1923#issuecomment-7996168515 (agent): Объекты после перетаскивания и копирования стоят в другом месте: тот же жест теста теперь даёт другое число сантиметров, потому что клетка стала фиксированной.",
-      "acceptedAt": "2026-12-23T14:25:45.623Z",
+      "version": "v2.2.1-beta.2",
+      "decision": "houseplan-card#1948, решение владельца, 25.12.2026 (agent): На этаже со стенами 0 см двери и окна без привязки к стене скрыты в просмотре, план крупнее.",
+      "acceptedAt": "2026-12-25T17:31:40.979Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -1302,11 +1315,11 @@
       }
     },
     "admin/editor-decor/backdrop-before.png": {
-      "sha256": "3155efe9047e53386491a9838bfa36085e6a9dce3440110926a76ae98614811c",
+      "sha256": "f172bf826d2d5b814d504a23d44fd25f24f451593681d3ad484a6e2ef5be78d0",
       "test": "the backdrop image of a space is moved in its own tool",
-      "version": "v2.2.0-beta.6",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/1923#issuecomment-7996168515 (agent): Редактор оформления с подложкой: над подсказкой появилась кнопка Set distance, план чуть меньше (128 % вместо 130 %).",
-      "acceptedAt": "2026-12-23T14:25:45.623Z",
+      "version": "v2.2.1-beta.2",
+      "decision": "houseplan-card#1948, решение владельца, 25.12.2026 (agent): На этаже со стенами 0 см двери и окна без привязки к стене скрыты в просмотре, план крупнее.",
+      "acceptedAt": "2026-12-25T17:31:40.979Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -1315,11 +1328,11 @@
       }
     },
     "admin/editor-decor/backdrop-moved.png": {
-      "sha256": "3151f6e0e33bff64a1a13c40a96b7f6829d7d890ecd880924e42a48d22558634",
+      "sha256": "e517c6a03b17afe05fc960303e0e31fc6019b6fdacdc6beec98490c0ff1efacf",
       "test": "the backdrop image of a space is moved in its own tool",
-      "version": "v2.2.0-beta.6",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/1923#issuecomment-7996168515 (agent): Редактор оформления с подложкой: над подсказкой появилась кнопка Set distance, план чуть меньше (128 % вместо 130 %).",
-      "acceptedAt": "2026-12-23T14:25:45.623Z",
+      "version": "v2.2.1-beta.2",
+      "decision": "houseplan-card#1948, решение владельца, 25.12.2026 (agent): На этаже со стенами 0 см двери и окна без привязки к стене скрыты в просмотре, план крупнее.",
+      "acceptedAt": "2026-12-25T17:31:40.979Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -1419,11 +1432,11 @@
       }
     },
     "admin/editor-decor/text-after-reload.png": {
-      "sha256": "67da66318ebc407a9a3698495cd0185903f786667333b0024031dc8250e7abcf",
+      "sha256": "d621978e618ed92e58b72204953762f67dc592cf0712ffa508cef8842babb2dd",
       "test": "a text with a live Home Assistant value is placed and shows the value",
-      "version": "v2.1.3",
-      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
-      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "version": "v2.2.1-beta.2",
+      "decision": "houseplan-card#1950, решение владельца, 25.12.2026 (agent): Новая надпись получает размер 30 см; в окне видны и новые панели редактора.",
+      "acceptedAt": "2026-12-25T17:31:40.979Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -1432,11 +1445,11 @@
       }
     },
     "admin/editor-decor/text-dialog.png": {
-      "sha256": "12f3c45bbdbc278c61281b1bfdee3a599669fb78eec4c333b286b71b200246ec",
+      "sha256": "d5c49ba40732944c51be6deaccc65929d02873c0088698ea5afd2b2ceedb0c00",
       "test": "a text with a live Home Assistant value is placed and shows the value",
-      "version": "v2.1.3",
-      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
-      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "version": "v2.2.1-beta.2",
+      "decision": "houseplan-card#1950, решение владельца, 25.12.2026 (agent): Новая надпись получает размер 30 см; в окне видны и новые панели редактора.",
+      "acceptedAt": "2026-12-25T17:31:40.979Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -1822,11 +1835,11 @@
       }
     },
     "admin/editor-plan/zero-wall-after-reload.png": {
-      "sha256": "67a6a4171da4a02fa68651a27b321d309b160f1b88a53aea150e7482abc40e6a",
+      "sha256": "c8a27afa275fa7780122c37bedbb0b3d0ec40dee0033f5bae958f372ae360ccf",
       "test": "a zero-thickness wall is drawn and kept as an axis without a body",
-      "version": "v2.1.3",
-      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
-      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "version": "v2.2.1-beta.2",
+      "decision": "houseplan-card#1951, решение владельца, 25.12.2026 (agent): План вписан вместе со стенами нулевой толщины: чертёж виден целиком, состав прежний.",
+      "acceptedAt": "2026-12-25T17:31:40.979Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -2108,11 +2121,11 @@
       }
     },
     "admin/panel-profiles/cold-server-profile.png": {
-      "sha256": "94c5853af4cb1874f010cc180444cf5b17cc424a40b46fdebb08e1c75159b1b7",
+      "sha256": "edb2d6446e1097a527d2ae7a7121ee6139039edff2fa6052d924f72099f98132",
       "test": "a cold saved profile opens its floor, rotation, sizes and display defaults",
-      "version": "v2.1.3",
-      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
-      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "version": "v2.2.1-beta.2",
+      "decision": "houseplan-card#1948, решение владельца, 25.12.2026 (agent): На этаже со стенами 0 см двери и окна без привязки к стене скрыты в просмотре, план крупнее.",
+      "acceptedAt": "2026-12-25T17:31:40.979Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -2134,11 +2147,11 @@
       }
     },
     "admin/panel-profiles/profile-url-local-precedence.png": {
-      "sha256": "f56aa84a42bec480cd0498d9367c561019ee111ee3cf774dc64cc6ed07f2c99b",
+      "sha256": "d92bd1e6179f0b9d3c753ae67f26f126ca3a3b7a31bca478fa7a36d5e65e2c56",
       "test": "URL overrides outrank profile and native local choices without persisting them",
-      "version": "v2.1.3",
-      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
-      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "version": "v2.2.1-beta.2",
+      "decision": "houseplan-card#1948, решение владельца, 25.12.2026 (agent): На этаже со стенами 0 см двери и окна без привязки к стене скрыты в просмотре, план крупнее.",
+      "acceptedAt": "2026-12-25T17:31:40.979Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -2147,11 +2160,11 @@
       }
     },
     "admin/panel-profiles/readonly-live-profile-adopted.png": {
-      "sha256": "822f8e586afc96134175c91d896f6b758d222110b22eca35898b775c924bec41",
+      "sha256": "b7a488c0f5136b720048213ef30fcb4023670b5adb44a195dae4358bcef26f52",
       "test": "a native admin Save reaches a real read-only screen live with zero extra config GETs",
-      "version": "v2.1.3",
-      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
-      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "version": "v2.2.1-beta.2",
+      "decision": "houseplan-card#1948, решение владельца, 25.12.2026 (agent): На этаже со стенами 0 см двери и окна без привязки к стене скрыты в просмотре, план крупнее.",
+      "acceptedAt": "2026-12-25T17:31:40.979Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -2368,11 +2381,11 @@
       }
     },
     "admin/regressions-beta4/split-thickness-after-reload.png": {
-      "sha256": "3c192bce2a2cf3c411c99922f5e086e5a317b721d212d3be587bdcbe8baaae99",
+      "sha256": "47626d4a4044d71bf25e2f5f706203ddf4770423c8e33eacc37b5bf2d12e5df0",
       "test": "#1279 classic Split has one physical divider and exact all-wall thickness history",
-      "version": "v2.2.0-beta.6",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/1923#issuecomment-7996168515 (agent): Разделение комнаты: новая комната «Right child» теперь справа, раньше была слева. Толщина 10 см задана одной стене, а не всей комнате: сценарий идёт через «Свойства», прежнего инструмента нет.",
-      "acceptedAt": "2026-12-23T14:25:45.623Z",
+      "version": "v2.2.1-beta.2",
+      "decision": "houseplan-card#1942, решение владельца, 25.12.2026 (agent): Сценарий изменён: другое окно, толщина 10 см задана всем стенам комнаты Source.",
+      "acceptedAt": "2026-12-25T17:31:40.979Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -2472,11 +2485,11 @@
       }
     },
     "admin/selective-invalidation/inactive-floor-source-updated.png": {
-      "sha256": "18c508eff02690b6cbdb299e34bf7d7fc996479828f52b797ee76d7ceed8d553",
+      "sha256": "dc273bbbdadec0cdd4ac88e3b2fbd4d57dfabf0d01e09c1aba4a86ba6a135f97",
       "test": "an HA update on an inactive floor is current when that floor is shown",
-      "version": "v2.1.3",
-      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
-      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "version": "v2.2.1-beta.2",
+      "decision": "houseplan-card#1948, решение владельца, 25.12.2026 (agent): На этаже со стенами 0 см двери и окна без привязки к стене скрыты в просмотре, план крупнее.",
+      "acceptedAt": "2026-12-25T17:31:40.979Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -2680,11 +2693,11 @@
       }
     },
     "admin/space-copy-lifecycle/copy-composition-01-after-reload.png": {
-      "sha256": "9250ee33f185b9eb68f7cadc1bf3f2f384e93bf6c3ed8ee66129939aca6b5116",
+      "sha256": "ac951ce6a030cae18c639cf250eb8a7f0bd9039722cea406f2b9ef87a01e45e1",
       "test": "space-copy furniture and decor choices persist all four combinations without changing the source",
-      "version": "v2.2.0-beta.6",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/1923#issuecomment-7996168515 (agent): Объекты после перетаскивания и копирования стоят в другом месте: тот же жест теста теперь даёт другое число сантиметров, потому что клетка стала фиксированной.",
-      "acceptedAt": "2026-12-23T14:25:45.623Z",
+      "version": "v2.2.1-beta.2",
+      "decision": "houseplan-card#1951, решение владельца, 25.12.2026 (agent): План вписан вместе со стенами нулевой толщины: чертёж виден целиком, состав прежний.",
+      "acceptedAt": "2026-12-25T17:31:40.979Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -2693,11 +2706,11 @@
       }
     },
     "admin/space-copy-lifecycle/copy-composition-10-after-reload.png": {
-      "sha256": "96fec043fb4a1118f85cba164a37e26afbff1baeb35a1aba2201abc63e51bca3",
+      "sha256": "c6ab9b3da4b1b1634e034ba01e6cdcd5f3734b41f16c968cf0ba9b6b499de8cc",
       "test": "space-copy furniture and decor choices persist all four combinations without changing the source",
-      "version": "v2.1.3",
-      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
-      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "version": "v2.2.1-beta.2",
+      "decision": "houseplan-card#1951, решение владельца, 25.12.2026 (agent): План вписан вместе со стенами нулевой толщины: чертёж виден целиком, состав прежний.",
+      "acceptedAt": "2026-12-25T17:31:40.979Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -2706,11 +2719,11 @@
       }
     },
     "admin/space-copy-lifecycle/copy-composition-11-after-reload.png": {
-      "sha256": "69799eee067813c1f18cd45f6e6fdc5a3d0b77e612814f621079dca13b53a121",
+      "sha256": "427732a7a1a36e047bd5d12adee02c78c4a979bab8c13e9f8c8cf58ccb635034",
       "test": "space-copy furniture and decor choices persist all four combinations without changing the source",
-      "version": "v2.2.0-beta.6",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/1923#issuecomment-7996168515 (agent): Объекты после перетаскивания и копирования стоят в другом месте: тот же жест теста теперь даёт другое число сантиметров, потому что клетка стала фиксированной.",
-      "acceptedAt": "2026-12-23T14:25:45.623Z",
+      "version": "v2.2.1-beta.2",
+      "decision": "houseplan-card#1951, решение владельца, 25.12.2026 (agent): План вписан вместе со стенами нулевой толщины: чертёж виден целиком, состав прежний.",
+      "acceptedAt": "2026-12-25T17:31:40.979Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -2732,11 +2745,11 @@
       }
     },
     "admin/spaces/beta5-space-delete-undone.png": {
-      "sha256": "414a7938e70918e4313c7b20e474777137f1c65d050db2b12d62d327e5b4f217",
+      "sha256": "e253e23db4f2d30a06880cc90521548e4afed531c9db5d54a9a3a515935147ef",
       "test": "a space is added, kept after a reload, and deleted again",
-      "version": "v2.1.3",
-      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
-      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "version": "v2.2.1-beta.2",
+      "decision": "houseplan-card#1949, решение владельца, 25.12.2026 (agent): После удаления пространства и его отмены этаж вписан целиком, состав прежний.",
+      "acceptedAt": "2026-12-25T17:31:40.979Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -2758,11 +2771,11 @@
       }
     },
     "admin/spaces/space-added.png": {
-      "sha256": "78dac37327a7d8ac65c733599a54d3b164238a16afcc6520c0e46f6955c4300d",
+      "sha256": "d07125a35eae500a8e33864632092b88710a3c8fb7f882f2b0566e9e44bfd140",
       "test": "a space is added, kept after a reload, and deleted again",
-      "version": "v2.2.0-beta.6",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/1923#issuecomment-7996168515 (agent): Сетка редакторов: точки чаще или реже в зависимости от масштаба, шаг больше не равен клетке 5 см; объекты, поставленные тестом, встают на новую сетку. Похоже на #1844 (шаг привязки и адаптивная сетка).",
-      "acceptedAt": "2026-12-23T14:25:45.623Z",
+      "version": "v2.2.1-beta.2",
+      "decision": "houseplan-card#2000, решение владельца, 25.12.2026 (agent): Новый этаж открывается со своим видом, а не с масштабом прошлого этажа.",
+      "acceptedAt": "2026-12-25T17:31:40.979Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -2784,11 +2797,11 @@
       }
     },
     "admin/spaces/space-deleted.png": {
-      "sha256": "c0b11b297acea72c3e50905d9c37242af39bc9855c883560234d955735e6e06d",
+      "sha256": "990802201c5c6c5806a6807c09de5789a29bea71e72c59383f22cb2c9f2b2140",
       "test": "a space is added, kept after a reload, and deleted again",
-      "version": "v2.1.3",
-      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
-      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "version": "v2.2.1-beta.2",
+      "decision": "houseplan-card#1949, решение владельца, 25.12.2026 (agent): После удаления пространства и его отмены этаж вписан целиком, состав прежний.",
+      "acceptedAt": "2026-12-25T17:31:40.979Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -2901,11 +2914,11 @@
       }
     },
     "admin/transfer-export/export-report.png": {
-      "sha256": "3927f0049302ee4a45fbb258f0ece6310fc3cc22fdc6d90673627195564c285d",
+      "sha256": "0e56aae4bc7093eaa25db9b08c33787e8fd27963c3f01cc6a242e14fea569b27",
       "test": "a plan with problems: the export names them and gives the repaired, incomplete copy",
-      "version": "v2.1.3",
-      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
-      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "version": "v2.2.1-beta.2",
+      "decision": "houseplan-card#1948, решение владельца, 25.12.2026 (agent): Дверь вне стены скрыта в просмотре, план из-за этого сдвинут; отчёт об экспорте прежний.",
+      "acceptedAt": "2026-12-25T17:31:40.979Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -2927,11 +2940,24 @@
       }
     },
     "admin/transfer-import/import-dirty-after-reload.png": {
-      "sha256": "e9e924000b547416145d8931487e658ec3c1f8de9b1f05a88fee1a6b0dbe11b0",
+      "sha256": "2b6f8bcc1bf85efc36bcad20f452fd25e5065ea0d17345686e159ce179580a7a",
       "test": "a dirty ZIP: the preview names every problem, the import keeps the plan sound, undo brings the old plan back",
-      "version": "v2.1.3",
-      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
-      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "version": "v2.2.1-beta.2",
+      "decision": "houseplan-card#1948, решение владельца, 25.12.2026 (agent): Дверь вне стены скрыта в просмотре, план из-за этого сдвинут; отчёт об экспорте прежний.",
+      "acceptedAt": "2026-12-25T17:31:40.979Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/transfer-import/import-grid-json-after-reload.png": {
+      "sha256": "43b8ae41c8d59f9549f435b35092b604ce260cfa249cfb2e47261e612d1b656a",
+      "test": "a JSON from House Plan 2.1.3 on another Home Assistant is converted to centimetres",
+      "version": "v2.2.1-beta.2",
+      "decision": "houseplan-card#1975, решение владельца, 25.12.2026 (agent): Новые кадры: план из копии 2.1.3 перенесён целиком; копия без графа отклонена с понятным объяснением.",
+      "acceptedAt": "2026-12-25T17:31:40.979Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -2958,6 +2984,19 @@
       "version": "v2.1.3",
       "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
       "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
+    "admin/transfer-import/import-refused-no-graph.png": {
+      "sha256": "0a9df553385a5e856ef12ac4cdd1669dfadcd1001f53448710a08c87ea84e187",
+      "test": "an old backup is migrated or refused atomically according to the installed plan contract",
+      "version": "v2.2.1-beta.2",
+      "decision": "houseplan-card#1975, решение владельца, 25.12.2026 (agent): Новые кадры: план из копии 2.1.3 перенесён целиком; копия без графа отклонена с понятным объяснением.",
+      "acceptedAt": "2026-12-25T17:31:40.979Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -3382,11 +3421,11 @@
       }
     },
     "mobile/panel-kiosk/native-mobile-kiosk.png": {
-      "sha256": "712386947efb8f27469f860f166eeca49f1651f15c5218ea25b8f080edcbce29",
+      "sha256": "e2e237a0db092dc0ccf26fb2e08579547ea0a2e4447ada4e924791e02e8b1f55",
       "test": "1103-6 mobile all/fixed native swipe, pinch, pan, double tap, local sizes and orientation",
-      "version": "v2.1.3",
-      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
-      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "version": "v2.2.1-beta.2",
+      "decision": "houseplan-card#1948, решение владельца, 25.12.2026 (agent): На этаже со стенами 0 см двери и окна без привязки к стене скрыты в просмотре, план крупнее.",
+      "acceptedAt": "2026-12-25T17:31:40.979Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -3421,11 +3460,11 @@
       }
     },
     "viewer/panel-profiles/readonly-new-profile-new-identity.png": {
-      "sha256": "c95de50c9f16297fb0f70703f0ec6e00ec5952a0c2e9270ac19049270384f022",
+      "sha256": "953d166501ab5bdebf3b753e5102607fc3f27a14031b69856b63cb1ad242d608",
       "test": "deletion falls back live, new IDs never capture the old URL, and the screen stays read-only",
-      "version": "v2.1.3",
-      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
-      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "version": "v2.2.1-beta.2",
+      "decision": "houseplan-card#1948, решение владельца, 25.12.2026 (agent): На этаже со стенами 0 см двери и окна без привязки к стене скрыты в просмотре, план крупнее.",
+      "acceptedAt": "2026-12-25T17:31:40.979Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
