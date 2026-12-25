@@ -179,8 +179,8 @@ test('a dirty ZIP: the preview names every problem, the import keeps the plan so
   await evidence(testInfo, page, 'import-undone');
 });
 
-test('a JSON from House Plan 1.62 on another Home Assistant is migrated to the current plan model', async ({ page }, testInfo) => {
-  test.skip(refusesPregraphPlans(), 'this House Plan refuses plans without a graph (houseplan-card#1975)');
+test('an old backup is migrated or refused atomically according to the installed plan contract', async ({ page }, testInfo) => {
+  if (refusesPregraphPlans()) return verifyObsoletePlanRefusal(page, testInfo);
   const { document, expected } = oldJsonPlan();
   const raw = Buffer.from(JSON.stringify(document, null, 1));
   await testInfo.attach('houseplan-1.62-full.json', { body: raw, contentType: 'application/json' });
@@ -300,8 +300,7 @@ test('a JSON from House Plan 2.1.3 on another Home Assistant is converted to cen
   await evidence(testInfo, page, 'import-grid-json-after-reload');
 });
 
-test('a backup without a plan graph is refused with the way to convert it', async ({ page }, testInfo) => {
-  test.skip(!refusesPregraphPlans(), 'this House Plan still migrates plans without a graph (houseplan-card#1975)');
+async function verifyObsoletePlanRefusal(page, testInfo) {
   const old = oldJsonPlan().document;
   const cases = [['houseplan-1.62-full.json', old], ['legacy10-off-wall.json', legacy10OpeningPlan(old.payload.config.settings).document]];
   const before = await transferState();
@@ -326,7 +325,7 @@ test('a backup without a plan graph is refused with the way to convert it', asyn
       ({ settings: maintenance } = await reopenMaintenance(host));
     });
   }
-});
+}
 
 test('a space exported as JSON comes back as a new space, devices already on the plan skipped', async ({ page }, testInfo) => {
   const before = (await planConfig()).config;
