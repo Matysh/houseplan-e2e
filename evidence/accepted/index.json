@@ -3433,6 +3433,19 @@
         "fonts": "f94cdb989e177fc4"
       }
     },
+    "upgrade/upgrade.old-plan/old-plan-panel.png": {
+      "sha256": "4e77e6546aab779921f739926611ab3eb1922bb25b221459f1192b75c6e49e82",
+      "test": "a plan saved before v1.84.0 is kept as it is and Repairs says how to convert it",
+      "version": "v2.2.1-beta.2",
+      "decision": "houseplan-card#1975, решение владельца, 25.12.2026 (agent): Новый кадр: план старого формата не открыт, панель показывает общий пустой экран «No spaces yet».",
+      "acceptedAt": "2026-12-25T18:11:01.298Z",
+      "environment": {
+        "chromium": "153.0.8010.12",
+        "platform": "linux",
+        "arch": "x64",
+        "fonts": "f94cdb989e177fc4"
+      }
+    },
     "upgrade/upgrade/after-reload-new-bundle.png": {
       "sha256": "bd186ea0f9a65bcf7204ffeeba954b5cd651899b21422afaad1605ce1aa020b9",
       "test": "an open browser follows an integration update after the HA restart",
