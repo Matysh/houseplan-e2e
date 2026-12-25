@@ -118,6 +118,14 @@ test('a damaged accepted frame or index stops the comparison instead of reportin
   write(dirs.accepted, 'index.json', '{"schema":9}'); assert.throws(() => diffEvidence(dirs), /unknown schema/);
 });
 
+test('a scenario folder may have a dot inside its name, a path that leaves the folder is refused', () => {
+  const dirs = lab(), frame = 'upgrade/upgrade.old-plan/old-plan-panel.png';
+  shot(dirs.from, frame, png(4, 4)); accept(dirs, [frame]);
+  assert.deepEqual(Object.keys(readAccepted(dirs.accepted).frames), [frame]);
+  for (const name of ['upgrade/../a.png', 'upgrade/./a.png', '../upgrade/a.png', 'upgrade/.old/a.png', 'upgrade/old./a.png', 'upgrade/a..b/a.png', 'upgrade/upgrade.old-plan/../a.png'])
+    assert.throws(() => accept(dirs, [name]), /not a frame name/, name);
+});
+
 test('acceptance changes only the named frames, records the decision and checks everything before writing', () => {
   const dirs = lab();
   for (const name of ['a', 'b']) shot(dirs.from, `admin/plan/${name}.png`, png(4, 4));
