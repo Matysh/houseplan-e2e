@@ -10,7 +10,8 @@ import { PNG } from 'pngjs';
 import { readAccepted, sha256 } from './evidence-diff.mjs';
 import { EXCLUDED } from './evidence-policy.mjs';
 
-const FRAME = /^[A-Za-z0-9-]+\/[A-Za-z0-9-]+\/[a-z0-9][a-z0-9-]*\.png$/;
+// A scenario folder may have dots inside (upgrade.old-plan), never at an end.
+const FRAME = /^[A-Za-z0-9-]+\/[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\/[a-z0-9][a-z0-9-]*\.png$/;
 
 export function acceptEvidence({ from, root, frames = [], remove = [], version = '', decision = '', execute = false, excluded = EXCLUDED, now = new Date() }) {
   const names = [...frames, ...remove];
