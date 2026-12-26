@@ -13,6 +13,7 @@ const VERSION = 'the frame prints the installed House Plan version';
 const RANDOM = 'the frame prints a creation time or a random file name';
 const SCALE = 'the first scale of a small plan depends on when the layout settles';
 const SCROLL = 'the scroll position or half-pixel offset depends on when focus arrives';
+const AGO = 'the Repairs list behind the dialog prints how many seconds ago each issue appeared';
 const INK = 'icon ink differs by a few pixels between identical runs';
 /** Captured and shown in the gallery, but not compared, each with its reason. */
 export const EXCLUDED = {
@@ -41,6 +42,7 @@ export const EXCLUDED = {
   'admin/transfer-import/import-dirty-openings.png': RANDOM,
   'admin/transfer-import/import-dirty-preview.png': VERSION,
   'admin/transfer-import/import-space-preview.png': VERSION,
+  'upgrade/upgrade.old-plan/old-plan-repairs.png': AGO,
   'upgrade/upgrade/after-restart-same-tab.png': VERSION,
 };
 
