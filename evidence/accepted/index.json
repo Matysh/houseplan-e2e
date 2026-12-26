@@ -3122,11 +3122,11 @@
       }
     },
     "first-run-admin/first-space/first-space-created.png": {
-      "sha256": "9b3893b69dd804d72e9c1deebd9ab9e67661313ac12fabb942b3d44f4cda592e",
+      "sha256": "7946e447778972b085cc560a403a66d4132995534bcf64e05669d7d93ae36a1a",
       "test": "from the sidebar page to a saved first space without any image",
-      "version": "v2.2.0-beta.6",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/1923#issuecomment-7996168515 (agent): Панель свойств и быстрые действия: ненужные поля скрыты, вверху корзина, внизу Cancel и Save, в шапке выбор шага, нет кнопки Thickness, карточка мебели на узком экране стала строкой кнопок. Похоже на #1924.",
-      "acceptedAt": "2026-12-23T14:25:45.623Z",
+      "version": "v2.2.1",
+      "decision": "houseplan-card#1923, решение владельца, 26.12.2026 (agent): Сообщение «Space added…» внизу холста стало на 1 точку уже справа, его тень сдвинулась вместе с краем; текст, положение и остальной экран прежние.",
+      "acceptedAt": "2026-12-26T08:48:01.501Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
