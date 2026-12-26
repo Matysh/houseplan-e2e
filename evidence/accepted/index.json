@@ -1887,11 +1887,11 @@
       }
     },
     "admin/isometric-product/card-editor-is-flat.png": {
-      "sha256": "753b84d6bb10122c17045fa0b71dc5adaf508717828abd2b96ac7852857d0f47",
+      "sha256": "ca4107d9e95074d3a8859db7b6540ddb5b0b9a18d56c3fdc262c074a36adcd0f",
       "test": "native 2.5D card uses all camera sides and a read-only Flat editor round-trip",
-      "version": "v2.2.0-beta.6",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/1923#issuecomment-7996168515 (agent): Панель свойств и быстрые действия: ненужные поля скрыты, вверху корзина, внизу Cancel и Save, в шапке выбор шага, нет кнопки Thickness, карточка мебели на узком экране стала строкой кнопок. Похоже на #1924.",
-      "acceptedAt": "2026-12-23T14:25:45.623Z",
+      "version": "v2.2.1-beta.3",
+      "decision": "houseplan-card#2008 (agent): После входа в редактор из 3D план виден целиком и по центру; раньше он был крупнее, верх террасы и низ крыльца срезаны краем.",
+      "acceptedAt": "2026-12-26T01:36:10.264Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -1900,11 +1900,11 @@
       }
     },
     "admin/isometric-product/desk-corner-detached.png": {
-      "sha256": "a05041d3e9a6a7efe50f0606fbd09a6c28264d3a9a433a511d53def9ab12ddd4",
+      "sha256": "25f3c34e8d974461a54bc321b7d11f60833a795923115d78429b9242f07547ba",
       "test": "native desk_corner workstation is one saved/undoable operation and survives real HA reload",
-      "version": "v2.2.0-beta.6",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/1923#issuecomment-7996168515 (agent): Панель свойств и быстрые действия: ненужные поля скрыты, вверху корзина, внизу Cancel и Save, в шапке выбор шага, нет кнопки Thickness, карточка мебели на узком экране стала строкой кнопок. Похоже на #1924.",
-      "acceptedAt": "2026-12-23T14:25:45.623Z",
+      "version": "v2.2.1-beta.3",
+      "decision": "houseplan-card#2008 (agent): После входа в редактор из 3D план виден целиком и по центру; раньше он был крупнее, верх террасы и низ крыльца срезаны краем.",
+      "acceptedAt": "2026-12-26T01:36:10.264Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -1913,11 +1913,11 @@
       }
     },
     "admin/isometric-product/desk-corner-detachment-undone.png": {
-      "sha256": "0163953aa0d690c8957187c9d10380a26d2a3e7743ce2bc6a640b0288264bd5a",
+      "sha256": "6e2911914dff02c0b0fd9d6bde229255549c1b9f0dbf20cc5b7eff42cf9e23da",
       "test": "native desk_corner workstation is one saved/undoable operation and survives real HA reload",
-      "version": "v2.2.0-beta.6",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/1923#issuecomment-7996168515 (agent): Панель свойств и быстрые действия: ненужные поля скрыты, вверху корзина, внизу Cancel и Save, в шапке выбор шага, нет кнопки Thickness, карточка мебели на узком экране стала строкой кнопок. Похоже на #1924.",
-      "acceptedAt": "2026-12-23T14:25:45.623Z",
+      "version": "v2.2.1-beta.3",
+      "decision": "houseplan-card#2008 (agent): После входа в редактор из 3D план виден целиком и по центру; раньше он был крупнее, верх террасы и низ крыльца срезаны краем.",
+      "acceptedAt": "2026-12-26T01:36:10.264Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -1926,11 +1926,11 @@
       }
     },
     "admin/isometric-product/desk-detached.png": {
-      "sha256": "b2dba6ebb7cc20dc8d28334993d7d4494c0e7e348fa38580a9496c988a36201c",
+      "sha256": "b6ebd971cb5c5c70128def9a84ca1c51d0f761f2b24e936627869b8137635097",
       "test": "native desk workstation is one saved/undoable operation and survives real HA reload",
-      "version": "v2.2.0-beta.6",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/1923#issuecomment-7996168515 (agent): Панель свойств и быстрые действия: ненужные поля скрыты, вверху корзина, внизу Cancel и Save, в шапке выбор шага, нет кнопки Thickness, карточка мебели на узком экране стала строкой кнопок. Похоже на #1924.",
-      "acceptedAt": "2026-12-23T14:25:45.623Z",
+      "version": "v2.2.1-beta.3",
+      "decision": "houseplan-card#2008 (agent): После входа в редактор из 3D план виден целиком и по центру; раньше он был крупнее, верх террасы и низ крыльца срезаны краем.",
+      "acceptedAt": "2026-12-26T01:36:10.264Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -1939,11 +1939,11 @@
       }
     },
     "admin/isometric-product/desk-detachment-undone.png": {
-      "sha256": "f067e776dc5aa31199a0aed425793aae6238d6f286f7ba234792ac12722cba43",
+      "sha256": "bb7e1b7251e699c8f43c3640ffdf69097c56dfe94001179def6f1b48f329fb75",
       "test": "native desk workstation is one saved/undoable operation and survives real HA reload",
-      "version": "v2.2.0-beta.6",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/1923#issuecomment-7996168515 (agent): Панель свойств и быстрые действия: ненужные поля скрыты, вверху корзина, внизу Cancel и Save, в шапке выбор шага, нет кнопки Thickness, карточка мебели на узком экране стала строкой кнопок. Похоже на #1924.",
-      "acceptedAt": "2026-12-23T14:25:45.623Z",
+      "version": "v2.2.1-beta.3",
+      "decision": "houseplan-card#2008 (agent): После входа в редактор из 3D план виден целиком и по центру; раньше он был крупнее, верх террасы и низ крыльца срезаны краем.",
+      "acceptedAt": "2026-12-26T01:36:10.264Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -1952,11 +1952,11 @@
       }
     },
     "admin/isometric-product/panel-editor-is-flat.png": {
-      "sha256": "791594d7bcd056c9302f68d7f3a925c6b1d974c5aeca1d7154a8d5e934a403e6",
+      "sha256": "094924ec0aaa55dce8d9039c85f1f37fbb2c9caf4d461d701c3ac29b4915a933",
       "test": "native 2.5D panel uses all camera sides and a read-only Flat editor round-trip",
-      "version": "v2.2.0-beta.6",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/1923#issuecomment-7996168515 (agent): Панель свойств и быстрые действия: ненужные поля скрыты, вверху корзина, внизу Cancel и Save, в шапке выбор шага, нет кнопки Thickness, карточка мебели на узком экране стала строкой кнопок. Похоже на #1924.",
-      "acceptedAt": "2026-12-23T14:25:45.623Z",
+      "version": "v2.2.1-beta.3",
+      "decision": "houseplan-card#2008 (agent): После входа в редактор из 3D план виден целиком и по центру; раньше он был крупнее, верх террасы и низ крыльца срезаны краем.",
+      "acceptedAt": "2026-12-26T01:36:10.264Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
