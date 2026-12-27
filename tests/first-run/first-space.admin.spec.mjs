@@ -22,6 +22,9 @@ test('from the sidebar page to a saved first space without any image', async ({ 
   const empty = host.locator(HP.empty).first();
   await expect(empty).toBeVisible({ timeout: 60_000 });
   const trace = empty.locator('[data-hp="trace-space"]');
+  const installedVersion = installedRecord()?.version;
+  if (installedVersion && compareTags('v' + installedVersion, 'v2.3.0-beta.1') >= 0)
+    await expect(trace).toBeVisible();
   const firstPlan = await trace.isVisible();
   const dialog = host.locator(`${HP.dialog('onboarding')}, ${HP.dialog('space')}`).first();
   if (firstPlan) {
@@ -49,6 +52,8 @@ test('from the sidebar page to a saved first space without any image', async ({ 
       await confirmIn(preview).click();
       await expect.poll(async () => (await planConfig()).config.spaces.length, { timeout: 30_000 }).toBe(1);
       const [showroom] = (await planConfig()).config.spaces;
+      expect(showroom.title).toBe('Furnished example');
+      expect(showroom.rooms.map(room => room.name)).toEqual(['Furniture showroom']);
       expect(showroom.plan_graph.rooms.length).toBeGreaterThan(0);
       expect(showroom.decor.filter(item => item.kind === 'furniture').length).toBeGreaterThan(0);
     } finally {
