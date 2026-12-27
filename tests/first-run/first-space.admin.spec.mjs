@@ -8,7 +8,7 @@ import { HP, confirmIn } from '../lib/hooks.mjs';
 import {installedRecord} from '../lib/contract.mjs';
 import {compareTags} from '../../scripts/tags.mjs';
 import {exactGraphFirstSpace} from '../lib/exact-graph-first-space.mjs';
-import {planConfig} from '../lib/ha-ws.mjs';
+import {planConfig, restorePlan, snapshotPlan} from '../lib/ha-ws.mjs';
 import {expectIntrinsicHeader} from '../lib/header-actions.mjs';
 import {hasNamedSpaceHeaderContract} from '../lib/panel-release-contract.mjs';
 
@@ -21,20 +21,54 @@ test('from the sidebar page to a saved first space without any image', async ({ 
   const host = card(page);
   const empty = host.locator(HP.empty).first();
   await expect(empty).toBeVisible({ timeout: 60_000 });
-  await expect(empty).toContainText(/add the first space/i);
-  await evidence(testInfo, page, 'empty-admin.png');
-
-  // an administrator with write access gets the first space's dialog opened
-  // for them, a moment after the empty state is drawn — the onboarding form
-  // since #877, the ordinary space dialog before it; only when none opens, the
-  // Add space button is the way. A click that the opening dialog intercepts is
-  // simply tried again.
+  const trace = empty.locator('[data-hp="trace-space"]');
+  const firstPlan = await trace.isVisible();
   const dialog = host.locator(`${HP.dialog('onboarding')}, ${HP.dialog('space')}`).first();
-  await expect(async () => {
-    if (await dialog.isVisible()) return;
-    await host.locator(HP.createSpace).first().click({ timeout: 2_000 });
-    await expect(dialog).toBeVisible({ timeout: 2_000 });
-  }).toPass({ timeout: 30_000 });
+  if (firstPlan) {
+    await expect(empty).toContainText('How would you like to start?');
+    await expect(host.locator(HP.dialog('import'))).toHaveCount(0);
+    await expect(empty.locator('[data-hp="convert-space"]')).toHaveAttribute('href', 'https://houseplan.tech/convert/');
+    await evidence(testInfo, page, 'empty-admin.png');
+
+    // Installed artifact + real HA: the bundled file goes through real import validation
+    // and is only persisted after the user confirms the preview.
+    const snapshot = await snapshotPlan();
+    const example = empty.locator('[data-hp="example-space"]');
+    const preview = host.locator(HP.dialog('backup')).first();
+    await example.click();
+    await expect(confirmIn(preview)).toBeEnabled({ timeout: 30_000 });
+    await expect(preview).toContainText('houseplan-space-furniture-showroom.json');
+    await expect(preview.locator('[data-hp="dialog-cancel"]').last()).toBeEnabled();
+    await preview.locator('[data-hp="dialog-cancel"]').last().click();
+    await expect(preview).toHaveCount(0);
+    expect((await planConfig()).config.spaces).toHaveLength(0);
+    await expect(example).toBeFocused();
+    try {
+      await example.click();
+      await expect(confirmIn(preview)).toBeEnabled({ timeout: 30_000 });
+      await confirmIn(preview).click();
+      await expect.poll(async () => (await planConfig()).config.spaces.length, { timeout: 30_000 }).toBe(1);
+      const [showroom] = (await planConfig()).config.spaces;
+      expect(showroom.plan_graph.rooms.length).toBeGreaterThan(0);
+      expect(showroom.decor.filter(item => item.kind === 'furniture').length).toBeGreaterThan(0);
+    } finally {
+      await restorePlan(snapshot);
+    }
+    await page.reload();
+    await expect(trace).toBeVisible({ timeout: 60_000 });
+    await trace.click();
+    await expect(dialog).toBeVisible();
+    await expect(dialog.getByRole('radio', { name: /image/i }).first()).toBeChecked();
+  } else {
+    await expect(empty).toContainText(/add the first space/i);
+    await evidence(testInfo, page, 'empty-admin.png');
+    // Earlier releases can open the first-space form automatically.
+    await expect(async () => {
+      if (await dialog.isVisible()) return;
+      await host.locator(HP.createSpace).first().click({ timeout: 2_000 });
+      await expect(dialog).toBeVisible({ timeout: 2_000 });
+    }).toPass({ timeout: 30_000 });
+  }
   await dialog.locator('input[type="text"]').first().fill('Ground floor');
   // drawing instead of an image (the dialog redesigned in #600, 1.77.0)
   await dialog.getByRole('radio', { name: /draw it myself/i }).check();
