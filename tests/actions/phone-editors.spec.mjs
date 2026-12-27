@@ -10,6 +10,7 @@ import { field } from '../lib/plan.mjs';
 import { fits, PHONE, SIZES, test } from '../lib/phone.mjs';
 
 const GARDEN = [400, 390, 700, 560];
+const LANDSCAPE_GARDEN = [350, 350, 750, 710];
 const DOOR = [330, 90, 540, 300];
 const SOFA = [0, 440, 240, 580];
 const LAMP = [180, 40, 380, 200];
@@ -18,12 +19,19 @@ test.use(PHONE);
 test.describe.configure({ timeout: 150_000 }); // a test machine is slower than a phone
 for (const size of Object.keys(SIZES)) test.describe(() => {
   test.use({ size });
+  // Frame the same plan coordinates above the bottom tool tray on a short screen.
+  const garden = size === 'sideways' ? LANDSCAPE_GARDEN : GARDEN;
+  // At the wider landscape framing one CSS pixel can span a grid cell.
+  const gridPoint = at => size === 'sideways' ? at.map(near) : at;
 
   test(`phone · draw a room · ${size}`, async ({ plan }) => {
-    await plan.open('plan', { show: GARDEN });
+    await plan.open('plan', { show: garden });
     await plan.tool('draw');
     await plan.does(async () => {
-      for (const at of [[460, 480], [640, 480], [640, 545], [460, 545], [460, 480]]) await plan.click(at);
+      for (const at of [[460, 480], [640, 480], [640, 545], [460, 545], [460, 480]]) {
+        expect(await plan.uncovered(at), `room vertex ${at} is on the drawing surface`).toBe(true);
+        await plan.click(at);
+      }
       const dialog = plan.dialog('room');
       await field(dialog, 'room-name').fill('Shed');
       await fits(dialog);
@@ -31,8 +39,9 @@ for (const size of Object.keys(SIZES)) test.describe(() => {
       await expect(dialog).toBeHidden();
     }, { added: [
       { name: 'Shed' },
-      // a point drawn by a finger falls on the grid
-      ...[[460, 480], [640, 480], [640, 545], [460, 545]].flatMap((at, i, all) => [{ at }, { a: at, b: all[(i + 1) % 4], cm: 15 }]),
+      ...[[460, 480], [640, 480], [640, 545], [460, 545]]
+        .map(gridPoint)
+        .flatMap((at, i, all) => [{ at }, { a: at, b: all[(i + 1) % 4], cm: 15 }]),
     ] });
   });
 
@@ -110,16 +119,18 @@ for (const size of Object.keys(SIZES)) test.describe(() => {
   });
 
   test(`phone · look around with a tool · ${size}`, async ({ plan }) => {
-    await plan.open('plan', { show: GARDEN });
+    await plan.open('plan', { show: garden });
     await plan.tool('draw');
     await plan.click([460, 480]);
     await plan.click([640, 480]);
     await expect.poll(async () => (await plan.read()).config.spaces[0].partitions.length, { message: 'the first wall is stored' }).toBe(2);
+    expect(await plan.uncovered([550, 530]), 'the pinch starts on the plan above the tool tray').toBe(true);
     await plan.camera.around({ pan: [560, 540], at: [550, 530] });
     const before = await plan.read();
     expect(await plan.uncovered([640, 540])).toBe(true);
     await plan.click([640, 540]);
-    await plan.differs(before, { added: [{ a: [640, 480], b: [640, 540] }, { at: [640, 540] }] });
+    await plan.differs(before, { added: [{ a: gridPoint([640, 480]), b: gridPoint([640, 540]), cm: 15 },
+      { at: gridPoint([640, 540]) }] });
   });
   test(`phone · look around with a selection · ${size}`, async ({ plan }) => {
     await plan.open('decor', { show: [-140, 440, 240, 580] });
@@ -173,6 +184,10 @@ for (const size of Object.keys(SIZES)) test.describe(() => {
   test(`phone · quick actions · ${size}`, async ({ plan }) => {
     // `free` is a place without objects: the plan is pulled by it
     const objects = { plan: { at: [400, 200], show: DOOR, free: [440, 120] }, decor: { at: [110, 510], show: SOFA, free: [230, 445] }, devices: { at: [280, 120], show: LAMP, free: [220, 90] } };
+    const overlap = async (at) => {
+      const [bar, p] = [await plan.quick.boundingBox(), await plan.camera.pixel(at)];
+      return p.x > bar.x - 4 && p.x < bar.x + bar.width + 4 && p.y > bar.y - 4 && p.y < bar.y + bar.height + 4;
+    };
     const select = async (editor, { at, show, free }, low) => {
       await plan.open(editor, { show });
       if (editor === 'plan') await plan.tool('select');
@@ -182,23 +197,37 @@ for (const size of Object.keys(SIZES)) test.describe(() => {
       }
       await plan.click(at);
       await expect(plan.quick).toBeVisible();
-      const [bar, p] = [await plan.quick.boundingBox(), await plan.camera.pixel(at)];
-      return p.x > bar.x - 4 && p.x < bar.x + bar.width + 4 && p.y > bar.y - 4 && p.y < bar.y + bar.height + 4;
     };
     const screen = plan.page.viewportSize();
     for (const [editor, object] of Object.entries(objects)) {
-      expect(await select(editor, object), `${editor}: the object in the middle of the screen is seen`).toBe(false);
+      await select(editor, object);
+      expect(await overlap(object.at), `${editor}: the object in the middle of the screen is seen`).toBe(false);
+      const commands = { plan: ['Opening settings', 'Delete'], decor: ['Properties', 'Delete'],
+        devices: ['Open settings', 'Geometry', 'Remove device from plan'] };
+      for (const name of commands[editor]) await expect(plan.quick.getByRole('button', { name, exact: true })).toBeVisible();
       const buttons = await plan.quick.getByRole('button').all();
-      expect(buttons.length).toBeGreaterThan(3);
       for (const button of buttons) {
         const box = await button.boundingBox(), name = await button.getAttribute('aria-label');
         expect(box.x >= 0 && box.x + box.width <= screen.width && box.y >= 0 && box.y + box.height <= screen.height, `«${name}» is on the screen`).toBe(true);
         expect(Math.min(box.width, box.height), `«${name}» is large enough for a finger`).toBeGreaterThanOrEqual(39);
       }
     }
-    await known({ issue: 'houseplan-card#1963', until: 'v2.2.0-beta.7' }, async () => {
-      for (const [editor, object] of Object.entries(objects)) expect(await select(editor, object, true), `${editor}: the actions lie over an object low on the screen`).toBe(false);
-    });
+    // #2021 anchors the panel at the bottom instead of moving it over the plan.
+    // A user can pan a low selection back into view without dismissing it or editing the plan.
+    for (const [editor, object] of Object.entries(objects)) {
+      await select(editor, object, true);
+      const before = await plan.read();
+      if (await overlap(object.at)) {
+        const [bar, point, hand] = await Promise.all([
+          plan.quick.boundingBox(), plan.camera.pixel(object.at), plan.camera.pixel(object.free),
+        ]);
+        expect(await plan.uncovered(object.free), `${editor}: the pan starts above the bottom actions`).toBe(true);
+        await plan.camera.pan({ dx: 0, dy: bar.y - point.y - 20 }, { at: hand });
+      }
+      await expect(plan.quick).toBeVisible();
+      expect(await overlap(object.at), `${editor}: the same selection can be brought above the actions`).toBe(false);
+      expect(await plan.read(), `${editor}: moving the camera does not edit the plan`).toEqual(before);
+    }
   });
 });
 
@@ -209,7 +238,10 @@ test('phone · an edit survives a turn of the phone', async ({ plan }) => {
   for (const size of ['sideways', 'upright', 'sideways']) {
     await plan.turnPhone(size);
     await expect(field(panel, 'properties-w'), `the typed number, ${size}`).toHaveValue('210');
-    await expect(plan.host.locator(HP.action('properties-save')).first()).toBeInViewport({ ratio: 1 });
+    // A short landscape sheet scrolls as a whole; the footer must still be reachable.
+    const save = plan.host.locator(HP.action('properties-save')).first();
+    await save.scrollIntoViewIfNeeded();
+    await expect(save).toBeInViewport({ ratio: 1 });
   }
   await plan.does(() => plan.save(), { changed: { sofa: { x: 5, w: 210 } } }, { shows: ['sofa'] });
 });
