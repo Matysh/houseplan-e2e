@@ -114,7 +114,7 @@ test('a home is built from an empty space and survives undo, optimize and a relo
     const earlier = new Set((await planConfig()).config.spaces.map((s) => s.id));
     await page.goto('/houseplan');
     host = card(page);
-    // the first space of an installation has a dialog of its own, opened for the administrator
+    // The first-space form can be opened from Trace an image and switched to drawing.
     const dialog = host.locator(HP.dialog(earlier.size ? 'space' : 'onboarding')).first();
     if (earlier.size) {
       await expect(stageOf(host)).toBeVisible({ timeout: 60_000 });
@@ -122,6 +122,10 @@ test('a home is built from an empty space and survives undo, optimize and a relo
       await field(dialog, 'space-title').fill(TITLE);
       await field(dialog, 'space-plan-source').selectOption({ label: 'Draw it myself' });
     } else {
+      const empty = host.locator(HP.empty).first();
+      await expect(empty).toBeVisible({ timeout: 60_000 });
+      const trace = empty.locator('[data-hp="trace-space"]');
+      if (await trace.isVisible()) await trace.click();
       await expect(dialog).toBeVisible({ timeout: 60_000 });
       await dialog.locator('input[type="text"]').first().fill(TITLE);
       await dialog.getByRole('radio', { name: /draw it myself/i }).check();
