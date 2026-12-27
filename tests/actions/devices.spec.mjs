@@ -26,7 +26,9 @@ test('strip · change', async ({ plan }) => {
 test('strip · delete', async ({ plan }) => {
   await plan.open('devices');
   await plan.select([280, 40]);
-  await plan.does(() => plan.action('led-delete').click(), { removed: ['strip'] }, { shows: ['strip-light'] }); // the device stays, as an icon
+  const removeStrip = plan.host.locator(plan.selector.hook('properties-panel'))
+    .getByRole('button', { name: 'Delete strip', exact: true });
+  await plan.does(() => removeStrip.click(), { removed: ['strip'] }, { shows: ['strip-light'] }); // the device stays, as an icon
   await expect(plan.host.locator(plan.selector.hook('device', { id: 'strip-light' })).first()).toBeVisible();
 });
 test('strip · undo and redo', async ({ plan }) => {
