@@ -159,6 +159,7 @@ test('#1428 real settings chips and compass retain one native Tab border',async(
   spaceOf(config,GROUND).settings={...spaceOf(config,GROUND).settings,north_deg:0};
   await wsCall({type:'houseplan/config/set',config,expected_rev:before.rev,
     ...coordinateWriteFields(before),
+    ...(before.plan_lighting_api===1?{plan_lighting_api:1}:{}),
     ...(before.opening_features_api===1?{opening_features_api:1}:{})});
   await page.setViewportSize({width:1800,height:1000});
   const host=await openPlan(page,{space:GROUND});
@@ -184,7 +185,9 @@ test('#1428 real settings chips and compass retain one native Tab border',async(
     await expect(host.locator(HP.mode('view'))).toBeVisible();
     await host.locator(hp('space-settings',{id:GROUND})).click();
     const space=host.locator(HP.dialog('space'));
-    await space.locator(hp('settings-section',{kind:'space',section:'sun'})).click();
+    const lightingSection=hp('settings-section',{kind:'space',section:'lighting'});
+    const legacySection=hp('settings-section',{kind:'space',section:'sun'});
+    await space.locator(`${lightingSection}, ${legacySection}`).click();
     const dial=space.locator('.hpf-north-dial');await expect(dial).toBeVisible();
     await tabTo(page,dial);await oneBorder(dial);
     await evidence(info,page,dark?'settings-focus-dark':'settings-focus-light');
