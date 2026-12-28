@@ -184,6 +184,13 @@ async function chooseDecor(page,host,id){
   await settle(host);
 }
 
+function detachWorkstation(host){
+  // #2021 moved the command to Properties when the wide inspector is open.
+  // The compact tray and older releases still expose the original action.
+  const inspector=host.locator(hp('properties-panel')).getByRole('button',{name:'Remove from desk',exact:true});
+  return inspector.or(host.locator(HP.action('desktop-mount')));
+}
+
 async function history(host,direction){
   const button=host.locator(direction==='undo'?HP.action('geometry-undo'):HP.action('geometry-redo')).first();
   await expect(button).toBeEnabled();await button.click();await settle(host);
@@ -252,7 +259,7 @@ for(const symbol of ['desk','desk_corner'])test(`native ${symbol} workstation is
   const before=await planConfig(),mounted=before.config,source=object(mounted,PC),writeCount=writes.length;
   expect(object(mounted,DESK)).toMatchObject({workstation:'mounted',workstation_tower_id:PC});
   expect(source.workstation).toBe('tower');
-  const detach=host.locator(HP.action('desktop-mount')).first();
+  const detach=detachWorkstation(host);
   await expect(detach).toBeVisible();
   await detach.click();
   const free=await waitForConfig(c=>!object(c,DESK)?.workstation&&!object(c,PC)?.workstation,
@@ -275,7 +282,8 @@ for(const symbol of ['desk','desk_corner'])test(`native ${symbol} workstation is
   expect((await planConfig()).config).toEqual(mounted);
   await evidence(info,page,evidencePrefix+'-after-reload');
   await enterEditor(host,'decor');await chooseDecor(page,host,DESK);
-  await host.locator(HP.action('desktop-mount')).first().click();
+  await expect(detach).toBeVisible();
+  await detach.click();
   await waitForConfig(c=>!object(c,DESK)?.workstation&&!object(c,PC)?.workstation,
     {message:'detach is persisted after reload'});
   await history(host,'undo');await waitForConfig(c=>isDeepStrictEqual(c,mounted),{message:'detach Undo restores the saved linked pair'});
