@@ -5,7 +5,7 @@ import {test,expect} from '@playwright/test';
 import {isDeepStrictEqual} from 'node:util';
 import {HA_URL} from '../scripts/users.mjs';
 import {compareTags} from '../scripts/tags.mjs';
-import {installedRecord,requireHooks} from './lib/contract.mjs';
+import {declaresValue,installedContract,installedRecord,requireHooks} from './lib/contract.mjs';
 import {card,evidence,expectPlanDrawn} from './lib/ha-page.mjs';
 import {coordinateWriteFields,importDocument,planConfig,planLayout,snapshotPlan,spaceOf,waitForConfig,wsCall} from './lib/ha-ws.mjs';
 import {HP,hp} from './lib/hooks.mjs';
@@ -185,10 +185,9 @@ async function chooseDecor(page,host,id){
 }
 
 function detachWorkstation(host){
-  // #2021 moved the command to Properties when the wide inspector is open.
-  // The compact tray and older releases still expose the original action.
-  const inspector=host.locator(hp('properties-panel')).getByRole('button',{name:'Remove from desk',exact:true});
-  return inspector.or(host.locator(HP.action('desktop-mount')));
+  // The retired hook may disappear from the contract mirror, but published
+  // versions still expose its accessible name in the tray or Properties.
+  return host.getByRole('button',{name:'Remove from desk',exact:true});
 }
 
 async function history(host,direction){
@@ -247,7 +246,7 @@ for(const surface of ['panel','card'])test(`native 2.5D ${surface} uses all came
   }finally{if(dashboard)await wsCall({type:'lovelace/dashboards/delete',dashboard_id:dashboard.id});}
 });
 
-for(const symbol of ['desk','desk_corner'])test(`native ${symbol} workstation is one saved/undoable operation and survives real HA reload`,async({page},info)=>{
+for(const symbol of ['desk','desk_corner'])test(`native ${symbol} workstation preserves the saved pair across real HA reload`,async({page},info)=>{
   const evidencePrefix=symbol.replaceAll('_','-');
   test.setTimeout(180000);await page.setViewportSize({width:1480,height:1080});await installFurniture(symbol,true);
   const errors=[];page.on('pageerror',error=>errors.push(error.message));
@@ -260,6 +259,31 @@ for(const symbol of ['desk','desk_corner'])test(`native ${symbol} workstation is
   expect(object(mounted,DESK)).toMatchObject({workstation:'mounted',workstation_tower_id:PC});
   expect(source.workstation).toBe('tower');
   const detach=detachWorkstation(host);
+  // Gate on the installed contract, not the package version: dev retains the
+  // previous beta's version until the next release preparation.
+  const contract=installedContract();
+  if (contract && !declaresValue(contract,'action@data-action','desktop-mount')) {
+    const noComputerLinkCommand=async()=> {
+      await expect(detach).toHaveCount(0);
+      await expect(host.getByRole('button',{name:'Place on desk',exact:true})).toHaveCount(0);
+    };
+    await noComputerLinkCommand();
+    await page.setViewportSize({width:840,height:1080});
+    await settle(host);
+    await noComputerLinkCommand();
+    await page.setViewportSize({width:1480,height:1080});
+    await settle(host);
+    await leaveEditor(host);await page.reload();host=await openPlan(page,{space:FLOOR});
+    await expectVolume(host,[DESK,PC]);
+    expect((await planConfig()).config).toEqual(mounted);
+    expect(writes.slice(writeCount).filter(write=>write.type==='houseplan/config/set')).toEqual([]);
+    await evidence(info,page,evidencePrefix+'-after-reload');
+    await enterEditor(host,'decor');await chooseDecor(page,host,DESK);
+    await noComputerLinkCommand();
+    expect((await planConfig()).config).toEqual(mounted);
+    expect(errors).toEqual([]);
+    return;
+  }
   await expect(detach).toBeVisible();
   await detach.click();
   const free=await waitForConfig(c=>!object(c,DESK)?.workstation&&!object(c,PC)?.workstation,
