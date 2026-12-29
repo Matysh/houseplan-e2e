@@ -212,8 +212,10 @@ const sample = async (host, preview, expectedNative = null) => host.evaluate(asy
   if(expectedNative){
     await img.decode();
     const blob=await (await fetch(img.src)).blob();
-    const header=new TextDecoder().decode(await blob.slice(0,12).arrayBuffer());
-    if(!header.startsWith('RIFF')||header.slice(8)!=='WEBP')throw Error('3D preview is not WebP');
+    const header = new Uint8Array(await blob.slice(0, 12).arrayBuffer());
+    // RIFF bytes 4–7 contain a binary length, so character positions can differ from byte offsets.
+    const fourCC = offset => String.fromCharCode(...header.subarray(offset, offset + 4));
+    if (fourCC(0) !== 'RIFF' || fourCC(8) !== 'WEBP') throw Error('3D preview is not WebP');
     const style=c._startupStyle.value, v=style.view;
     return {zoom:style.zoom,viewBox:[v.x,v.y,v.w,v.h],
       native:raster(img,stage,expectedNative.regions,expectedNative.dimensions)};
