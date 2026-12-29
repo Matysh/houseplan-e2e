@@ -22,11 +22,11 @@ export async function painted(host) {
     const wanted = (input?.modelShapes ?? []).map((shape) => shape.asset_id);
     return !!r?.viewport?.painted?.complete && wanted.every((id) => input.modelAssets?.has(id)) && !r.world.furnitureLoading;
   }), { message: '3D is painted with every model', timeout: 30_000 }).toBe(true);
-  // the camera flight and the light come to rest
+  // the camera flight and the light come to rest; on the way back from an editor the picture may be replaced once more
   let last;
   await expect.poll(async () => {
-    const now = await host.evaluate((card) => JSON.stringify(card._plan3dHost.viewport.painted.camera.matrixWorld.elements));
-    const rests = now === last;
+    const now = await host.evaluate((card) => JSON.stringify(card._plan3dHost?.viewport?.painted?.camera.matrixWorld.elements ?? null));
+    const rests = now !== 'null' && now === last;
     last = now;
     return rests;
   }, { message: 'the camera rests', intervals: [250, 250, 250] }).toBe(true);

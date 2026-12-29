@@ -65,6 +65,12 @@ export const FITTED = [
   ['Киоск на повёрнутом экране', known(1949, 'kiosk · a turned screen', 'v2.2.0-beta.6')],
   ['3D после перезагрузки', '3d · reload'],
   ['2D после открытия сразу в 3D', known(1956, '3d · opened in 3d, then flat', 'v2.2.0-beta.7')],
+  ['Новый этаж после приближения', known(2000, 'fitted · a created floor after a closer look', 'v2.2.1-beta.1')],
+  ['Новый этаж, созданный из 3D', known(2081, '3d · a floor created from 3d')],
+  ['Новый этаж, созданный из «Покраски»', known(2080, '3d · a floor created from paint')],
+  ['Окно меняется при включении 3D', known(2001, '3d · the window changes on the way to 3d', 'v2.2.1-beta.1')],
+  ['Окно меняется при входе в редактор, карточка дашборда', known(2082, 'fitted · a card, and the window changes on the way to an editor')],
+  ['Из 3D в каждый редактор и обратно', known(2008, '3d · to every editor and back, whole', 'v2.2.1-beta.2')],
   ['Копия пространства без комнат', gap('рамка не учитывает стены нулевой толщины, houseplan-card#1951')],
   ['Сводка и боковая панель', gap('сводка на этой квартире пуста; её камеру проверяют smoke_summary_camera* в houseplan-card')],
 ];
@@ -74,5 +80,9 @@ export const AFTER = [
   ['То же в 3D', '3d · a click after moving'],
   ['Свободный вид 3D сохраняется после перехода в 2D', '3d · to the flat plan and back'],
   ['И после работы в редакторе', '3d · to an editor and back'],
+  ['Масштаб и место карточки дашборда после холодного запуска', known(2035, 'fitted · a card of a dashboard after a cold start', 'v2.3.0-beta.2')],
+  ['Вид 2D после «Покраски», в просмотре и в другом редакторе', known(2078, '3d · paint gives the flat plan back')],
+  ['Масштаб и место при переходе из редактора в «Покраску»', known(2079, '3d · from an editor to paint')],
+  ['Сдвиг, отпущенный за пределами карточки, заканчивается', known(2083, 'view · a pan let go outside the card')],
 ];
 export const titlesOf = (cell) => (typeof cell === 'string' ? [cell] : Array.isArray(cell) ? cell.flatMap(titlesOf) : cell.title ? [cell.title] : []);

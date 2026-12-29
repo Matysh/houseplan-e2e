@@ -2,7 +2,9 @@
 // buttons, a free one by hand, and the ways between them, the flat plan and
 // the editors. Places on the screen come from the painted camera.
 import { expect, test } from '../lib/actions.mjs';
+import { centre, FLAT, installTwoFloors, kept, SMALLER, Walk, WIDE } from '../lib/camera-sweep.mjs';
 import { Camera, known, stageBox } from '../lib/camera.mjs';
+import { declares, installedContract } from '../lib/contract.mjs';
 import { card, expectPlanDrawn } from '../lib/ha-page.mjs';
 import { headerActionTarget } from '../lib/header-actions.mjs';
 import { HP, hp } from '../lib/hooks.mjs';
@@ -178,4 +180,97 @@ test('camera 3d · kiosk', async ({ plan }) => {
   const box = await stageBox(plan.host);
   await plan.page.mouse.dblclick(box.x + 40, box.y + box.height - 40);
   await camera.same(start, 'a double click returns the view of the screen');
+});
+
+// --- one thing after another: combinations of the sweep (CAMERA-SWEEP.md) that have failed once ---
+
+async function walk(plan, volume) {
+  await plan.page.setViewportSize(WIDE);
+  await installTwoFloors({ volume });
+  await plan.page.goto('/houseplan');
+  const steps = new Walk(plan.page);
+  await steps.rest({ space: FLAT, mode: 'view', volume });
+  return steps;
+}
+test('camera 3d · the window changes on the way to 3d', async ({ plan }) => {
+  const steps = await walk(plan, false);
+  await steps.press(hp('view-3d'));
+  await plan.page.waitForTimeout(60);
+  await plan.page.setViewportSize(SMALLER);
+  await steps.rest({ volume: true });
+  await known({ issue: 'houseplan-card#2001', until: 'v2.2.1-beta.1', sometimes: true }, async () => { expect(await steps.whole(), 'the whole flat in the new window').toEqual([]); });
+});
+test('camera 3d · to every editor and back, whole', async ({ plan }) => {
+  const steps = await walk(plan, false);
+  await steps.press(hp('view-3d'));
+  await steps.rest({ volume: true });
+  await known({ issue: 'houseplan-card#2008', until: 'v2.2.1-beta.2' }, async () => {
+    for (const editor of ['plan', 'decor', 'devices']) {
+      await steps.tab(editor);
+      await steps.rest({ mode: editor });
+      expect(await steps.whole({ pressFit: false }), `the whole flat in the ${editor} editor`).toEqual([]);
+      await steps.leave();
+      await steps.rest({ mode: 'view', volume: true });
+      expect(await steps.whole({ pressFit: false }), `and after the ${editor} editor`).toEqual([]);
+    }
+    await steps.tab('decor');
+    await steps.rest({ mode: 'decor' });
+    expect(await steps.whole(), 'and «Fit all» changes nothing').toEqual([]);
+  });
+});
+test('camera 3d · a floor created from 3d', async ({ plan }) => {
+  const steps = await walk(plan, true);
+  await steps.create('New floor');
+  await steps.rest({ mode: 'plan', volume: false });
+  await known({ issue: 'houseplan-card#2081' }, async () => { expect(await steps.whole(), 'the new floor stands in the middle').toEqual([]); });
+});
+
+const paints = () => { const contract = installedContract(); return !contract || declares(contract, 'paint-panel'); };
+test('camera 3d · paint gives the flat plan back', async ({ plan }) => {
+  test.skip(!paints(), 'Paint came with v2.3.0-beta.1');
+  const steps = await walk(plan, false), before = await steps.look();
+  await steps.tab('paint');
+  await steps.rest({ mode: 'paint', volume: true });
+  await steps.tab('decor');
+  const editor = await steps.rest({ mode: 'decor' });
+  // the panel of the editor may take its room: then the whole plan fits what is left
+  const faults = kept(before, editor).off < 4 ? [] : await steps.whole();
+  await steps.leave();
+  await steps.rest({ mode: 'view', volume: false });
+  await steps.fit();
+  const start = await steps.look();
+  await steps.tab('paint');
+  await steps.rest({ mode: 'paint', volume: true });
+  await steps.leave();
+  const back = await steps.rest({ mode: 'view', volume: false });
+  await known({ issue: 'houseplan-card#2078' }, async () => {
+    expect(kept(start, back).off, 'the flat plan is where it was').toBeLessThan(4);
+    expect(faults, 'and so it is in another editor').toEqual([]);
+  });
+});
+test('camera 3d · from an editor to paint', async ({ plan }) => {
+  test.skip(!paints(), 'Paint came with v2.3.0-beta.1');
+  const steps = await walk(plan, false);
+  await steps.tab('decor');
+  await steps.rest({ mode: 'decor' });
+  await steps.change('decor');
+  const before = centre(await steps.rest({ mode: 'decor' }));
+  await steps.tab('paint');
+  const now = centre(await steps.rest({ mode: 'paint', volume: true }));
+  await known({ issue: 'houseplan-card#2079' }, async () => {
+    expect(Math.hypot(before.at[0] - now.at[0], before.at[1] - now.at[1]), 'the same place in the middle, cm').toBeLessThan(10);
+    expect(Math.abs(now.scale / before.scale - 1), 'the same scale').toBeLessThan(0.1);
+  });
+});
+test('camera 3d · a floor created from paint', async ({ plan }) => {
+  test.skip(!paints(), 'Paint came with v2.3.0-beta.1');
+  const steps = await walk(plan, false);
+  await steps.tab('paint');
+  await steps.rest({ mode: 'paint', volume: true });
+  await steps.create('New floor');
+  await known({ issue: 'houseplan-card#2080' }, async () => {
+    await expect(steps.host.locator('[data-hp="paint-panel"]'), 'one editor is open').toHaveCount(0);
+    await steps.rest({ mode: 'plan', volume: false });
+    expect(await steps.whole(), 'the new floor is whole').toEqual([]);
+  });
 });

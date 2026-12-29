@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { ACTIONS, ACTIONS_3D, OBJECTS, OBJECTS_3D, OTHER_TOOLS, testOf, VIEW_3D } from '../tests/actions/matrix.mjs';
 import { AFTER, FITTED, GESTURES, PLACES, STATES, titlesOf, TOOLS } from '../tests/actions/camera-matrix.mjs';
 import { PHONE, phoneTitles } from '../tests/actions/phone-matrix.mjs';
-import { cameraReadme, cameraWritten, phoneReadme, phoneWritten, readme, written } from '../scripts/actions-table.mjs';
+import { cameraReadme, cameraWritten, phoneReadme, phoneWritten, readme, sweepReadme, sweepWritten, written } from '../scripts/actions-table.mjs';
 import { difference } from '../tests/lib/actions-difference.mjs';
 import { flatDocuments } from '../tests/lib/actions-flat.mjs';
 
@@ -60,6 +60,7 @@ test('README.md, CAMERA.md and PHONE.md are made from the tables', () => {
   assert.equal(written(), readme(), 'run npm run actions:table');
   assert.equal(cameraWritten(), cameraReadme(), 'run npm run actions:table');
   assert.equal(phoneWritten(), phoneReadme(), 'run npm run actions:table');
+  assert.equal(sweepWritten(), sweepReadme(), 'run npm run actions:table');
 });
 
 test('the camera table names every camera test, every tool, and a reason for what is not checked', () => {

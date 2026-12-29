@@ -4,6 +4,7 @@ import { FLAT, BACKDROP } from '../lib/actions-flat.mjs';
 import { expect, test } from '../lib/actions.mjs';
 import { Camera, known } from '../lib/camera.mjs';
 import { card, expectPlanDrawn } from '../lib/ha-page.mjs';
+import { apart, installTwoFloors, kept, SMALLER, Walk, WIDE } from '../lib/camera-sweep.mjs';
 import { planConfig, coordinateWriteFields, wsCall } from '../lib/ha-ws.mjs';
 import { HP, hp } from '../lib/hooks.mjs';
 import { enterEditor, leaveEditor, selectSpace, settle } from '../lib/plan.mjs';
@@ -165,6 +166,64 @@ test('camera fitted · dashboards', async ({ plan }) => {
   }
   await camera.wheel(2);
   await camera.pan({ dx: 40, dy: 30 });
+});
+
+// --- one thing after another: combinations of the sweep (CAMERA-SWEEP.md) that have failed once ---
+
+/** Two floors on the page at `path`, in a window of the sweep. */
+async function walk(plan, path = '/houseplan', options) {
+  await plan.page.setViewportSize(WIDE);
+  await installTwoFloors(options);
+  await plan.page.goto(path);
+  const steps = new Walk(plan.page);
+  await steps.rest({ space: FLAT, mode: 'view' });
+  return steps;
+}
+test('camera fitted · a created floor after a closer look', async ({ plan }) => {
+  const steps = await walk(plan);
+  await steps.change('flat');
+  await steps.create('New floor');
+  await known({ issue: 'houseplan-card#2000', until: 'v2.2.1-beta.1', sometimes: true }, async () => {
+    await steps.rest({ mode: 'plan' });
+    expect(await steps.whole(), 'the new floor has a view of its own').toEqual([]);
+  });
+});
+test('camera fitted · a card of a dashboard after a cold start', async ({ plan, browser }, info) => {
+  const steps = await walk(plan, '/house-plan/plan');
+  await steps.change('card');
+  const before = await steps.rest();
+  // the same browser started again: what it keeps of a site is there, the session is not
+  const again = await browser.newContext({ ...info.project.use, storageState: await plan.page.context().storageState(), viewport: WIDE });
+  try {
+    const page = await again.newPage();
+    await page.goto('/house-plan/plan');
+    const now = await new Walk(page).rest({ space: FLAT, mode: 'view' });
+    await known({ issue: 'houseplan-card#2035', until: 'v2.3.0-beta.2' }, async () => { expect(kept(before, now).off, 'the scale and the place are as they were left').toBeLessThan(4); });
+  } finally { await again.close(); }
+});
+
+test('camera fitted · a card, and the window changes on the way to an editor', async ({ plan }) => {
+  const steps = await walk(plan, '/house-plan/plan');
+  await steps.tab('plan');
+  await plan.page.waitForTimeout(60);
+  await plan.page.setViewportSize(SMALLER);
+  await steps.rest({ mode: 'plan' });
+  await steps.leave();
+  await steps.rest({ mode: 'view' });
+  await known({ issue: 'houseplan-card#2082', sometimes: true }, async () => { expect(await steps.whole(), 'the whole flat after the editor').toEqual([]); });
+});
+test('camera view · a pan let go outside the card', async ({ plan }) => {
+  const steps = await walk(plan), { mouse } = plan.page;
+  await steps.wheel(3);
+  const box = (await steps.rest()).box;
+  await mouse.move(box.x + 90, box.y + box.height * 0.6);
+  await mouse.down();
+  await mouse.move(box.x - 60, box.y + box.height * 0.6, { steps: 8 });
+  await mouse.up();
+  const before = await steps.rest();
+  await mouse.move(box.x + box.width / 2, box.y + box.height / 2, { steps: 8 });
+  const now = await steps.rest();
+  await known({ issue: 'houseplan-card#2083' }, async () => { expect(apart(before, now), 'the plan does not follow a free pointer').toBeLessThan(2); });
 });
 
 // --- kiosk: the plan on the wall has no buttons to bring it back ---

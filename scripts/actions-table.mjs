@@ -4,6 +4,7 @@ import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ACTIONS, ACTIONS_3D, OBJECTS, OBJECTS_3D, VIEW_3D } from '../tests/actions/matrix.mjs';
 import { PHONE, PHONE_GAPS } from '../tests/actions/phone-matrix.mjs';
+import { BEFORE, combination, ENDS, FROM, TO } from '../tests/actions/camera-sweep.mjs';
 import { AFTER, FITTED, GESTURES, PLACES, STATES, TOOLS } from '../tests/actions/camera-matrix.mjs';
 
 const FILE = resolve(dirname(fileURLToPath(import.meta.url)), '..', 'tests/actions/README.md');
@@ -87,6 +88,7 @@ export function cameraReadme() {
 Как смотрят на план в просмотре, 3D и редакторах
 ([houseplan-card#1953](https://github.com/Matysh/houseplan-card/issues/1953)). Файл собран из \`camera-matrix.mjs\`
 командой \`npm run actions:table\` — править таблицу нужно там. Квартира та же, что в [README](README.md).
+Сочетания переходов с ожидаемым положением плана — в [CAMERA-SWEEP.md](CAMERA-SWEEP.md).
 
 После каждого жеста сверяется картинка: точка под курсором осталась под ним, при сдвиге план прошёл
 ровно столько же, сколько рука, значок лампы стоит на своём месте плана. План в данных не меняется.
@@ -123,6 +125,52 @@ ${notes.map((text, i) => `${i + 1}. ${text}`).join('\n')}
 }
 export const cameraWritten = () => readFileSync(CAMERA, 'utf8');
 
+const SWEEP = resolve(dirname(FILE), 'CAMERA-SWEEP.md');
+/** The tables of the sweep (houseplan-card#2052): what must be seen, or with `mark` what came out of a run. */
+export function sweepTables(mark = (row) => ENDS[row.end].sign) {
+  const reasons = [];
+  const why = (text) => { if (!reasons.includes(text)) reasons.push(text); return `— ${reasons.indexOf(text) + 1}`; };
+  const tables = Object.entries(FROM).map(([from, name]) => {
+    const rows = Object.entries(TO).map(([to, label]) => ({ label, cells: Object.keys(BEFORE).map((before) => ({ from, to, before, ...combination(from, to, before) })) }));
+    // a way that does not exist from here is one line under the table instead of a row of dashes
+    const [here, never] = [rows.filter((row) => row.cells.some((cell) => cell.end)), rows.filter((row) => row.cells.every((cell) => cell.out))];
+    return [`## ${name}`, '', `| Куда | ${Object.values(BEFORE).join(' | ')} |`, `|---|${Object.keys(BEFORE).map(() => '---').join('|')}|`,
+      ...here.map((row) => `| ${row.label} | ${row.cells.map((cell) => (cell.end ? mark(cell) : why(cell.out))).join(' | ')} |`), '',
+      `Вычеркнуто целиком: ${never.map((row) => `${row.label} ${why(row.cells[0].out).slice(2)}`).join('; ')}.`].join('\n');
+  }).join('\n\n');
+  return `${tables}\n\n## Почему вычеркнуто\n\n${reasons.map((text, i) => `${i + 1}. ${text[0].toUpperCase()}${text.slice(1)}.`).join('\n')}`;
+}
+/** CAMERA-SWEEP.md from camera-sweep.mjs. */
+export function sweepReadme() {
+  return `# Положение плана после сочетаний переходов
+
+Разовый перебор «откуда × куда × что было перед этим»
+([houseplan-card#2052](https://github.com/Matysh/houseplan-card/issues/2052)). Файл собран из \`camera-sweep.mjs\`
+командой \`npm run actions:table\` — править перечень нужно там. В постоянный набор перебор не входит: сочетания,
+которые нашли ошибку, стали строками [CAMERA.md](CAMERA.md). Результат прогона по каждому сочетанию записан в задаче.
+
+В ячейке — что человек должен увидеть. Правила взяты из \`docs/CANVAS.md\` и \`docs/ISOMETRIC.md\` в houseplan-card,
+для «Покраски» — из houseplan-card#1779.
+
+${Object.values(ENDS).map(({ sign, text }) => `- **${sign}** — ${text}.`).join('\n')}
+- **—** — сочетания нет, номер ведёт к причине.
+
+${sweepTables()}
+
+## Запуск
+
+Нужен тот же пустой стенд, что для [таблицы действий](README.md).
+
+\`\`\`
+npx playwright test --config=playwright.sweep.config.mjs                 # весь перебор, больше двух часов на одном стенде
+npx playwright test --config=playwright.sweep.config.mjs -g "paint > leave"
+\`\`\`
+
+Неверное положение прогон не останавливает: итог каждого сочетания и кадры до и после лежат в \`SWEEP_OUT\` (\`sweep-out\`).
+`;
+}
+export const sweepWritten = () => readFileSync(SWEEP, 'utf8');
+
 const PHONES = resolve(dirname(FILE), 'PHONE.md');
 /** PHONE.md from phone-matrix.mjs (houseplan-card#1954). */
 export function phoneReadme() {
@@ -155,6 +203,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
   writeFileSync(FILE, readme());
   writeFileSync(CAMERA, cameraReadme());
   writeFileSync(PHONES, phoneReadme());
-  console.log('tests/actions/README.md, CAMERA.md, PHONE.md');
+  writeFileSync(SWEEP, sweepReadme());
+  console.log('tests/actions/README.md, CAMERA.md, CAMERA-SWEEP.md, PHONE.md');
 }
 export const written = () => readFileSync(FILE, 'utf8');
