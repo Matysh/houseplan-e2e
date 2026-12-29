@@ -4,7 +4,7 @@ import { FLAT, BACKDROP } from '../lib/actions-flat.mjs';
 import { expect, test } from '../lib/actions.mjs';
 import { Camera, known } from '../lib/camera.mjs';
 import { card, expectPlanDrawn } from '../lib/ha-page.mjs';
-import { installTwoFloors, kept, Walk, WIDE } from '../lib/camera-sweep.mjs';
+import { apart, installTwoFloors, kept, SMALLER, Walk, WIDE } from '../lib/camera-sweep.mjs';
 import { planConfig, coordinateWriteFields, wsCall } from '../lib/ha-ws.mjs';
 import { HP, hp } from '../lib/hooks.mjs';
 import { enterEditor, leaveEditor, selectSpace, settle } from '../lib/plan.mjs';
@@ -200,6 +200,30 @@ test('camera fitted · a card of a dashboard after a cold start', async ({ plan,
     const now = await new Walk(page).rest({ space: FLAT, mode: 'view' });
     await known({ issue: 'houseplan-card#2035', until: 'v2.3.0-beta.2' }, async () => { expect(kept(before, now).off, 'the scale and the place are as they were left').toBeLessThan(4); });
   } finally { await again.close(); }
+});
+
+test('camera fitted · a card, and the window changes on the way to an editor', async ({ plan }) => {
+  const steps = await walk(plan, '/house-plan/plan');
+  await steps.tab('plan');
+  await plan.page.waitForTimeout(60);
+  await plan.page.setViewportSize(SMALLER);
+  await steps.rest({ mode: 'plan' });
+  await steps.leave();
+  await steps.rest({ mode: 'view' });
+  await known({ issue: 'houseplan-card#2082', sometimes: true }, async () => { expect(await steps.whole(), 'the whole flat after the editor').toEqual([]); });
+});
+test('camera view · a pan let go outside the card', async ({ plan }) => {
+  const steps = await walk(plan), { mouse } = plan.page;
+  await steps.wheel(3);
+  const box = (await steps.rest()).box;
+  await mouse.move(box.x + 90, box.y + box.height * 0.6);
+  await mouse.down();
+  await mouse.move(box.x - 60, box.y + box.height * 0.6, { steps: 8 });
+  await mouse.up();
+  const before = await steps.rest();
+  await mouse.move(box.x + box.width / 2, box.y + box.height / 2, { steps: 8 });
+  const now = await steps.rest();
+  await known({ issue: 'houseplan-card#2083' }, async () => { expect(apart(before, now), 'the plan does not follow a free pointer').toBeLessThan(2); });
 });
 
 // --- kiosk: the plan on the wall has no buttons to bring it back ---

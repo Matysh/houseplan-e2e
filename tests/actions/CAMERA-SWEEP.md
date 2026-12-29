@@ -174,7 +174,7 @@
 Нужен тот же пустой стенд, что для [таблицы действий](README.md).
 
 ```
-npx playwright test --config=playwright.sweep.config.mjs                 # весь перебор, около двух часов на одном стенде
+npx playwright test --config=playwright.sweep.config.mjs                 # весь перебор, больше двух часов на одном стенде
 npx playwright test --config=playwright.sweep.config.mjs -g "paint > leave"
 ```
 

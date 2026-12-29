@@ -66,15 +66,25 @@
 - Киоск на повёрнутом экране: ✅ 69
 - 3D после перезагрузки: ✅ 70
 - 2D после открытия сразу в 3D: ✅ 71
-- Копия пространства без комнат: ⚠️ 72
-- Сводка и боковая панель: ⚠️ 73
+- Новый этаж после приближения: ✅ 72
+- Новый этаж, созданный из 3D: 🐞 [#2081](https://github.com/Matysh/houseplan-card/issues/2081)
+- Новый этаж, созданный из «Отделки»: 🐞 [#2080](https://github.com/Matysh/houseplan-card/issues/2080)
+- Окно меняется при включении 3D: ✅ 73
+- Окно меняется при входе в редактор, карточка дашборда: 🐞 [#2082](https://github.com/Matysh/houseplan-card/issues/2082)
+- Из 3D в каждый редактор и обратно: ✅ 74
+- Копия пространства без комнат: ⚠️ 75
+- Сводка и боковая панель: ⚠️ 76
 
 ## После камеры
 
-- Нажатие попадает в видимый объект на повёрнутом и сдвинутом плане: ✅ 74
-- То же в 3D: ✅ 75
+- Нажатие попадает в видимый объект на повёрнутом и сдвинутом плане: ✅ 77
+- То же в 3D: ✅ 78
 - Свободный вид 3D сохраняется после перехода в 2D: ✅ 23
-- И после работы в редакторе: ✅ 76
+- И после работы в редакторе: ✅ 79
+- Масштаб и место карточки дашборда после холодного запуска: ✅ 80
+- Вид 2D после «Отделки», в просмотре и в другом редакторе: 🐞 [#2078](https://github.com/Matysh/houseplan-card/issues/2078)
+- Масштаб и место при переходе из редактора в «Отделку»: 🐞 [#2079](https://github.com/Matysh/houseplan-card/issues/2079)
+- Сдвиг, отпущенный за пределами карточки, заканчивается: 🐞 [#2083](https://github.com/Matysh/houseplan-card/issues/2083)
 
 ## Примечания
 
@@ -149,8 +159,12 @@
 69. `camera kiosk · a turned screen`. До v2.2.0-beta.6 включительно ловит [#1949](https://github.com/Matysh/houseplan-card/issues/1949)
 70. `camera 3d · reload`
 71. `camera 3d · opened in 3d, then flat`. До v2.2.0-beta.7 включительно ловит [#1956](https://github.com/Matysh/houseplan-card/issues/1956)
-72. Не проверяется: рамка не учитывает стены нулевой толщины, houseplan-card#1951.
-73. Не проверяется: сводка на этой квартире пуста; её камеру проверяют smoke_summary_camera* в houseplan-card.
-74. `camera view · a click after moving`
-75. `camera 3d · a click after moving`
-76. `camera 3d · to an editor and back`
+72. `camera fitted · a created floor after a closer look`. До v2.2.1-beta.1 включительно ловит [#2000](https://github.com/Matysh/houseplan-card/issues/2000)
+73. `camera 3d · the window changes on the way to 3d`. До v2.2.1-beta.1 включительно ловит [#2001](https://github.com/Matysh/houseplan-card/issues/2001)
+74. `camera 3d · to every editor and back, whole`. До v2.2.1-beta.2 включительно ловит [#2008](https://github.com/Matysh/houseplan-card/issues/2008)
+75. Не проверяется: рамка не учитывает стены нулевой толщины, houseplan-card#1951.
+76. Не проверяется: сводка на этой квартире пуста; её камеру проверяют smoke_summary_camera* в houseplan-card.
+77. `camera view · a click after moving`
+78. `camera 3d · a click after moving`
+79. `camera 3d · to an editor and back`
+80. `camera fitted · a card of a dashboard after a cold start`. До v2.3.0-beta.2 включительно ловит [#2035](https://github.com/Matysh/houseplan-card/issues/2035)
