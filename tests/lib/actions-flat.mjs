@@ -81,6 +81,14 @@ const SETTINGS = {
   temp_min: 20, temp_max: 25, card_name_scale: 1, card_label_scale: 1,
   label_temp: false, label_hum: false, label_co2: false, label_lqi: false, label_light: false,
 };
+const SPACE_LIGHTING = {
+  plan_lighting_version: 1, sun_rays: false, sun_ray_origin: 'inner', moon: true,
+  time_lighting_3d: true, constant_light_3d: 'day', glow_radius_cm: 300,
+  fill_colors: {
+    glow_light: { c: '#ffd9a0', a: 0.85 }, light_on: { c: '#ffd45c', a: 0.18 },
+    light_off: { c: '#9aa0a6', a: 0.14 }, light_none: { c: '#6b7480', a: 0 },
+  },
+};
 const byId = (list) => list.sort((a, b) => (a.id < b.id ? -1 : 1));
 
 const flat = ({ image, model }) => ({
@@ -156,15 +164,18 @@ async function uploaded() {
 }
 
 /** The documents of the flat, as the integration should store them. */
-export function flatDocuments(config, { image, model, plan }, volume = false) {
+export function flatDocuments(config, { image, model, plan }, volume = false, lightingApi = false) {
+  const lighting = lightingApi ? SPACE_LIGHTING : {};
+  const legacy = lightingApi ? {} : { bg_mode: 'daynight', sun_ray_origin: 'inner', moon: true };
+  const room = flat({ image, model });
   return {
     config: {
       ...config,
       model_version: 11, // the model this fixture is written in (wall_segments, plan_graph)
-      settings: { ...config.settings, bg_mode: 'daynight', sun_ray_origin: 'inner', moon: true, filter_seeded: true, volumetric_view: volume },
-      spaces: [flat({ image, model }), { id: BACKDROP, title: 'Backdrop', coordinate_version: 1, cell_cm: 1, plan_url: plan, plan_aspect: 1.5, view_box: [0, 0, 1, 1], rooms: [], wall_segments: [], walls: [], partitions: [],
+      settings: { ...config.settings, ...legacy, filter_seeded: true, volumetric_view: volume },
+      spaces: [{ ...room, settings: { ...room.settings, ...lighting } }, { id: BACKDROP, title: 'Backdrop', coordinate_version: 1, cell_cm: 1, plan_url: plan, plan_aspect: 1.5, view_box: [0, 0, 1, 1], rooms: [], wall_segments: [], walls: [], partitions: [],
         plan_graph: { version: 1, nodes: [], edges: [], rooms: [], dependencies: [] },
-        zero_wall_style: 'dashed', settings: SETTINGS }],
+        zero_wall_style: 'dashed', settings: { ...SETTINGS, ...lighting } }],
       markers: [{ id: 'lamp', binding: 'virtual', name: 'Lamp', icon: 'mdi:lamp', space: FLAT, room_id: 'living' },
         { id: 'strip-light', binding: 'virtual', name: 'Strip light', icon: 'mdi:led-strip-variant', is_light: true, space: FLAT, room_id: 'living' }],
     },
@@ -175,8 +186,8 @@ export function flatDocuments(config, { image, model, plan }, volume = false) {
 /** Put the prepared flat into Home Assistant, whatever the previous test left; `volume` opens View in 3D, `without` leaves some openings out,
  * `stairsTo` makes the spiral stairs lead to a space, `light` puts a light of Home Assistant into the bedroom. */
 export async function installFlat({ volume = false, without = [], stairsTo = null, light = null } = {}) {
-  const { config } = await planConfig();
-  const documents = flatDocuments(config, await uploaded(), volume);
+  const { config, plan_lighting_api: lightingApi } = await planConfig();
+  const documents = flatDocuments(config, await uploaded(), volume, lightingApi === 1);
   const [space] = documents.config.spaces;
   space.openings = space.openings.filter((o) => !without.includes(o.id));
   space.stairs.find((s) => s.id === 'spiral').target_space_id = stairsTo;
