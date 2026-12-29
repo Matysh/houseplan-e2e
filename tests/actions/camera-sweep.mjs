@@ -44,7 +44,9 @@ export function combination(from, to, before) {
   if (to === 'floor' || to === 'created') return { end: 'whole' }; // a floor opens with its own view, whatever the previous one had
   const moved = before === 'moved';
   if (from === 'free') {
-    if (enters === 'paint' || to === 'reread') return { end: before === 'unfinished' ? 'whole' : 'kept' };
+    if (enters === 'paint') return { end: 'kept' };
+    if (to === 'reread') return { end: before === 'unfinished' ? 'whole' : 'kept' };
+    if (to === 'projection' && before === 'unfinished') return { end: 'kept' }; // off and on again: the free camera is still there
     if (PAGES.includes(to)) return { end: 'whole' }; // the free camera of the panel lives in memory only
     return { end: before === 'unfinished' ? 'whole' : 'pose' };
   }

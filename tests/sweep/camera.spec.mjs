@@ -92,7 +92,7 @@ for (const row of COMBINATIONS.filter((c) => c.end).filter((_, i) => i % parts =
       const state = await walk.state();
       result.reached = `${state.mode} ${state.volume ? '3D' : '2D'} ${[FLAT, LOFT].includes(state.space) ? state.space : 'created'}`;
       await shot('2');
-      if (now.known && start.known) result.places = [centre(home), centre(start), now.space === FLAT ? centre(now) : null];
+      if (now.known && start.known) result.stages = [home.box, start.box, now.box].map((v) => `${Math.round(v.width)}×${Math.round(v.height)}`), result.places = [centre(home), centre(start), now.space === FLAT ? centre(now) : null];
 
       const fault = (text) => result.faults.push(text);
       const same = (a, b, what, pixels = 4) => { const k = kept(a, b); result[what] = k; if (k.off > pixels) fault(`${what}: off by ${k.off} px, scale ×${k.ratio}`); };
@@ -110,7 +110,7 @@ for (const row of COMBINATIONS.filter((c) => c.end).filter((_, i) => i % parts =
         if (faults.length && !outside.length) result.notes.push(`entered from the flat plan: ${faults.join('; ')}`); else faults.forEach(fault);
       }
       if (end === 'kept') {
-        if (now.volume === start.volume) same(start, now, 'kept');
+        if (now.volume === start.volume) same(now.volume ? resized(start, now.box) : start, now, 'kept', now.volume ? 25 : 4);
         else { // another projection: the way back tells whether the place was carried over
           const [a, b] = [centre(start), centre(now)]; result.across = [a, b];
           const cm = Math.round(Math.hypot(a.at[0] - b.at[0], a.at[1] - b.at[1]));

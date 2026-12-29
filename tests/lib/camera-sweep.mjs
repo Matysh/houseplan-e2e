@@ -49,7 +49,7 @@ export class Walk {
   state() {
     return this.host.evaluate((c) => {
       const root = c.shadowRoot, canvas = root.querySelector('canvas[data-hp-plan-3d]');
-      return { mode: c._paint ? 'paint' : root.querySelector('[data-hp-mode]')?.dataset.hpMode, space: c._space, volume: !!canvas,
+      return { mode: root.querySelector('[data-hp="paint-panel"]') ? 'paint' : root.querySelector('[data-hp-mode]')?.dataset.hpMode, space: c._space, volume: !!canvas,
         busy: !root.querySelector('[data-hp-state="ready"]') || !!c._modeTransitionBusy || !!c._cameraTransition?.active || !!c._floorPreparation?.pending || !!canvas && !canvas.hasAttribute('data-hp-plan-3d-ready') };
     });
   }
