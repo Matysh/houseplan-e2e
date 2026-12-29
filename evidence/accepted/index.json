@@ -2,11 +2,11 @@
   "schema": 1,
   "frames": {
     "actions/decor/backdrop-change.png": {
-      "sha256": "b85d203609ebb757c00451608d41ae298d8410830c5a65776fd2c7632f89fe28",
+      "sha256": "4f88b2ee2542c33fba9913f43ed43c4671a8f3d76d94fe118825ecb3355bdfff",
       "test": "backdrop · change",
-      "version": "v2.2.0-beta.6",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
-      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "version": "v2.3.0-beta.3",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/2047#issuecomment-8175008613 (Codex): Кнопки работы с фоновой картинкой убраны из старой панели вверху рабочего поля редактора подложки.",
+      "acceptedAt": "2026-12-29T06:08:06.311Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -41,11 +41,11 @@
       }
     },
     "actions/decor/backdrop-undo-and-redo.png": {
-      "sha256": "76ff7bcd7a261e6880fc11bb0b6384af4c5e2083db5b0a7c7a954b89064abb13",
+      "sha256": "022aa7f1b3bf7f7d7e01ca0806c8e900776fe046525bd8b787ad41dac4f3a561",
       "test": "backdrop · undo and redo",
-      "version": "v2.2.0-beta.6",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
-      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "version": "v2.3.0-beta.3",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/2047#issuecomment-8175008613 (Codex): Кнопки работы с фоновой картинкой убраны из старой панели вверху рабочего поля редактора подложки.",
+      "acceptedAt": "2026-12-29T06:08:06.311Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -379,11 +379,11 @@
       }
     },
     "actions/devices/strip-change.png": {
-      "sha256": "0fc11d893c7bfd58bb9d55734cd5124b32f1e2d1fe7c323846695f41ec5433c4",
+      "sha256": "96f07fb2009eff859de3b081ae352dea7aec4ae5c78621788a82d58e31931694",
       "test": "strip · change",
-      "version": "v2.2.0-beta.6",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
-      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "version": "v2.3.0-beta.3",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/2047#issuecomment-8175008613 (Codex): Кнопки работы с LED-лентой убраны из старой панели вверху рабочего поля редактора устройств.",
+      "acceptedAt": "2026-12-29T06:08:06.311Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -392,11 +392,11 @@
       }
     },
     "actions/devices/strip-create.png": {
-      "sha256": "3492779b65e570d0ec2eefcffe9d611a187aeb7a323aa378cb7405c6248c48d8",
+      "sha256": "c81409cb57ce8354f7dc4f80393652731aefb7b8238f50bac62799ec30156ca0",
       "test": "strip · create",
-      "version": "v2.2.0-beta.6",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
-      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "version": "v2.3.0-beta.3",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/2047#issuecomment-8175008613 (Codex): Кнопки работы с LED-лентой убраны из старой панели вверху рабочего поля редактора устройств.",
+      "acceptedAt": "2026-12-29T06:08:06.311Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -418,11 +418,11 @@
       }
     },
     "actions/devices/strip-move.png": {
-      "sha256": "36f9eedb7f00e531397bd02038189c6a1772f11cdc54f0a7236bd212c0347d86",
+      "sha256": "dcfd2d38c9085b2e594181527cb5adb1d2f20f7cb6a4539961dcd185c68019c8",
       "test": "strip · move",
-      "version": "v2.2.0-beta.6",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
-      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "version": "v2.3.0-beta.3",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/2047#issuecomment-8175008613 (Codex): Кнопки работы с LED-лентой убраны из старой панели вверху рабочего поля редактора устройств.",
+      "acceptedAt": "2026-12-29T06:08:06.311Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -431,11 +431,11 @@
       }
     },
     "actions/devices/strip-undo-and-redo.png": {
-      "sha256": "36f9eedb7f00e531397bd02038189c6a1772f11cdc54f0a7236bd212c0347d86",
+      "sha256": "dcfd2d38c9085b2e594181527cb5adb1d2f20f7cb6a4539961dcd185c68019c8",
       "test": "strip · undo and redo",
-      "version": "v2.2.0-beta.6",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
-      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "version": "v2.3.0-beta.3",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/2047#issuecomment-8175008613 (Codex): Кнопки работы с LED-лентой убраны из старой панели вверху рабочего поля редактора устройств.",
+      "acceptedAt": "2026-12-29T06:08:06.311Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -444,11 +444,11 @@
       }
     },
     "actions/openings/door-change.png": {
-      "sha256": "dd6bc94259a5eea1fcf1ce02c2b36a31a72b87ded0a7a84acbb93ec8d300c07e",
+      "sha256": "6e26332ac9647f4e66ec5ff2dc2cb4fa693f6cbb8a05f06450ebbb2902bcc0e8",
       "test": "door · change",
-      "version": "v2.2.0-beta.6",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
-      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "version": "v2.3.0-beta.3",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/2047#issuecomment-8175008613 (Codex): Для работы со стенами, проёмами и лестницами мебель и 3D-модель на плане приглушены до 50%.",
+      "acceptedAt": "2026-12-29T06:08:06.311Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -457,11 +457,11 @@
       }
     },
     "actions/openings/door-create.png": {
-      "sha256": "83e456304b1191bd0a1b7a2e50b7ae03a01a902445ee9b68867fafd9d0c4f2f1",
+      "sha256": "64b225334348c4b95394004bf65bfb5797310f81ed63ef7fd9433e01a4ad445d",
       "test": "door · create",
-      "version": "v2.2.0-beta.6",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
-      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "version": "v2.3.0-beta.3",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/2047#issuecomment-8175008613 (Codex): Для работы со стенами, проёмами и лестницами мебель и 3D-модель на плане приглушены до 50%.",
+      "acceptedAt": "2026-12-29T06:08:06.311Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -470,11 +470,11 @@
       }
     },
     "actions/openings/door-delete.png": {
-      "sha256": "d1c6a936667d6a53dab0016953087987e9c04c903c0fe17fe83dc09e6f3b3c3d",
+      "sha256": "8fe130147083d721e23f5e1b3a68c9b1630db8d55e904c8ecf58cd8e36e3c961",
       "test": "door · delete",
-      "version": "v2.2.0-beta.6",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
-      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "version": "v2.3.0-beta.3",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/2047#issuecomment-8175008613 (Codex): Для работы со стенами, проёмами и лестницами мебель и 3D-модель на плане приглушены до 50%.",
+      "acceptedAt": "2026-12-29T06:08:06.311Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -483,11 +483,11 @@
       }
     },
     "actions/openings/door-move.png": {
-      "sha256": "e0464bff8e3dc2be45928dcb4c1bdc3f4289db508b2efb3b45c9d33eca76e3e4",
+      "sha256": "5a06c2e297cc1b78c8c1ee3f077b7930531c1106a19434094de461f7247ef579",
       "test": "door · move",
-      "version": "v2.2.0-beta.6",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
-      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "version": "v2.3.0-beta.3",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/2047#issuecomment-8175008613 (Codex): Для работы со стенами, проёмами и лестницами мебель и 3D-модель на плане приглушены до 50%.",
+      "acceptedAt": "2026-12-29T06:08:06.311Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -496,11 +496,11 @@
       }
     },
     "actions/openings/door-undo-and-redo.png": {
-      "sha256": "e0464bff8e3dc2be45928dcb4c1bdc3f4289db508b2efb3b45c9d33eca76e3e4",
+      "sha256": "5a06c2e297cc1b78c8c1ee3f077b7930531c1106a19434094de461f7247ef579",
       "test": "door · undo and redo",
-      "version": "v2.2.0-beta.6",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
-      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "version": "v2.3.0-beta.3",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/2047#issuecomment-8175008613 (Codex): Для работы со стенами, проёмами и лестницами мебель и 3D-модель на плане приглушены до 50%.",
+      "acceptedAt": "2026-12-29T06:08:06.311Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -509,11 +509,11 @@
       }
     },
     "actions/openings/gate-change.png": {
-      "sha256": "3a48230cf2bc86ea1c9afefb1bc9a13d640a3a42d8340c47c8589b61cd1eddf1",
+      "sha256": "06153964a214779d13e4498e13c4075f1ae4a89594a04b812f6a299c5f5d802d",
       "test": "gate · change",
-      "version": "v2.2.0-beta.6",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
-      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "version": "v2.3.0-beta.3",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/2047#issuecomment-8175008613 (Codex): Для работы со стенами, проёмами и лестницами мебель и 3D-модель на плане приглушены до 50%.",
+      "acceptedAt": "2026-12-29T06:08:06.311Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -522,11 +522,11 @@
       }
     },
     "actions/openings/gate-create.png": {
-      "sha256": "398e00792da36fbc68469d31de166d78fb6cea12e71c5f579b10280293642ba7",
+      "sha256": "d9191a57ff98f73fc084375eebad0583406fb28e0ad92645f24599b90587c87d",
       "test": "gate · create",
-      "version": "v2.2.0-beta.6",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
-      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "version": "v2.3.0-beta.3",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/2047#issuecomment-8175008613 (Codex): Для работы со стенами, проёмами и лестницами мебель и 3D-модель на плане приглушены до 50%.",
+      "acceptedAt": "2026-12-29T06:08:06.311Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -535,11 +535,11 @@
       }
     },
     "actions/openings/gate-delete.png": {
-      "sha256": "a901d60cf1b61f034133fe2286316a0391d2042ee35bb6c5dfa98b71a1d876b1",
+      "sha256": "709618262075af19636ffe5535e3b2e7d4e20e41a6ee50cf03afd1649fb45072",
       "test": "gate · delete",
-      "version": "v2.2.0-beta.6",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
-      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "version": "v2.3.0-beta.3",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/2047#issuecomment-8175008613 (Codex): Для работы со стенами, проёмами и лестницами мебель и 3D-модель на плане приглушены до 50%.",
+      "acceptedAt": "2026-12-29T06:08:06.311Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -548,11 +548,11 @@
       }
     },
     "actions/openings/gate-move.png": {
-      "sha256": "ae1ca4cc658f849bbb8cb56403ef58fdca7745577b14c856e50f18f631d3d5c2",
+      "sha256": "baf3194f173a787823841ca374226f159bf4be977221abd501ecd8346cf4eb51",
       "test": "gate · move",
-      "version": "v2.2.0-beta.6",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
-      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "version": "v2.3.0-beta.3",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/2047#issuecomment-8175008613 (Codex): Для работы со стенами, проёмами и лестницами мебель и 3D-модель на плане приглушены до 50%.",
+      "acceptedAt": "2026-12-29T06:08:06.311Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -561,11 +561,11 @@
       }
     },
     "actions/openings/gate-undo-and-redo.png": {
-      "sha256": "ae1ca4cc658f849bbb8cb56403ef58fdca7745577b14c856e50f18f631d3d5c2",
+      "sha256": "baf3194f173a787823841ca374226f159bf4be977221abd501ecd8346cf4eb51",
       "test": "gate · undo and redo",
-      "version": "v2.2.0-beta.6",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
-      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "version": "v2.3.0-beta.3",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/2047#issuecomment-8175008613 (Codex): Для работы со стенами, проёмами и лестницами мебель и 3D-модель на плане приглушены до 50%.",
+      "acceptedAt": "2026-12-29T06:08:06.311Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -574,11 +574,11 @@
       }
     },
     "actions/openings/passage-change.png": {
-      "sha256": "2c9c27a32faa2963049e5bd3ef4452eed47472252b8ed8a5f81e168a96a110d6",
+      "sha256": "eb288af2c84d106b60faa06a8a87b0fc86451ab7dfba03a61d91d7493f2030d8",
       "test": "passage · change",
-      "version": "v2.2.0-beta.6",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
-      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "version": "v2.3.0-beta.3",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/2047#issuecomment-8175008613 (Codex): Для работы со стенами, проёмами и лестницами мебель и 3D-модель на плане приглушены до 50%.",
+      "acceptedAt": "2026-12-29T06:08:06.311Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -587,11 +587,11 @@
       }
     },
     "actions/openings/passage-create.png": {
-      "sha256": "c1bd110d82599b37a7be65ee725eb07e6145dad273d6273e05c12baa09c57d1d",
+      "sha256": "863ffbe2245e8bf1eab204571d4b3c7b8e3637b387cea35d56a919adb6962385",
       "test": "passage · create",
-      "version": "v2.2.0-beta.6",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
-      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "version": "v2.3.0-beta.3",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/2047#issuecomment-8175008613 (Codex): Для работы со стенами, проёмами и лестницами мебель и 3D-модель на плане приглушены до 50%.",
+      "acceptedAt": "2026-12-29T06:08:06.311Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -600,11 +600,11 @@
       }
     },
     "actions/openings/passage-delete.png": {
-      "sha256": "f3ba57d2962318988e47d07f7ca80838ef343ba579e7c8c737de907d69653d01",
+      "sha256": "72889ae44d4e45fb407eb54cad4187feb8e8b710badf71957166aea14d769be8",
       "test": "passage · delete",
-      "version": "v2.2.0-beta.6",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
-      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "version": "v2.3.0-beta.3",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/2047#issuecomment-8175008613 (Codex): Для работы со стенами, проёмами и лестницами мебель и 3D-модель на плане приглушены до 50%.",
+      "acceptedAt": "2026-12-29T06:08:06.311Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -613,11 +613,11 @@
       }
     },
     "actions/openings/passage-move.png": {
-      "sha256": "9a8c6707299e2e37879bbcc2aa3ed72ff88b3922b17c0f71de141ee4f9b540d3",
+      "sha256": "3d0112bfd2f93b84197e544396b6c0ec99cb2b65758638bbb633f68bb3d01687",
       "test": "passage · move",
-      "version": "v2.2.0-beta.6",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
-      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "version": "v2.3.0-beta.3",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/2047#issuecomment-8175008613 (Codex): Для работы со стенами, проёмами и лестницами мебель и 3D-модель на плане приглушены до 50%.",
+      "acceptedAt": "2026-12-29T06:08:06.311Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -626,11 +626,11 @@
       }
     },
     "actions/openings/passage-undo-and-redo.png": {
-      "sha256": "9a8c6707299e2e37879bbcc2aa3ed72ff88b3922b17c0f71de141ee4f9b540d3",
+      "sha256": "3d0112bfd2f93b84197e544396b6c0ec99cb2b65758638bbb633f68bb3d01687",
       "test": "passage · undo and redo",
-      "version": "v2.2.0-beta.6",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
-      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "version": "v2.3.0-beta.3",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/2047#issuecomment-8175008613 (Codex): Для работы со стенами, проёмами и лестницами мебель и 3D-модель на плане приглушены до 50%.",
+      "acceptedAt": "2026-12-29T06:08:06.311Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -639,11 +639,11 @@
       }
     },
     "actions/openings/skylight-change.png": {
-      "sha256": "33a7a169e3cc80eb756decd59272a2bcc8160c9e03e70bb2aba89edbdac8d809",
+      "sha256": "bc78b6921b467492de1d8c5f4d82728e9cb0dbcd254c336cb288d6738baefef1",
       "test": "skylight · change",
-      "version": "v2.2.0-beta.6",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
-      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "version": "v2.3.0-beta.3",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/2047#issuecomment-8175008613 (Codex): Для работы со стенами, проёмами и лестницами мебель и 3D-модель на плане приглушены до 50%.",
+      "acceptedAt": "2026-12-29T06:08:06.311Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -652,11 +652,11 @@
       }
     },
     "actions/openings/skylight-create.png": {
-      "sha256": "84aa1c266388f481ab1f9b646e4d3d8fec5a83b58f1858b93c64e2bba300e866",
+      "sha256": "7f6348c4152b739c59d9a58282beb19188e912c5ca59e7d26a16f5710a07ef57",
       "test": "skylight · create",
-      "version": "v2.2.0-beta.6",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
-      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "version": "v2.3.0-beta.3",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/2047#issuecomment-8175008613 (Codex): Для работы со стенами, проёмами и лестницами мебель и 3D-модель на плане приглушены до 50%.",
+      "acceptedAt": "2026-12-29T06:08:06.311Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -665,11 +665,11 @@
       }
     },
     "actions/openings/skylight-delete.png": {
-      "sha256": "d63ac9a697d30f5535222756268f9f027005f632e287f23673055f2575d1ec3f",
+      "sha256": "c76f6ee0de8fc8f8ec4639c98d01375badbb72017bd76728674b6b8bf594fbd5",
       "test": "skylight · delete",
-      "version": "v2.2.0-beta.6",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
-      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "version": "v2.3.0-beta.3",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/2047#issuecomment-8175008613 (Codex): Для работы со стенами, проёмами и лестницами мебель и 3D-модель на плане приглушены до 50%.",
+      "acceptedAt": "2026-12-29T06:08:06.311Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -678,11 +678,11 @@
       }
     },
     "actions/openings/skylight-move.png": {
-      "sha256": "8781797a5b157be948cda5367b43aa7586ffec007934b2012202f98d8b3992be",
+      "sha256": "f6e2adf4030b2ef2ca88b48e88c9abdde6b02eb7d39dc1fc73d2f8db0287912c",
       "test": "skylight · move",
-      "version": "v2.2.0-beta.6",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
-      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "version": "v2.3.0-beta.3",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/2047#issuecomment-8175008613 (Codex): Для работы со стенами, проёмами и лестницами мебель и 3D-модель на плане приглушены до 50%.",
+      "acceptedAt": "2026-12-29T06:08:06.311Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -691,11 +691,11 @@
       }
     },
     "actions/openings/skylight-undo-and-redo.png": {
-      "sha256": "8781797a5b157be948cda5367b43aa7586ffec007934b2012202f98d8b3992be",
+      "sha256": "f6e2adf4030b2ef2ca88b48e88c9abdde6b02eb7d39dc1fc73d2f8db0287912c",
       "test": "skylight · undo and redo",
-      "version": "v2.2.0-beta.6",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
-      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "version": "v2.3.0-beta.3",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/2047#issuecomment-8175008613 (Codex): Для работы со стенами, проёмами и лестницами мебель и 3D-модель на плане приглушены до 50%.",
+      "acceptedAt": "2026-12-29T06:08:06.311Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -704,11 +704,11 @@
       }
     },
     "actions/openings/window-change.png": {
-      "sha256": "86c0967ff2f71d095ecf47ede6dd1ec45abe502177f380a3f82adc2c988ca3bb",
+      "sha256": "c45eb0772d43872f67f4c295a1f8fb80e4d0530ea17f77db0602fabc4a8e13c5",
       "test": "window · change",
-      "version": "v2.2.0-beta.6",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
-      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "version": "v2.3.0-beta.3",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/2047#issuecomment-8175008613 (Codex): Для работы со стенами, проёмами и лестницами мебель и 3D-модель на плане приглушены до 50%.",
+      "acceptedAt": "2026-12-29T06:08:06.311Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -717,11 +717,11 @@
       }
     },
     "actions/openings/window-create.png": {
-      "sha256": "49e086ef9619ed22400d2725b7132bc4472179f713984159ea41188b5b31bd85",
+      "sha256": "c8c7aef1a562d2dc9e805a43e269f0e2a97b9350420b06c491e250aea2df889d",
       "test": "window · create",
-      "version": "v2.2.0-beta.6",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
-      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "version": "v2.3.0-beta.3",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/2047#issuecomment-8175008613 (Codex): Для работы со стенами, проёмами и лестницами мебель и 3D-модель на плане приглушены до 50%.",
+      "acceptedAt": "2026-12-29T06:08:06.311Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -730,11 +730,11 @@
       }
     },
     "actions/openings/window-delete.png": {
-      "sha256": "5e6dd264373c90e4b7b90d9bcf67e98067d573220324183f7b98a44cc08c60e4",
+      "sha256": "20b320fb81245e6b521925a1853ea921c87797db6917e9ac6022a357611608b5",
       "test": "window · delete",
-      "version": "v2.2.0-beta.6",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
-      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "version": "v2.3.0-beta.3",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/2047#issuecomment-8175008613 (Codex): Для работы со стенами, проёмами и лестницами мебель и 3D-модель на плане приглушены до 50%.",
+      "acceptedAt": "2026-12-29T06:08:06.311Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -743,11 +743,11 @@
       }
     },
     "actions/openings/window-move.png": {
-      "sha256": "f24bea2b13fc56a3160a6ccb57dc779c0e71be6ba9d29869b3f1f083e9fafcac",
+      "sha256": "c56facbbe7dc1fcbe9da1bc6e09f5877d84a4c8a2adb02652eb7d25b27e930ce",
       "test": "window · move",
-      "version": "v2.2.0-beta.6",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
-      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "version": "v2.3.0-beta.3",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/2047#issuecomment-8175008613 (Codex): Для работы со стенами, проёмами и лестницами мебель и 3D-модель на плане приглушены до 50%.",
+      "acceptedAt": "2026-12-29T06:08:06.311Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -756,11 +756,11 @@
       }
     },
     "actions/openings/window-undo-and-redo.png": {
-      "sha256": "f24bea2b13fc56a3160a6ccb57dc779c0e71be6ba9d29869b3f1f083e9fafcac",
+      "sha256": "c56facbbe7dc1fcbe9da1bc6e09f5877d84a4c8a2adb02652eb7d25b27e930ce",
       "test": "window · undo and redo",
-      "version": "v2.2.0-beta.6",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
-      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "version": "v2.3.0-beta.3",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/2047#issuecomment-8175008613 (Codex): Для работы со стенами, проёмами и лестницами мебель и 3D-модель на плане приглушены до 50%.",
+      "acceptedAt": "2026-12-29T06:08:06.311Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -769,11 +769,11 @@
       }
     },
     "actions/stairs/spiral-change.png": {
-      "sha256": "7ebf686a02f17f85daeb3c15c6d2b425f6bcc1d489f0f582f590d3c380009b4b",
+      "sha256": "ef0c611180ff1545ee42a1f5cd000902262a8f72f0a24ba062a6e875013767a4",
       "test": "spiral · change",
-      "version": "v2.2.0-beta.6",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
-      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "version": "v2.3.0-beta.3",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/2047#issuecomment-8175008613 (Codex): Для работы со стенами, проёмами и лестницами мебель и 3D-модель на плане приглушены до 50%.",
+      "acceptedAt": "2026-12-29T06:08:06.311Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -782,11 +782,11 @@
       }
     },
     "actions/stairs/spiral-delete.png": {
-      "sha256": "63e2c97ada6d5e1e16975ed52135d13cecff913469a4f3c6b8667cf2b16e40f5",
+      "sha256": "f1538947b6e7612b9b423e7511e8b20f668e5cf68a16e834b585cde90faea676",
       "test": "spiral · delete",
-      "version": "v2.2.0-beta.6",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
-      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "version": "v2.3.0-beta.3",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/2047#issuecomment-8175008613 (Codex): Для работы со стенами, проёмами и лестницами мебель и 3D-модель на плане приглушены до 50%.",
+      "acceptedAt": "2026-12-29T06:08:06.311Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -795,11 +795,11 @@
       }
     },
     "actions/stairs/spiral-move.png": {
-      "sha256": "ed4b5cce51f2a2cb892151eaecf621e21f40ec4867bc649673fbdad10bf012a7",
+      "sha256": "b969a4df1ebf851c7a82991fdccbf6822163c67da9a3d2ce3c3909cfe84114cc",
       "test": "spiral · move",
-      "version": "v2.2.0-beta.6",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
-      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "version": "v2.3.0-beta.3",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/2047#issuecomment-8175008613 (Codex): Для работы со стенами, проёмами и лестницами мебель и 3D-модель на плане приглушены до 50%.",
+      "acceptedAt": "2026-12-29T06:08:06.311Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -808,11 +808,11 @@
       }
     },
     "actions/stairs/spiral-undo-and-redo.png": {
-      "sha256": "ed4b5cce51f2a2cb892151eaecf621e21f40ec4867bc649673fbdad10bf012a7",
+      "sha256": "b969a4df1ebf851c7a82991fdccbf6822163c67da9a3d2ce3c3909cfe84114cc",
       "test": "spiral · undo and redo",
-      "version": "v2.2.0-beta.6",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
-      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "version": "v2.3.0-beta.3",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/2047#issuecomment-8175008613 (Codex): Для работы со стенами, проёмами и лестницами мебель и 3D-модель на плане приглушены до 50%.",
+      "acceptedAt": "2026-12-29T06:08:06.311Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -821,11 +821,11 @@
       }
     },
     "actions/stairs/stairs-change.png": {
-      "sha256": "5dec45769b2e6af73f122051cb3b0e722d09d8e21ce4d6993f6549560d3c7bf8",
+      "sha256": "43e80097829fcf000e3ea09d075ed4c1dae1c91eeb4952de0a917123b6e47c5d",
       "test": "stairs · change",
-      "version": "v2.2.0-beta.6",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
-      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "version": "v2.3.0-beta.3",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/2047#issuecomment-8175008613 (Codex): Для работы со стенами, проёмами и лестницами мебель и 3D-модель на плане приглушены до 50%.",
+      "acceptedAt": "2026-12-29T06:08:06.311Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -834,11 +834,11 @@
       }
     },
     "actions/stairs/stairs-delete.png": {
-      "sha256": "2a5f216c306b767ace50e97d0108cffaa250888d24886016070fc5cdc0dd1fcd",
+      "sha256": "19dd930798c90ef302d603f53fa73669cba4631e9f352bd0cc31ac8a9600237a",
       "test": "stairs · delete",
-      "version": "v2.2.0-beta.6",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
-      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "version": "v2.3.0-beta.3",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/2047#issuecomment-8175008613 (Codex): Для работы со стенами, проёмами и лестницами мебель и 3D-модель на плане приглушены до 50%.",
+      "acceptedAt": "2026-12-29T06:08:06.311Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -847,11 +847,11 @@
       }
     },
     "actions/stairs/stairs-move.png": {
-      "sha256": "b8158284786f446fd3f7a8971817b82cc6f0d10ac103d6b77fbe326e940bd508",
+      "sha256": "405bff029875b7b6781fb76a0deeea82ed0369d2be83bfd71d7b8ab670d0fd52",
       "test": "stairs · move",
-      "version": "v2.2.0-beta.6",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
-      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "version": "v2.3.0-beta.3",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/2047#issuecomment-8175008613 (Codex): Для работы со стенами, проёмами и лестницами мебель и 3D-модель на плане приглушены до 50%.",
+      "acceptedAt": "2026-12-29T06:08:06.311Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -860,11 +860,11 @@
       }
     },
     "actions/stairs/stairs-undo-and-redo.png": {
-      "sha256": "b8158284786f446fd3f7a8971817b82cc6f0d10ac103d6b77fbe326e940bd508",
+      "sha256": "405bff029875b7b6781fb76a0deeea82ed0369d2be83bfd71d7b8ab670d0fd52",
       "test": "stairs · undo and redo",
-      "version": "v2.2.0-beta.6",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
-      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "version": "v2.3.0-beta.3",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/2047#issuecomment-8175008613 (Codex): Для работы со стенами, проёмами и лестницами мебель и 3D-модель на плане приглушены до 50%.",
+      "acceptedAt": "2026-12-29T06:08:06.311Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -873,11 +873,11 @@
       }
     },
     "actions/walls/column-change.png": {
-      "sha256": "532ac9b55a958bf39f5f95f77ff839903ed414425d08892e7ad774e9f81cb792",
+      "sha256": "b4a2a40c3f6de3d716d37eb42c46575130521aee79ac74a99e64aea945483ebf",
       "test": "column · change",
-      "version": "v2.2.0-beta.6",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
-      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "version": "v2.3.0-beta.3",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/2047#issuecomment-8175008613 (Codex): В правом верхнем углу рабочего поля больше нет старого меню выделения. Мебель и 3D-модель приглушены, а выделенный объект виден.",
+      "acceptedAt": "2026-12-29T06:08:06.311Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -886,11 +886,11 @@
       }
     },
     "actions/walls/column-create.png": {
-      "sha256": "454c6b62a2662225448928b804ba0be51c8f70eae5942a80d95611ac1c4c565b",
+      "sha256": "588684ac5bfbfff7a18bdfd5569ee2890157bd77263c646c33d63932b70cbb33",
       "test": "column · create",
-      "version": "v2.2.0-beta.6",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
-      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "version": "v2.3.0-beta.3",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/2047#issuecomment-8175008613 (Codex): В редакторе плана настройка толщины и подсказка о рисовании переехали вниз. Мебель и 3D-модель на плане приглушены до 50%.",
+      "acceptedAt": "2026-12-29T06:08:06.311Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -899,11 +899,11 @@
       }
     },
     "actions/walls/column-delete.png": {
-      "sha256": "e55f1990615378ca6bf8fc00e5165288f70f5ef174310dd2b86b5c2b161cff7b",
+      "sha256": "b765fd6a7ea1aa1a010a660d718f28f7461cdb9f2631a0a758a443a1f99b8ac1",
       "test": "column · delete",
-      "version": "v2.2.0-beta.6",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
-      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "version": "v2.3.0-beta.3",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/2047#issuecomment-8175008613 (Codex): Для работы со стенами, проёмами и лестницами мебель и 3D-модель на плане приглушены до 50%.",
+      "acceptedAt": "2026-12-29T06:08:06.311Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -912,11 +912,11 @@
       }
     },
     "actions/walls/column-move.png": {
-      "sha256": "50190f192ca669fdeb4cfa9cfe85979bc0f956cc1a0835bcf98425791573be0b",
+      "sha256": "ee8b75d7b07ebed5dbbcd5ae8df8cebffd5bcbaa222ad6cd32aee241b651c856",
       "test": "column · move",
-      "version": "v2.2.0-beta.6",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
-      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "version": "v2.3.0-beta.3",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/2047#issuecomment-8175008613 (Codex): В правом верхнем углу рабочего поля больше нет старого меню выделения. Мебель и 3D-модель приглушены, а выделенный объект виден.",
+      "acceptedAt": "2026-12-29T06:08:06.311Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -925,11 +925,11 @@
       }
     },
     "actions/walls/column-undo-and-redo.png": {
-      "sha256": "58ccabb4f1720cd135e96fdfd29d045cbdc1a12d43a23ebef57e3c3653503e97",
+      "sha256": "ad2b3160ea312248f0a16524041a95148cf211e9fe00a6aaf82612cf24bfcb02",
       "test": "column · undo and redo",
-      "version": "v2.2.0-beta.6",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
-      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "version": "v2.3.0-beta.3",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/2047#issuecomment-8175008613 (Codex): Для работы со стенами, проёмами и лестницами мебель и 3D-модель на плане приглушены до 50%.",
+      "acceptedAt": "2026-12-29T06:08:06.311Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -938,11 +938,11 @@
       }
     },
     "actions/walls/node-delete.png": {
-      "sha256": "130cb594484d4a38c53b754a439c452b8542cdc59648fa9ea4f88e921b63334b",
+      "sha256": "f7e9457ea003e02444fdb4f2578ab1c204a44d2729731074e83ec3fd56beeb99",
       "test": "node · delete",
-      "version": "v2.2.0-beta.6",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
-      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "version": "v2.3.0-beta.3",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/2047#issuecomment-8175008613 (Codex): Для работы со стенами, проёмами и лестницами мебель и 3D-модель на плане приглушены до 50%.",
+      "acceptedAt": "2026-12-29T06:08:06.311Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -951,11 +951,11 @@
       }
     },
     "actions/walls/partition-change.png": {
-      "sha256": "601768f1a648a9b4d7c040ec79921eb0f9eb98dbf0d79cc226c47a4371f728e0",
+      "sha256": "b2dc55fe2a4261032ddcee404a073e26062d5ff68f6ddbffff428705611b5577",
       "test": "partition · change",
-      "version": "v2.2.0-beta.6",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
-      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "version": "v2.3.0-beta.3",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/2047#issuecomment-8175008613 (Codex): В правом верхнем углу рабочего поля больше нет старого меню выделения. Мебель и 3D-модель приглушены, а выделенный объект виден.",
+      "acceptedAt": "2026-12-29T06:08:06.311Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -964,11 +964,11 @@
       }
     },
     "actions/walls/partition-create.png": {
-      "sha256": "61bee11cbb32154d4e04f983f527ef2783f51c31480b98486ffc7006c59dede7",
+      "sha256": "4eaf2f9f867759d1600c1fe4f24cafc6050f8df2a4c2242b1453648332c619e8",
       "test": "partition · create",
-      "version": "v2.2.0-beta.6",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
-      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "version": "v2.3.0-beta.3",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/2047#issuecomment-8175008613 (Codex): В редакторе плана настройка толщины и подсказка о рисовании переехали вниз. Мебель и 3D-модель на плане приглушены до 50%.",
+      "acceptedAt": "2026-12-29T06:08:06.311Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -977,11 +977,11 @@
       }
     },
     "actions/walls/partition-delete.png": {
-      "sha256": "26a0fba425580f4fdb68055bfefdccc182f29cebed04c81994cd0f5ea3721724",
+      "sha256": "76b8954abde9bfd01571fcb8c323ca951e6becbf764275b6ee656abafa5ea5d8",
       "test": "partition · delete",
-      "version": "v2.2.0-beta.6",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
-      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "version": "v2.3.0-beta.3",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/2047#issuecomment-8175008613 (Codex): Для работы со стенами, проёмами и лестницами мебель и 3D-модель на плане приглушены до 50%.",
+      "acceptedAt": "2026-12-29T06:08:06.311Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -990,11 +990,11 @@
       }
     },
     "actions/walls/partition-move.png": {
-      "sha256": "d5fb80d5a831e5dec7da2bb4bcb64f1c00742b450ce3866a5bfab1bc7e57deaa",
+      "sha256": "b0f9061a59602ea9c57e2fcec48432754c27a476b61b15570473736f8ddfc76d",
       "test": "partition · move",
-      "version": "v2.2.0-beta.6",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
-      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "version": "v2.3.0-beta.3",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/2047#issuecomment-8175008613 (Codex): В правом верхнем углу рабочего поля больше нет старого меню выделения. Мебель и 3D-модель приглушены, а выделенный объект виден.",
+      "acceptedAt": "2026-12-29T06:08:06.311Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -1003,11 +1003,11 @@
       }
     },
     "actions/walls/partition-undo-and-redo.png": {
-      "sha256": "6310013f981f15840661298d5c9582f7b895dddedb8f34b321e6701929c0a4ec",
+      "sha256": "a8289eaa18a07d481b2c207a44d549901035b34e21c5ce1df01a3072533c41de",
       "test": "partition · undo and redo",
-      "version": "v2.2.0-beta.6",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
-      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "version": "v2.3.0-beta.3",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/2047#issuecomment-8175008613 (Codex): Для работы со стенами, проёмами и лестницами мебель и 3D-модель на плане приглушены до 50%.",
+      "acceptedAt": "2026-12-29T06:08:06.311Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -1016,11 +1016,11 @@
       }
     },
     "actions/walls/room-delete-with-walls.png": {
-      "sha256": "a613d7943c498bf39fb1547855d77b33e51cf0e1365c40801e0d078e0510007d",
+      "sha256": "a022e41fa56a4d4f1b02bba5ce935ea9f7f3dc90c38ef7a1f05027ac26801a75",
       "test": "room · delete with walls",
-      "version": "v2.2.0-beta.6",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
-      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "version": "v2.3.0-beta.3",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/2047#issuecomment-8175008613 (Codex): Для работы со стенами, проёмами и лестницами мебель и 3D-модель на плане приглушены до 50%.",
+      "acceptedAt": "2026-12-29T06:08:06.311Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -1029,11 +1029,11 @@
       }
     },
     "actions/walls/room-merge-with-an-opening.png": {
-      "sha256": "0fbf49487b600731913b041d57288be59f0542913116d89e29c6c88ecfd0615e",
+      "sha256": "b9f2379b29ac8cef6b8a58a37fe65fd94e8baa1bbe1df392654a6c3cca96fa96",
       "test": "room · merge with an opening",
-      "version": "v2.2.1-beta.2",
-      "decision": "houseplan-e2e#235, решение владельца, 25.12.2026 (agent): Комнаты объединены, двери из убранной общей стены нет; ворота, окно и проход на месте.",
-      "acceptedAt": "2026-12-25T17:31:40.979Z",
+      "version": "v2.3.0-beta.3",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/2047#issuecomment-8175008613 (Codex): Для работы со стенами, проёмами и лестницами мебель и 3D-модель на плане приглушены до 50%.",
+      "acceptedAt": "2026-12-29T06:08:06.311Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -1042,11 +1042,11 @@
       }
     },
     "actions/walls/room-merge.png": {
-      "sha256": "0fbf49487b600731913b041d57288be59f0542913116d89e29c6c88ecfd0615e",
+      "sha256": "b9f2379b29ac8cef6b8a58a37fe65fd94e8baa1bbe1df392654a6c3cca96fa96",
       "test": "room · merge",
-      "version": "v2.2.0-beta.6",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
-      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "version": "v2.3.0-beta.3",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/2047#issuecomment-8175008613 (Codex): Для работы со стенами, проёмами и лестницами мебель и 3D-модель на плане приглушены до 50%.",
+      "acceptedAt": "2026-12-29T06:08:06.311Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -1055,11 +1055,11 @@
       }
     },
     "actions/walls/room-undo-and-redo.png": {
-      "sha256": "0fbf49487b600731913b041d57288be59f0542913116d89e29c6c88ecfd0615e",
+      "sha256": "b9f2379b29ac8cef6b8a58a37fe65fd94e8baa1bbe1df392654a6c3cca96fa96",
       "test": "room · undo and redo",
-      "version": "v2.2.1-beta.2",
-      "decision": "houseplan-card#1948, решение владельца, 2026-12-25 18:27 MSK (agent): Двери, висевшей посреди объединённой комнаты, больше нет.",
-      "acceptedAt": "2026-12-25T17:13:36.838Z",
+      "version": "v2.3.0-beta.3",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/2047#issuecomment-8175008613 (Codex): Для работы со стенами, проёмами и лестницами мебель и 3D-модель на плане приглушены до 50%.",
+      "acceptedAt": "2026-12-29T06:08:06.311Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -1068,11 +1068,11 @@
       }
     },
     "actions/walls/wall-change.png": {
-      "sha256": "13d62439ba25e53fe271f4c441cce8ca2a722d2c7474c69ad90b690197bb74b1",
+      "sha256": "75608828581b2a808b537b1605a70a4065e07a8d9bab0f619b64aeb07ab25254",
       "test": "wall · change",
-      "version": "v2.2.0-beta.6",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
-      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "version": "v2.3.0-beta.3",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/2047#issuecomment-8175008613 (Codex): Для работы со стенами, проёмами и лестницами мебель и 3D-модель на плане приглушены до 50%.",
+      "acceptedAt": "2026-12-29T06:08:06.311Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -1081,11 +1081,11 @@
       }
     },
     "actions/walls/wall-undo-and-redo.png": {
-      "sha256": "13d62439ba25e53fe271f4c441cce8ca2a722d2c7474c69ad90b690197bb74b1",
+      "sha256": "75608828581b2a808b537b1605a70a4065e07a8d9bab0f619b64aeb07ab25254",
       "test": "wall · undo and redo",
-      "version": "v2.2.0-beta.6",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/1922",
-      "acceptedAt": "2026-12-23T13:25:39.702Z",
+      "version": "v2.3.0-beta.3",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/2047#issuecomment-8175008613 (Codex): Для работы со стенами, проёмами и лестницами мебель и 3D-модель на плане приглушены до 50%.",
+      "acceptedAt": "2026-12-29T06:08:06.311Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
