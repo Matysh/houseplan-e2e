@@ -150,7 +150,7 @@ export function sweepReadme() {
 которые нашли ошибку, стали строками [CAMERA.md](CAMERA.md). Результат прогона по каждому сочетанию записан в задаче.
 
 В ячейке — что человек должен увидеть. Правила взяты из \`docs/CANVAS.md\` и \`docs/ISOMETRIC.md\` в houseplan-card,
-для «Отделки» — из houseplan-card#1779.
+для «Покраски» — из houseplan-card#1779.
 
 ${Object.values(ENDS).map(({ sign, text }) => `- **${sign}** — ${text}.`).join('\n')}
 - **—** — сочетания нет, номер ведёт к причине.
