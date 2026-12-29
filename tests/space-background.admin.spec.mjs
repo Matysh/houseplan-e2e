@@ -48,8 +48,14 @@ async function editBackground(host) {
   await selectSpace(host, space);
   await host.locator(hp('space-settings', { id: space })).first().click();
   const dialog = host.locator(HP.dialog('space'));
-  await dialog.locator('[data-section-target="sun"]').click();
-  const mode = dialog.locator('select[data-field$="-background-image-mode"]');
+  const backgroundSection = dialog.locator('[data-section-target="background"]');
+  const sunSection = dialog.locator('[data-section-target="sun"]');
+  await expect(backgroundSection.or(sunSection).first()).toBeVisible();
+  const separateBackground = await backgroundSection.count() > 0;
+  await (separateBackground ? backgroundSection : sunSection).click();
+  const mode = dialog.locator(separateBackground
+    ? 'select[data-field$="-bg-mode"]'
+    : 'select[data-field$="-background-image-mode"]');
   await expect(mode).toBeVisible();
   return { dialog, mode };
 }

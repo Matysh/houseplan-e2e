@@ -136,7 +136,9 @@ async function installFurniture(symbol='desk',legacyPair=false){
 async function enableVolume(host){
   await (await headerActionTarget(host,HP.settings)).click();
   const dialog=host.locator(HP.dialog('settings')).first();await expect(dialog).toBeVisible();
-  await dialog.locator(hp('settings-section',{kind:'general',section:'plan'})).click();
+  const display = dialog.locator(hp('settings-section', { kind: 'general', section: 'display' }));
+  const plan = dialog.locator(hp('settings-section', { kind: 'general', section: 'plan' }));
+  await display.or(plan).first().click();
   const toggle=field(dialog,'gs-volumetric-view');
   await expect(toggle).toBeVisible();
   if(!await toggle.isChecked())await toggle.click();
