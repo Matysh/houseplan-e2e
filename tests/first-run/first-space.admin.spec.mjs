@@ -3,7 +3,7 @@
 // first space; model11 candidates also cross the native graph write/history seam.
 import { test, expect } from '@playwright/test';
 import { seedVariant } from '../lib/ha-ctl.mjs';
-import { card, editorTabs, evidence, spaceEntries, stageOf } from '../lib/ha-page.mjs';
+import { card, expectPrimaryEditors, evidence, spaceEntries, stageOf } from '../lib/ha-page.mjs';
 import { HP, confirmIn } from '../lib/hooks.mjs';
 import {installedRecord} from '../lib/contract.mjs';
 import {compareTags} from '../../scripts/tags.mjs';
@@ -84,7 +84,7 @@ test('from the sidebar page to a saved first space without any image', async ({ 
   await expect(spaceEntries(host)).toHaveCount(1);
   await expect(spaceEntries(host).first()).toContainText('Ground floor');
   await expect(stageOf(host)).toBeVisible();
-  await expect(editorTabs(host)).toHaveCount(3);
+  await expectPrimaryEditors(host);
   await evidence(testInfo, page, 'first-space-created.png');
 
   if (hasNamedSpaceHeaderContract()) {

@@ -7,7 +7,7 @@ import { callService, waitForState } from './lib/ha-api.mjs';
 import { requireHooks } from './lib/contract.mjs';
 import { hasBeta4PanelContract } from './lib/panel-release-contract.mjs';
 import { expectPanelShell } from './lib/panel-shell.mjs';
-import { card, deviceMarker, editorTabs, expectPlanDrawn, spaceEntries, spaceTabs } from './lib/ha-page.mjs';
+import { card, deviceMarker, expectPrimaryEditors, expectPlanDrawn, spaceEntries, spaceTabs } from './lib/ha-page.mjs';
 import { hp } from './lib/hooks.mjs';
 import { checkReleaseRaster } from './lib/iso-raster-release.mjs';
 import { checkWallBaseRelease } from './lib/wall-base-release.mjs';
@@ -30,9 +30,8 @@ test.describe('House Plan sidebar panel', () => {
     expect(stage.width).toBeGreaterThan(viewport.width * 0.6);
 
     await expect.poll(() => spaceEntries(host).count()).toBeGreaterThanOrEqual(3);
-    // an administrator gets the three editors; nothing else in the page
-    // duplicates the product title
-    await expect(editorTabs(host)).toHaveCount(3);
+    // The core editors are available to administrators alongside optional modes.
+    await expectPrimaryEditors(host);
     await expect(panel.locator('[role="heading"]')).toHaveCount(hasBeta4PanelContract() ? 0 : 1);
     if (hasBeta4PanelContract()) await expectPanelShell(panel, host);
     await checkReleaseRaster(page, info);

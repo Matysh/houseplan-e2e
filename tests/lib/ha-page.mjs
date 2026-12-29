@@ -94,6 +94,12 @@ export const spaceEntry = (host, spaceId) => host.locator(
 /** The three editor mode tabs. */
 export const editorTabs = (host) => host.locator(HP.editorTabs);
 
+export async function expectPrimaryEditors(host) {
+  for (const mode of ['plan', 'devices', 'decor']) {
+    await expect(host.locator(HP.modeTab(mode))).toHaveCount(1);
+  }
+}
+
 /** In-app navigation (no page load), the way HA's own sidebar does it. */
 export async function navigateInApp(page, path) {
   await page.evaluate((p) => {

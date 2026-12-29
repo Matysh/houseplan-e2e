@@ -1,6 +1,6 @@
 import {test,expect} from '@playwright/test';
 import {coordinateWriteFields,planConfig,planLayout,wsCall} from './lib/ha-ws.mjs';
-import {evidence,expectPlanDrawn,spaceEntries} from './lib/ha-page.mjs';
+import {evidence,expectPlanDrawn,expectPrimaryEditors,spaceEntries} from './lib/ha-page.mjs';
 import {HP,hp} from './lib/hooks.mjs';
 import {enterEditor,field,selectSpace} from './lib/plan.mjs';
 import {holdConfigReply} from './lib/held-config-reply.mjs';
@@ -69,7 +69,7 @@ test('1103-5 SPA, Back/Forward and foreign query preserve the mounted card, came
   await navigateInApp(page,'/houseplan?hpkiosk=1&hpspace=2');await expectFloor(host,config.spaces[1]);
   await page.goBack();await expect(page).toHaveURL(/\/kiosk\/2\?foreign=/);await expectFloor(host,config.spaces[1]);
   await page.goForward();await expect(page).toHaveURL(/hpspace=2/);await expectFloor(host,config.spaces[1]);
-  await navigateInApp(page,'/houseplan');await expect(host.locator(HP.editorTabs)).toHaveCount(3);
+  await navigateInApp(page,'/houseplan');await expectPrimaryEditors(host);
   for(const editor of await host.locator(HP.editorTabs).all())await expect(editor).toBeVisible();
   const after=io.snapshot();expect(after.configGet).toBe(before.configGet);expect(after.layoutGet).toBe(before.layoutGet);expect(after.writes).toBe(before.writes);expect(after.navigations).toBe(before.navigations);
 });
