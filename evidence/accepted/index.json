@@ -3057,11 +3057,11 @@
       }
     },
     "first-run-admin/first-space/beta5-native-diagonal-saved.png": {
-      "sha256": "efa009855939d09b278805bebbe6df48c723cfc34d302579af4db671efa5e880",
+      "sha256": "749421387262f5eeab6f56d08f1a575895e1867de61bafff1ce9af8326e905e0",
       "test": "from the sidebar page to a saved first space without any image",
-      "version": "v2.2.0-beta.6",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/1923#issuecomment-7996168515 (agent): Панель свойств и быстрые действия: ненужные поля скрыты, вверху корзина, внизу Cancel и Save, в шапке выбор шага, нет кнопки Thickness, карточка мебели на узком экране стала строкой кнопок. Похоже на #1924.",
-      "acceptedAt": "2026-12-23T14:25:45.623Z",
+      "version": "v2.3.0-beta.3",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/2047#issuecomment-8175008613 (Codex): При редактировании плана подсказки у нижнего края, а при наличии боковой панели в ней видна иллюстрация пустого выбора.",
+      "acceptedAt": "2026-12-29T05:30:07.812Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -3070,11 +3070,11 @@
       }
     },
     "first-run-admin/first-space/beta5-native-optimize-no-op.png": {
-      "sha256": "1c673db64537d877992bf56f15c2eefab81d8a13f4cdc92b65f3ab9ab46f96c6",
+      "sha256": "049bace4dc96a4b6514289d3e6af35428139b48db87ac51a68eb2751a794b0e9",
       "test": "from the sidebar page to a saved first space without any image",
-      "version": "v2.1.3",
-      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
-      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "version": "v2.3.0-beta.3",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/2047#issuecomment-8175008613 (Codex): В общих настройках изменился список разделов после переноса настроек по пространствам, а в шапке появилась «Покраска». Диалог оптимизации показывает тот же итог.",
+      "acceptedAt": "2026-12-29T05:30:07.812Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -3083,11 +3083,11 @@
       }
     },
     "first-run-admin/first-space/empty-admin.png": {
-      "sha256": "8bd58b2d96f62d909aaf65b724fbb8161204c1ab476e484929d8a0b85bdb420f",
+      "sha256": "69fbd7dd8e2d87efc4f67b64d2f48b48cf759bfdd2f0073431b1decb1977f672",
       "test": "from the sidebar page to a saved first space without any image",
-      "version": "v2.2.0-beta.6",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/1923#issuecomment-7996168515 (agent): Настройки пространства: раздел «Plan and scale» стал «Plan», поле «Scale (grid cell size)» исчезло. Похоже на #1843 (единые координаты).",
-      "acceptedAt": "2026-12-23T14:25:45.623Z",
+      "version": "v2.3.0-beta.3",
+      "decision": "houseplan-card#1980 (Codex): На старте открывается экран выбора способа создать первый план с импортом из Home Assistant и загрузкой копии.",
+      "acceptedAt": "2026-12-29T05:30:07.812Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -3096,11 +3096,11 @@
       }
     },
     "first-run-admin/first-space/exact-first-space-moved.png": {
-      "sha256": "5b321388d7f6da474321c5a6e6ad24412f5a149f30832e1fcd7a647f7b61ae79",
+      "sha256": "6564dd3852fbd7fddc67888905bc9c400eea8fa7b2ce82d8f333bf1fb2e5afd6",
       "test": "from the sidebar page to a saved first space without any image",
-      "version": "v2.2.0-beta.6",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/1923#issuecomment-7996168515 (agent): Панель свойств и быстрые действия: ненужные поля скрыты, вверху корзина, внизу Cancel и Save, в шапке выбор шага, нет кнопки Thickness, карточка мебели на узком экране стала строкой кнопок. Похоже на #1924.",
-      "acceptedAt": "2026-12-23T14:25:45.623Z",
+      "version": "v2.3.0-beta.3",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/2047#issuecomment-8175008613 (Codex): При редактировании плана подсказки у нижнего края, а при наличии боковой панели в ней видна иллюстрация пустого выбора.",
+      "acceptedAt": "2026-12-29T05:30:07.812Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -3109,11 +3109,11 @@
       }
     },
     "first-run-admin/first-space/exact-first-space-reloaded.png": {
-      "sha256": "d93f8506e1450ce1883016e8ff776fcd9be8b016fdde97e52c864e9e56763629",
+      "sha256": "22b412514c59879735f8f92c887d87ed36239efde10160efc69bbcd484298b23",
       "test": "from the sidebar page to a saved first space without any image",
-      "version": "v2.1.3",
-      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
-      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "version": "v2.3.0-beta.3",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/2047#issuecomment-8175008613 (Codex): В шапке после перезагрузки или под диалогом появилась кнопка «Покраска».",
+      "acceptedAt": "2026-12-29T05:30:07.812Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -3122,11 +3122,11 @@
       }
     },
     "first-run-admin/first-space/first-space-created.png": {
-      "sha256": "7946e447778972b085cc560a403a66d4132995534bcf64e05669d7d93ae36a1a",
+      "sha256": "976e01f69966198ab554ba4894a286ec8c03625c326c4b8f4bb14fa8f836cccc",
       "test": "from the sidebar page to a saved first space without any image",
-      "version": "v2.2.1",
-      "decision": "houseplan-card#1923, решение владельца, 26.12.2026 (agent): Сообщение «Space added…» внизу холста стало на 1 точку уже справа, его тень сдвинулась вместе с краем; текст, положение и остальной экран прежние.",
-      "acceptedAt": "2026-12-26T08:48:01.501Z",
+      "version": "v2.3.0-beta.3",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/2047#issuecomment-8175008613 (Codex): При редактировании плана подсказки у нижнего края, а при наличии боковой панели в ней видна иллюстрация пустого выбора.",
+      "acceptedAt": "2026-12-29T05:30:07.812Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -3135,11 +3135,11 @@
       }
     },
     "first-run-admin/first-space/first-space-dialog.png": {
-      "sha256": "2de085dbec983a50efb029811a0c42165e510e449d0bed6fea78cc8bdb415ffa",
+      "sha256": "1ee69c419c8ebc0dbdd682eeb8c69436a9aacf6a55e9fe75955ce7d00b0e2510",
       "test": "from the sidebar page to a saved first space without any image",
-      "version": "v2.2.0-beta.6",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/1923#issuecomment-7996168515 (agent): Настройки пространства: раздел «Plan and scale» стал «Plan», поле «Scale (grid cell size)» исчезло. Похоже на #1843 (единые координаты).",
-      "acceptedAt": "2026-12-23T14:25:45.623Z",
+      "version": "v2.3.0-beta.3",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/2047#issuecomment-8175008613 (Codex): Диалог первого пространства открывается поверх экрана выбора способа создать план. Поля и выбор способа рисования доступны.",
+      "acceptedAt": "2026-12-29T05:30:07.812Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -3148,11 +3148,11 @@
       }
     },
     "first-run-admin/first-space/single-space-narrow-header.png": {
-      "sha256": "59e50c003313b6af674133df1703eab36767054dbd013df73497a2eedb886a01",
+      "sha256": "28e84c5a3b1832b604c0c117601b21ea5da90648a1d6af37b3f843e9b5e86b0f",
       "test": "from the sidebar page to a saved first space without any image",
-      "version": "v2.2.0-beta.6",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/1923#issuecomment-7996168515 (agent): Панель свойств и быстрые действия: ненужные поля скрыты, вверху корзина, внизу Cancel и Save, в шапке выбор шага, нет кнопки Thickness, карточка мебели на узком экране стала строкой кнопок. Похоже на #1924.",
-      "acceptedAt": "2026-12-23T14:25:45.623Z",
+      "version": "v2.3.0-beta.3",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/2047#issuecomment-8175008613 (Codex): При редактировании плана подсказки у нижнего края, а при наличии боковой панели в ней видна иллюстрация пустого выбора.",
+      "acceptedAt": "2026-12-29T05:30:07.812Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -3161,11 +3161,11 @@
       }
     },
     "first-run-admin/house-journey/01-space.png": {
-      "sha256": "fc93f458960db0a49730e17717524a561b38462b7193b28d82899c5ead50409f",
+      "sha256": "b0b4df345d7b7cfbd9f6c11a28261b1f89a53462bb9af4faf7e1737b4c412e54",
       "test": "a home is built from an empty space and survives undo, optimize and a reload",
-      "version": "v2.2.1-beta.2",
-      "decision": "houseplan-card#2000, решение владельца, 2026-12-25 18:27 MSK (agent): План целиком сдвинут на 5 px влево и 33 px вверх, масштаб и содержимое прежние: новый этаж открывается по центру.",
-      "acceptedAt": "2026-12-25T17:13:36.838Z",
+      "version": "v2.3.0-beta.3",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/2047#issuecomment-8175008613 (Codex): Панель рисования или перемещения стены в редакторе плана перенесена к нижнему краю.",
+      "acceptedAt": "2026-12-29T05:30:07.812Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -3174,11 +3174,11 @@
       }
     },
     "first-run-admin/house-journey/02-first-room.png": {
-      "sha256": "f5a33f9bf2556eb02f0be896ee92659f60b1304158b405cd858b0878dad5579a",
+      "sha256": "ed87880b785d72a5f64e8db5f1605f2b3de91c491494224d789685c132ad4bf1",
       "test": "a home is built from an empty space and survives undo, optimize and a reload",
-      "version": "v2.2.1-beta.2",
-      "decision": "houseplan-card#2000, решение владельца, 2026-12-25 18:27 MSK (agent): План целиком сдвинут на 5 px влево и 33 px вверх, масштаб и содержимое прежние: новый этаж открывается по центру.",
-      "acceptedAt": "2026-12-25T17:13:36.838Z",
+      "version": "v2.3.0-beta.3",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/2047#issuecomment-8175008613 (Codex): Панель рисования или перемещения стены в редакторе плана перенесена к нижнему краю.",
+      "acceptedAt": "2026-12-29T05:30:07.812Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -3187,11 +3187,11 @@
       }
     },
     "first-run-admin/house-journey/03-second-room.png": {
-      "sha256": "b2cb3fbe5836fddfcafe006d7d32bac21d858f0d7f603bf75c0eabd37a7d3d7c",
+      "sha256": "d394433cac3770dfcc3a46297393d3cdf2210379f39314e637ad4cd06e476bd0",
       "test": "a home is built from an empty space and survives undo, optimize and a reload",
-      "version": "v2.2.1-beta.2",
-      "decision": "houseplan-card#2000, решение владельца, 2026-12-25 18:27 MSK (agent): План целиком сдвинут на 5 px влево и 33 px вверх, масштаб и содержимое прежние: новый этаж открывается по центру.",
-      "acceptedAt": "2026-12-25T17:13:36.838Z",
+      "version": "v2.3.0-beta.3",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/2047#issuecomment-8175008613 (Codex): Панель рисования или перемещения стены в редакторе плана перенесена к нижнему краю.",
+      "acceptedAt": "2026-12-29T05:30:07.812Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -3200,11 +3200,11 @@
       }
     },
     "first-run-admin/house-journey/04-resize.png": {
-      "sha256": "c5575260e097acadc9a364d77fc4e8a826cca015c6691aba8fb8aa099c06a984",
+      "sha256": "805e7b7452a87395b0071302993dadf89b09cc06b146e7343b8fcaa37e499515",
       "test": "a home is built from an empty space and survives undo, optimize and a reload",
-      "version": "v2.2.1-beta.2",
-      "decision": "houseplan-card#2000, решение владельца, 2026-12-25 18:27 MSK (agent): План целиком сдвинут на 5 px влево и 33 px вверх, масштаб и содержимое прежние: новый этаж открывается по центру.",
-      "acceptedAt": "2026-12-25T17:13:36.838Z",
+      "version": "v2.3.0-beta.3",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/2047#issuecomment-8175008613 (Codex): Панель рисования или перемещения стены в редакторе плана перенесена к нижнему краю.",
+      "acceptedAt": "2026-12-29T05:30:07.812Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -3369,11 +3369,11 @@
       }
     },
     "first-run-admin/house-journey/17-plan-redo.png": {
-      "sha256": "6cc0c6a2ecf239eb126627e1a601aa6a22c60d08a8637357296f9f90976af4dd",
+      "sha256": "b1a3b08d6b0553d2e7509c7bfc9ab358602e7e10191caa590bed8c2b218036c4",
       "test": "a home is built from an empty space and survives undo, optimize and a reload",
-      "version": "v2.2.1-beta.2",
-      "decision": "houseplan-card#2000, решение владельца, 2026-12-25 18:27 MSK (agent): План целиком сдвинут на 5 px влево и 33 px вверх, масштаб и содержимое прежние: новый этаж открывается по центру.",
-      "acceptedAt": "2026-12-25T17:13:36.838Z",
+      "version": "v2.3.0-beta.3",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/2047#issuecomment-8175008613 (Codex): Мебель в режиме редактирования плана приглушена, как и остальные 3D-модели этого слоя.",
+      "acceptedAt": "2026-12-29T05:30:07.812Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -3434,11 +3434,11 @@
       }
     },
     "upgrade/upgrade.old-plan/old-plan-panel.png": {
-      "sha256": "4e77e6546aab779921f739926611ab3eb1922bb25b221459f1192b75c6e49e82",
+      "sha256": "d227ce702e6e6252962e1bcca170a523920a53c8ffb6a8ec4d2958b0b27bba65",
       "test": "a plan saved before v1.84.0 is kept as it is and Repairs says how to convert it",
-      "version": "v2.2.1-beta.2",
-      "decision": "houseplan-card#1975, решение владельца, 25.12.2026 (agent): Новый кадр: план старого формата не открыт, панель показывает общий пустой экран «No spaces yet».",
-      "acceptedAt": "2026-12-25T18:11:01.298Z",
+      "version": "v2.3.0-beta.3",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/2047#issuecomment-8175008613 (Codex): Для старого неподдерживаемого плана показано сообщение о сохранности данных со ссылкой на «Устранение проблем» Home Assistant.",
+      "acceptedAt": "2026-12-29T05:30:07.812Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -3447,11 +3447,11 @@
       }
     },
     "upgrade/upgrade/after-reload-new-bundle.png": {
-      "sha256": "bd186ea0f9a65bcf7204ffeeba954b5cd651899b21422afaad1605ce1aa020b9",
+      "sha256": "0825eccb369ef116a3786f268b344d4905ece804c699a26705574fe57607599d",
       "test": "an open browser follows an integration update after the HA restart",
-      "version": "v2.1.3",
-      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
-      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "version": "v2.3.0-beta.3",
+      "decision": "https://github.com/Matysh/houseplan-card/issues/2047#issuecomment-8175008613 (Codex): В шапке после перезагрузки или под диалогом появилась кнопка «Покраска».",
+      "acceptedAt": "2026-12-29T05:30:07.812Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
