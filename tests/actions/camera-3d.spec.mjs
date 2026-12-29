@@ -2,6 +2,7 @@
 // buttons, a free one by hand, and the ways between them, the flat plan and
 // the editors. Places on the screen come from the painted camera.
 import { expect, test } from '../lib/actions.mjs';
+import { FLAT, installTwoFloors, SMALLER, Walk, WIDE } from '../lib/camera-sweep.mjs';
 import { Camera, known, stageBox } from '../lib/camera.mjs';
 import { card, expectPlanDrawn } from '../lib/ha-page.mjs';
 import { headerActionTarget } from '../lib/header-actions.mjs';
@@ -178,4 +179,36 @@ test('camera 3d · kiosk', async ({ plan }) => {
   const box = await stageBox(plan.host);
   await plan.page.mouse.dblclick(box.x + 40, box.y + box.height - 40);
   await camera.same(start, 'a double click returns the view of the screen');
+});
+
+// --- one thing after another: combinations of the sweep (CAMERA-SWEEP.md) that have failed once ---
+
+async function walk(plan, volume) {
+  await plan.page.setViewportSize(WIDE);
+  await installTwoFloors({ volume });
+  await plan.page.goto('/houseplan');
+  const steps = new Walk(plan.page);
+  await steps.rest({ space: FLAT, mode: 'view', volume });
+  return steps;
+}
+test('camera 3d · the window changes on the way to 3d', async ({ plan }) => {
+  const steps = await walk(plan, false);
+  await steps.press(hp('view-3d'));
+  await plan.page.waitForTimeout(60);
+  await plan.page.setViewportSize(SMALLER);
+  await steps.rest({ volume: true });
+  await known({ issue: 'houseplan-card#2001', until: 'v2.2.1-beta.1', sometimes: true }, async () => { expect(await steps.whole(), 'the whole flat in the new window').toEqual([]); });
+});
+test('camera 3d · to every editor and back, whole', async ({ plan }) => {
+  const steps = await walk(plan, true);
+  await known({ issue: 'houseplan-card#2008', until: 'v2.2.1-beta.2' }, async () => {
+    for (const editor of ['plan', 'decor', 'devices']) {
+      await steps.tab(editor);
+      await steps.rest({ mode: editor });
+      expect(await steps.whole({ pressFit: false }), `the whole flat in the ${editor} editor`).toEqual([]);
+      await steps.leave();
+      await steps.rest({ mode: 'view', volume: true });
+      expect(await steps.whole({ pressFit: false }), `and after the ${editor} editor`).toEqual([]);
+    }
+  });
 });
