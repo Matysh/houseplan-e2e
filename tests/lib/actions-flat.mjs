@@ -83,7 +83,8 @@ const SETTINGS = {
 };
 const SPACE_LIGHTING = {
   plan_lighting_version: 1, sun_rays: false, sun_ray_origin: 'inner', moon: true,
-  time_lighting_3d: true, constant_light_3d: 'day', glow_radius_cm: 300,
+  // The space editor omits the default realistic mode and its daytime preset.
+  glow_radius_cm: 300,
   fill_colors: {
     glow_light: { c: '#ffd9a0', a: 0.85 }, light_on: { c: '#ffd45c', a: 0.18 },
     light_off: { c: '#9aa0a6', a: 0.14 }, light_none: { c: '#6b7480', a: 0 },
