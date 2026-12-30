@@ -67,24 +67,24 @@
 - 3D после перезагрузки: ✅ 70
 - 2D после открытия сразу в 3D: ✅ 71
 - Новый этаж после приближения: ✅ 72
-- Новый этаж, созданный из 3D: 🐞 [#2081](https://github.com/Matysh/houseplan-card/issues/2081)
-- Новый этаж, созданный из «Покраски»: 🐞 [#2080](https://github.com/Matysh/houseplan-card/issues/2080)
-- Окно меняется при включении 3D: ✅ 73
-- Окно меняется при входе в редактор, карточка дашборда: 🐞 [#2082](https://github.com/Matysh/houseplan-card/issues/2082)
-- Из 3D в каждый редактор и обратно: ✅ 74
-- Копия пространства без комнат: ⚠️ 75
-- Сводка и боковая панель: ⚠️ 76
+- Новый этаж, созданный из 3D: ✅ 73
+- Новый этаж, созданный из «Покраски»: ✅ 74
+- Окно меняется при включении 3D: ✅ 75
+- Окно меняется при входе в редактор, карточка дашборда: ✅ 76
+- Из 3D в каждый редактор и обратно: ✅ 77
+- Копия пространства без комнат: ⚠️ 78
+- Сводка и боковая панель: ⚠️ 79
 
 ## После камеры
 
-- Нажатие попадает в видимый объект на повёрнутом и сдвинутом плане: ✅ 77
-- То же в 3D: ✅ 78
+- Нажатие попадает в видимый объект на повёрнутом и сдвинутом плане: ✅ 80
+- То же в 3D: ✅ 81
 - Свободный вид 3D сохраняется после перехода в 2D: ✅ 23
-- И после работы в редакторе: ✅ 79
-- Масштаб и место карточки дашборда после холодного запуска: ✅ 80
-- Вид 2D после «Покраски», в просмотре и в другом редакторе: 🐞 [#2078](https://github.com/Matysh/houseplan-card/issues/2078)
-- Масштаб и место при переходе из редактора в «Покраску»: 🐞 [#2079](https://github.com/Matysh/houseplan-card/issues/2079)
-- Сдвиг, отпущенный за пределами карточки, заканчивается: 🐞 [#2083](https://github.com/Matysh/houseplan-card/issues/2083)
+- И после работы в редакторе: ✅ 82
+- Масштаб и место карточки дашборда после холодного запуска: ✅ 83
+- Вид 2D после «Покраски», в просмотре и в другом редакторе: ✅ 84
+- Масштаб и место при переходе из редактора в «Покраску»: ✅ 85
+- Сдвиг, отпущенный за пределами карточки, заканчивается: ✅ 86
 
 ## Примечания
 
@@ -160,11 +160,17 @@
 70. `camera 3d · reload`
 71. `camera 3d · opened in 3d, then flat`. До v2.2.0-beta.7 включительно ловит [#1956](https://github.com/Matysh/houseplan-card/issues/1956)
 72. `camera fitted · a created floor after a closer look`. До v2.2.1-beta.1 включительно ловит [#2000](https://github.com/Matysh/houseplan-card/issues/2000)
-73. `camera 3d · the window changes on the way to 3d`. До v2.2.1-beta.1 включительно ловит [#2001](https://github.com/Matysh/houseplan-card/issues/2001)
-74. `camera 3d · to every editor and back, whole`. До v2.2.1-beta.2 включительно ловит [#2008](https://github.com/Matysh/houseplan-card/issues/2008)
-75. Не проверяется: рамка не учитывает стены нулевой толщины, houseplan-card#1951.
-76. Не проверяется: сводка на этой квартире пуста; её камеру проверяют smoke_summary_camera* в houseplan-card.
-77. `camera view · a click after moving`
-78. `camera 3d · a click after moving`
-79. `camera 3d · to an editor and back`
-80. `camera fitted · a card of a dashboard after a cold start`. До v2.3.0-beta.2 включительно ловит [#2035](https://github.com/Matysh/houseplan-card/issues/2035)
+73. `camera 3d · a floor created from 3d`. До v2.3.0-beta.3 включительно ловит [#2081](https://github.com/Matysh/houseplan-card/issues/2081)
+74. `camera 3d · a floor created from paint`. До v2.3.0-beta.3 включительно ловит [#2080](https://github.com/Matysh/houseplan-card/issues/2080)
+75. `camera 3d · the window changes on the way to 3d`. До v2.2.1-beta.1 включительно ловит [#2001](https://github.com/Matysh/houseplan-card/issues/2001)
+76. `camera fitted · a card, and the window changes on the way to an editor`. До v2.3.0-beta.3 включительно ловит [#2082](https://github.com/Matysh/houseplan-card/issues/2082)
+77. `camera 3d · to every editor and back, whole`. До v2.2.1-beta.2 включительно ловит [#2008](https://github.com/Matysh/houseplan-card/issues/2008)
+78. Не проверяется: рамка не учитывает стены нулевой толщины, houseplan-card#1951.
+79. Не проверяется: сводка на этой квартире пуста; её камеру проверяют smoke_summary_camera* в houseplan-card.
+80. `camera view · a click after moving`
+81. `camera 3d · a click after moving`
+82. `camera 3d · to an editor and back`
+83. `camera fitted · a card of a dashboard after a cold start`. До v2.3.0-beta.2 включительно ловит [#2035](https://github.com/Matysh/houseplan-card/issues/2035)
+84. `camera 3d · paint gives the flat plan back`. До v2.3.0-beta.3 включительно ловит [#2078](https://github.com/Matysh/houseplan-card/issues/2078)
+85. `camera 3d · from an editor to paint`. До v2.3.0-beta.3 включительно ловит [#2079](https://github.com/Matysh/houseplan-card/issues/2079)
+86. `camera view · a pan let go outside the card`. До v2.3.0-beta.3 включительно ловит [#2083](https://github.com/Matysh/houseplan-card/issues/2083)
