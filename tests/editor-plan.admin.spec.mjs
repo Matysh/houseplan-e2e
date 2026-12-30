@@ -111,11 +111,18 @@ test('a room deleted with its walls kept is created again in the same walls', as
     movedLabel=structuredClone(layout['rl_'+sauna.id]);
   }
 
-  // Use the room's own settings: clicking its centre can hit the settings
-  // button anyway rather than the canvas delete tool.
-  await host.locator(hp('room-settings')).filter({ hasText: 'Room settings' })
-    .and(host.getByRole('button', { name: /Room settings.*Sauna/ })).click();
-  await roomDialog(host).locator(HP.action('room-delete')).click();
+  // Current room settings identify their room by name. Older plans have
+  // indistinguishable controls named only "Room settings": use their tool.
+  const saunaSettings = host.locator(hp('room-settings'))
+    .and(host.getByRole('button', { name: /Room settings.*Sauna/ }));
+  if (await saunaSettings.isVisible()) {
+    await saunaSettings.click();
+    await roomDialog(host).locator(HP.action('room-delete')).click();
+  } else {
+    await useTool(host, 'rooms');
+    await useTool(host, 'delete-room');
+    await clickFloor(page, host, centre[0], centre[1]);
+  }
   const confirm = host.locator(HP.dialogConfirm).filter({ hasText: /delete room, keep walls/i }).first();
   await expect(confirm).toBeVisible();
   await confirm.click();
