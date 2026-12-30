@@ -210,7 +210,7 @@ test('camera fitted · a card, and the window changes on the way to an editor', 
   await steps.rest({ mode: 'plan' });
   await steps.leave();
   await steps.rest({ mode: 'view' });
-  await known({ issue: 'houseplan-card#2082', sometimes: true }, async () => { expect(await steps.whole(), 'the whole flat after the editor').toEqual([]); });
+  await known({ issue: 'houseplan-card#2082', until: 'v2.3.0-beta.3', sometimes: true }, async () => { expect(await steps.whole(), 'the whole flat after the editor').toEqual([]); });
 });
 test('camera view · a pan let go outside the card', async ({ plan }) => {
   const steps = await walk(plan), { mouse } = plan.page;
@@ -223,7 +223,7 @@ test('camera view · a pan let go outside the card', async ({ plan }) => {
   const before = await steps.rest();
   await mouse.move(box.x + box.width / 2, box.y + box.height / 2, { steps: 8 });
   const now = await steps.rest();
-  await known({ issue: 'houseplan-card#2083' }, async () => { expect(apart(before, now), 'the plan does not follow a free pointer').toBeLessThan(2); });
+  await known({ issue: 'houseplan-card#2083', until: 'v2.3.0-beta.3' }, async () => { expect(apart(before, now), 'the plan does not follow a free pointer').toBeLessThan(2); });
 });
 
 // --- kiosk: the plan on the wall has no buttons to bring it back ---

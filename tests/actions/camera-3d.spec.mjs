@@ -222,7 +222,7 @@ test('camera 3d · a floor created from 3d', async ({ plan }) => {
   const steps = await walk(plan, true);
   await steps.create('New floor');
   await steps.rest({ mode: 'plan', volume: false });
-  await known({ issue: 'houseplan-card#2081' }, async () => { expect(await steps.whole(), 'the new floor stands in the middle').toEqual([]); });
+  await known({ issue: 'houseplan-card#2081', until: 'v2.3.0-beta.3' }, async () => { expect(await steps.whole(), 'the new floor stands in the middle').toEqual([]); });
 });
 
 const paints = () => { const contract = installedContract(); return !contract || declares(contract, 'paint-panel'); };
@@ -243,7 +243,7 @@ test('camera 3d · paint gives the flat plan back', async ({ plan }) => {
   await steps.rest({ mode: 'paint', volume: true });
   await steps.leave();
   const back = await steps.rest({ mode: 'view', volume: false });
-  await known({ issue: 'houseplan-card#2078' }, async () => {
+  await known({ issue: 'houseplan-card#2078', until: 'v2.3.0-beta.3' }, async () => {
     expect(kept(start, back).off, 'the flat plan is where it was').toBeLessThan(4);
     expect(faults, 'and so it is in another editor').toEqual([]);
   });
@@ -257,7 +257,7 @@ test('camera 3d · from an editor to paint', async ({ plan }) => {
   const before = centre(await steps.rest({ mode: 'decor' }));
   await steps.tab('paint');
   const now = centre(await steps.rest({ mode: 'paint', volume: true }));
-  await known({ issue: 'houseplan-card#2079' }, async () => {
+  await known({ issue: 'houseplan-card#2079', until: 'v2.3.0-beta.3' }, async () => {
     expect(Math.hypot(before.at[0] - now.at[0], before.at[1] - now.at[1]), 'the same place in the middle, cm').toBeLessThan(10);
     expect(Math.abs(now.scale / before.scale - 1), 'the same scale').toBeLessThan(0.1);
   });
@@ -268,7 +268,7 @@ test('camera 3d · a floor created from paint', async ({ plan }) => {
   await steps.tab('paint');
   await steps.rest({ mode: 'paint', volume: true });
   await steps.create('New floor');
-  await known({ issue: 'houseplan-card#2080' }, async () => {
+  await known({ issue: 'houseplan-card#2080', until: 'v2.3.0-beta.3' }, async () => {
     await expect(steps.host.locator('[data-hp="paint-panel"]'), 'one editor is open').toHaveCount(0);
     await steps.rest({ mode: 'plan', volume: false });
     expect(await steps.whole(), 'the new floor is whole').toEqual([]);
