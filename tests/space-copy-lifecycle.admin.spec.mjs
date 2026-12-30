@@ -5,7 +5,7 @@ import { installedRecord, requireHooks } from './lib/contract.mjs';
 import { card, evidence, expectPlanDrawn, stageOf } from './lib/ha-page.mjs';
 import { coordinateWriteFields, planConfig, planLayout, spaceOf, waitForConfig, wsCall } from './lib/ha-ws.mjs';
 import { HP, hp } from './lib/hooks.mjs';
-import { clickFloor, enterEditor, field, gridStep, leaveEditor, openPlan, selectSpace, stage, useTool } from './lib/plan.mjs';
+import { chooseFurniture, clickFloor, enterEditor, field, gridStep, leaveEditor, openPlan, selectSpace, stage, useTool } from './lib/plan.mjs';
 import { visiblePlanSegment } from './lib/visible-plan-target.mjs';
 import { profileWire, attachProfileReceipt } from './lib/panel-profiles.mjs';
 import { restoreSeedAfterEach } from './lib/seed-guard.mjs';
@@ -65,8 +65,7 @@ test('space-copy furniture and decor choices persist all four combinations witho
   const host = await openPlan(page, { space: sourceId });
   await enterEditor(host, 'decor');
   await useTool(host, 'furniture');
-  await host.locator(hp('furniture-category', { id: 'sofa' })).first().click();
-  await host.locator(hp('furniture-item', { id: 'sofa' })).first().click();
+  await chooseFurniture(host, 'sofa', 'sofa');
   const targets=await stage(host).evaluate(visiblePlanSegment,{
     step:await gridStep(host),pixels:80,pattern:[[[0,0],[1,0]],[[.5,.75],[1,.75]],[[0,1.5],[1,1.5]]],
   });

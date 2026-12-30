@@ -11,7 +11,7 @@ import { requireHooks } from '../lib/contract.mjs';
 import { card, evidence, expectPlanDrawn, stageOf } from '../lib/ha-page.mjs';
 import { planConfig, planLayout, waitForConfig } from '../lib/ha-ws.mjs';
 import { HP, hp } from '../lib/hooks.mjs';
-import { centreOf, commitTyped, dragClient, enterEditor, field, hasThicknessTool, leaveEditor, selectSpace, settle, toFloor, typeThickness, useThicknessTool, useTool } from '../lib/plan.mjs';
+import { centreOf, chooseFurniture, commitTyped, dragClient, enterEditor, field, hasThicknessTool, leaveEditor, selectSpace, settle, toFloor, typeThickness, useThicknessTool, useTool } from '../lib/plan.mjs';
 import { clickCm, facts, identities, pixel, showArea, UNITS_PER_CM, wallKey } from '../lib/house-journey.mjs';
 import { seedVariant } from '../lib/ha-ctl.mjs';
 
@@ -217,8 +217,7 @@ test('a home is built from an empty space and survives undo, optimize and a relo
   await step('furniture', async () => {
     await enterEditor(host, 'decor');
     await useTool(host, 'furniture');
-    await host.locator(hp('furniture-category', { id: 'sofa' })).first().click();
-    await host.locator(hp('furniture-item', { id: 'sofa' })).first().click();
+    await chooseFurniture(host, 'sofa', 'sofa');
     await clickCm(page, host, [-60, 150]);
   }, { furniture: [{ symbol: 'sofa', x: -60, y: 150, w: 180, h: 90, angle: 0 }] });
 

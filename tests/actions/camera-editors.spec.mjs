@@ -6,7 +6,7 @@ import { BACKDROP, MODEL } from '../lib/actions-flat.mjs';
 import { expect, near, test } from '../lib/actions.mjs';
 import { Camera, known } from '../lib/camera.mjs';
 import { HP, hp } from '../lib/hooks.mjs';
-import { field } from '../lib/plan.mjs';
+import { chooseFurniture, field } from '../lib/plan.mjs';
 
 /** An editor with a tool on a plan turned by quarters. */
 async function start(plan, editor, tools = [], quarters = 0) {
@@ -159,8 +159,7 @@ test('camera decor · a picture in the hand', async ({ plan }) => {
 });
 test('camera decor · furniture in the hand', async ({ plan }) => {
   const camera = await start(plan, 'decor', ['furniture']);
-  await plan.host.locator(hp('furniture-category', { id: 'sofa' })).first().click();
-  await plan.host.locator(hp('furniture-item', { id: 'sofa' })).first().click();
+  await chooseFurniture(plan.host, 'sofa', 'sofa');
   await camera.around(); // the drag moves the plan and puts nothing down
   const before = await plan.read();
   await camera.click([470, 500]);

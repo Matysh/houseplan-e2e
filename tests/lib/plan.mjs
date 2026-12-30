@@ -74,6 +74,17 @@ export async function leaveEditor(host) {
   await settle(host);
 }
 
+/** The same public category option is behind a listbox in the new library. */
+export async function chooseFurniture(host, category, symbol, { touch = false } = {}) {
+  const filter = host.locator(HP.action('furniture-category-filter')).first();
+  const option = host.locator(hp('furniture-category', { id: category })).first();
+  const press = locator => touch ? locator.tap() : locator.click();
+  await expect.poll(async () => await filter.isVisible() || await option.isVisible()).toBe(true);
+  if (await filter.isVisible() && (await filter.getAttribute('aria-expanded')) !== 'true') await press(filter);
+  await press(option);
+  await press(host.locator(hp('furniture-item', { id: symbol })).first());
+}
+
 export const stage = (host) => host.locator(hp('stage')).first();
 
 /** Zoom through exposed native controls, or the compact panel's native wheel. */

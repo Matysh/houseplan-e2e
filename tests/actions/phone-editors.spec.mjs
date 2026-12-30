@@ -6,7 +6,7 @@ import { expect, near } from '../lib/actions.mjs';
 import { known, stageBox } from '../lib/camera.mjs';
 import { restorePlan } from '../lib/ha-ws.mjs';
 import { HP, hp } from '../lib/hooks.mjs';
-import { field } from '../lib/plan.mjs';
+import { chooseFurniture, field } from '../lib/plan.mjs';
 import { fits, PHONE, SIZES, test } from '../lib/phone.mjs';
 
 const GARDEN = [400, 390, 700, 560];
@@ -71,8 +71,7 @@ for (const size of Object.keys(SIZES)) test.describe(() => {
   test(`phone · put furniture · ${size}`, async ({ plan }) => {
     await plan.open('decor', { show: [360, 300, 760, 640] });
     await plan.tool('furniture');
-    await plan.host.locator(hp('furniture-category', { id: 'sofa' })).first().tap();
-    await plan.host.locator(hp('furniture-item', { id: 'sofa' })).first().tap();
+    await chooseFurniture(plan.host, 'sofa', 'sofa', { touch: true });
     const at = [560, 600];
     expect(await plan.uncovered(at), 'the library leaves a part of the plan free').toBe(true);
     await plan.does(() => plan.click(at), { added: [{ kind: 'furniture', symbol: 'sofa', x: expect.closeTo(470, -0.8), y: expect.closeTo(555, -0.8), w: 180, h: 90 }] });

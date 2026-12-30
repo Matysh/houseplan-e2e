@@ -10,7 +10,7 @@ import { planConfig, spaceOf, waitForConfig } from './lib/ha-ws.mjs';
 import { HP, hp } from './lib/hooks.mjs';
 import {
   centreOf, clickFloor, dragClient, dragFloor, enterEditor, field, gridStep, leaveEditor, openPlan, selectSpace, settle, stage,
-  useTool,
+  chooseFurniture, useTool,
 } from './lib/plan.mjs';
 import { restoreSeedAfterEach } from './lib/seed-guard.mjs';
 import { visiblePlanSegment } from './lib/visible-plan-target.mjs';
@@ -119,8 +119,7 @@ test('a sofa from the furniture palette is placed and kept', async ({ page }, te
   const host = await openPlan(page, { space: YARD });
   await enterEditor(host, 'decor');
   await useTool(host, 'furniture');
-  await host.locator(hp('furniture-category', { id: 'sofa' })).first().click();
-  await host.locator(hp('furniture-item', { id: 'sofa' })).first().click();
+  await chooseFurniture(host, 'sofa', 'sofa');
   const at = await visiblePlacement(host);
   await clickFloor(page, host, at.x, at.y);
   const config = await waitForConfig((c) => added(c, YARD, before, 'furniture').length === 1, { message: 'sofa stored' });
