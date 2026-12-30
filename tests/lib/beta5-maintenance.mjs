@@ -18,6 +18,17 @@ export async function nativeDiagonalMaintenance(page,host,info,spaceId){
  await page.setViewportSize({width:2000,height:1100});
  await settle(host);
  await enterEditor(host,'plan');await useTool(host,'draw');
+ // The earlier drawing can fill the viewport after a camera fit. Use the
+ // public zoom control to leave visible canvas for a separate construction.
+ const zoomOut=host.locator(hp('zoom-out')).first();
+ const stageScale=()=>stage(host).evaluate(svg=>{
+  const {a,b}=svg.getScreenCTM();
+  return Math.hypot(a,b);
+ });
+ const entryScale=await stageScale();
+ for(let count=0;count<3;count++)await zoomOut.click();
+ await settle(host);
+ expect(await stageScale(),'zoom out clears space beside the saved walls').toBeLessThan(entryScale);
  const targets=await stage(host).evaluate(visiblePlanSegment,{step:await gridStep(host),pixels:45,clearInterior:true,
   // Do not align the free endpoint vertically with the rational intersection:
   // that deliberately places it off-grid, for which Optimize legitimately
