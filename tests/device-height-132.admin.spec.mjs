@@ -17,7 +17,7 @@ const settings = host => host.locator(HP.dialog('marker')).first();
 const properties = host => host.locator(hp('properties-panel')).first();
 const device = (host, id) => host.locator(hp('device', { id })).first();
 const strip = (host, id) => host.locator(hp('led-device-select', { id })).first();
-const heightInput = dialog => dialog.getByLabel('Height above floor (3D only)', { exact: true });
+const heightInput = dialog => field(dialog, 'marker-height').or(dialog.getByLabel('Height above floor (3D only)', { exact: true })).first();
 const markerOf = (config, id) => config.markers.find(marker => marker.id === id);
 const stripOf = (config, markerId) => spaceOf(config, SPACE).led_strips.find(shape => shape.marker === markerId);
 
@@ -95,7 +95,11 @@ async function openHeightSettings(page, host, item) {
     await page.mouse.dblclick(at.x, at.y);
   }
   const dialog = settings(host);
-  await dialog.getByRole('button', { name: 'Display on plan', exact: true }).click();
+  const appearance = dialog.locator(hp('settings-section', { kind: 'marker', section: 'appearance' }));
+  const oldDisplay = dialog.getByRole('button', { name: 'Display on plan', exact: true });
+  await expect(appearance.or(oldDisplay).first()).toBeVisible();
+  if (await appearance.isVisible()) await appearance.click();
+  else await oldDisplay.click();
   await expect(heightInput(dialog)).toBeVisible();
   return dialog;
 }
