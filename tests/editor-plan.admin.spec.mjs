@@ -17,7 +17,7 @@ import {
 import { restoreSeedAfterEach } from './lib/seed-guard.mjs';
 import { visiblePlanSegment } from './lib/visible-plan-target.mjs';
 
-requireHooks(test, 'stage@data-grid-step', 'mode-tab', 'field', 'action', 'wall-node', 'room-resize');
+requireHooks(test, 'stage@data-grid-step', 'mode-tab', 'field', 'action', 'wall-node', 'room-resize', 'room-settings');
 restoreSeedAfterEach(test);
 
 const GROUND = 'f1';
@@ -111,9 +111,18 @@ test('a room deleted with its walls kept is created again in the same walls', as
     movedLabel=structuredClone(layout['rl_'+sauna.id]);
   }
 
-  await useTool(host, 'rooms');
-  await useTool(host, 'delete-room');
-  await clickFloor(page, host, centre[0], centre[1]);
+  // Current room settings identify their room by name. Older plans have
+  // indistinguishable controls named only "Room settings": use their tool.
+  const saunaSettings = host.locator(hp('room-settings'))
+    .and(host.getByRole('button', { name: /Room settings.*Sauna/ }));
+  if (await saunaSettings.isVisible()) {
+    await saunaSettings.click();
+    await roomDialog(host).locator(HP.action('room-delete')).click();
+  } else {
+    await useTool(host, 'rooms');
+    await useTool(host, 'delete-room');
+    await clickFloor(page, host, centre[0], centre[1]);
+  }
   const confirm = host.locator(HP.dialogConfirm).filter({ hasText: /delete room, keep walls/i }).first();
   await expect(confirm).toBeVisible();
   await confirm.click();
@@ -183,6 +192,11 @@ test('a room deleted with its walls kept is created again in the same walls', as
 test('a room is resized by dragging its wall', async ({ page }, testInfo) => {
   const yard = roomNamed(spaceOf((await planConfig()).config, YARD), 'Yard');
   const host = await openPlan(page, { space: YARD });
+  const paint = owner => owner.locator(hp('room', { id: yard.id })).first().evaluate(path => {
+    const box = path.getBBox();
+    return { right: box.x + box.width, shape: path.getAttribute('d') };
+  });
+  const beforePaint = await paint(host);
   await enterEditor(host, 'plan');
   await useTool(host, 'rooms');
   await useTool(host, 'resize');
@@ -209,12 +223,13 @@ test('a room is resized by dragging its wall', async ({ page }, testInfo) => {
   expect(newMax * U).toBeCloseTo(maxX * U + 6 * step, 3);
   await evidence(testInfo, page, 'resize-after');
 
-  // after a reload the room is drawn to its new edge
+  // Compare the floor-paint edge in plan units, independent of the camera.
+  // The paint is inside the wall, not on the stored centreline.
   await leaveEditor(host);
+  await expect.poll(async () => (await paint(host)).right - beforePaint.right).toBeCloseTo(6 * step, 2);
+  const afterPaint = await paint(host);
   const fresh = await openPlan(page, { space: YARD });
-  const box = await fresh.locator(hp('room', { id: yard.id })).first().boundingBox();
-  const edgeAt = await toClient(fresh, newMax * U, 0);
-  expect(Math.abs(box.x + box.width - edgeAt.x)).toBeLessThan(4);
+  await expect.poll(() => paint(fresh)).toEqual(afterPaint);
   await evidence(testInfo, page, 'resize-after-reload');
 });
 

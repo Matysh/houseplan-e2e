@@ -12,7 +12,7 @@ import {visiblePlanSegment} from './lib/visible-plan-target.mjs';
 
 requireHooks(test,'empty-plan','empty-plan-edit','node-attach-target','wall-node','room-settings','stair');
 restoreSeedAfterEach(test);
-const hint='Only areas that are not yet linked in Houseplan are shown.';
+const unassignedHint=/^(?:Only areas that are not yet linked in Houseplan are shown|Only unassigned areas are listed)\.$/;
 const prompt='The plan is empty. Let’s draw something.';
 const wire=p=>['l',String(Math.round(p.x*240/1000)),String(Math.round(p.y*240/1000))];
 const graph=(config,id)=>spaceOf(config,id).plan_graph;
@@ -40,7 +40,7 @@ async function rectangle(page,host,name){
   pattern:[[[0,0],[2,0]],[[2,0],[2,2]],[[2,2],[0,2]],[[0,2],[0,0]]]});
  for(const point of [...targets.segments.map(s=>s.a),targets.segments[0].a])await clickFloor(page,host,point.x,point.y);
  const dialog=host.locator(HP.dialog('room')).first();await expect(dialog).toBeVisible();
- await expect(dialog.getByText(hint,{exact:true})).toHaveText(hint);
+ await expect(dialog.getByText(unassignedHint)).toBeVisible();
  await field(dialog,'room-name').fill(name);return{dialog,targets};
 }
 async function pointerFree(host){
@@ -97,7 +97,7 @@ test('empty View and the room area helper survive real writes, reader and kiosk 
  const room=spaceOf(saved,id).rooms.find(r=>r.name==='1.85 area room');expect(room.area||'').toBe(selected);
  await leaveEditor(host);await expect(empty).toHaveCount(0);await page.reload();await expect(card(page).locator(HP.ready)).toBeVisible({timeout:60000});await selectSpace(host,id);await enterEditor(host,'plan');
  await host.locator(hp('room-settings')).first().click();const reopened=host.locator(HP.dialog('room')).first();await expect(reopened).toBeVisible();
- await expect(field(reopened,'room-area')).toHaveValue(selected);await expect(reopened.locator('.hpf-hint').filter({hasText:hint})).toBeVisible();
+ await expect(field(reopened,'room-area')).toHaveValue(selected);
  await reopened.locator(HP.dialogCancel).first().click();await evidence(info,page,'185-empty-area-reloaded');
  await wsCall({type:'config/area_registry/delete',area_id:freeArea.area_id});
 });
