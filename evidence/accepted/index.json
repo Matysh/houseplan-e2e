@@ -1146,11 +1146,11 @@
       }
     },
     "admin/compact-header-polish/editor-column-and-menu.png": {
-      "sha256": "3a2539f1d733b80d58bf8571a2faba5d5c14cf79d53fbdf270cbc0fad7c0bb29",
+      "sha256": "4bacd2ca90854df717f9d38003611ceb3bdc7bbe6aa2eb2eadec84c98eeebb9a",
       "test": "#1371 real HA keeps two ordinary rows and a bounded disclosure with stacked editor controls",
-      "version": "v2.1.3",
-      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
-      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "version": "v2.3.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-e2e/actions/runs/52884703179 (agent): План вписан в экран целиком после выхода из редактора, изменения размера окна и перезагрузки; раньше был сдвинут, увеличен или обрезан (houseplan-card#2082, houseplan-card#2116). Не объявлено в журнале выпуска; принято решением владельца (Matysh) 2026-12-31 09:05 MSK.",
+      "acceptedAt": "2026-12-31T06:07:40.939Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -1198,11 +1198,11 @@
       }
     },
     "admin/device-settings-scroll/device-scroll-1000.png": {
-      "sha256": "a2a9b5023e1f20f870536dba8dab90ae4419f564bbc9f327ef0cbdfc13a366d3",
+      "sha256": "cd3f422e1b70aefbc7c63bb6f683661b83dc984357fbc7bb1305c7f163d68fbd",
       "test": "device settings keep navigation and draft while native pane scroll and dropdowns remain usable",
-      "version": "v2.3.0-beta.3",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/2047#issuecomment-8175008613 (Codex): Масштаб теперь показан в панели действий устройства, из которой открывается геометрия.",
-      "acceptedAt": "2026-12-29T06:41:34.210Z",
+      "version": "v2.3.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-e2e/actions/runs/52884703179 (agent): Те же перегруппированные окна настроек (houseplan-card#2053) в других сценариях: новые заголовки, разделы и порядок полей. Не объявлено в журнале выпуска; принято решением владельца (Matysh) 2026-12-31 09:05 MSK.",
+      "acceptedAt": "2026-12-31T06:07:40.939Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -1211,11 +1211,11 @@
       }
     },
     "admin/device-settings-scroll/device-scroll-1280.png": {
-      "sha256": "de80aaedd59bfca3241f8257d5ec5c14de9fc29c14274228d4cddfa4d8391045",
+      "sha256": "35080af2957016a633024ad364d52411bcd298fbd32922e1ea2986c7e6866030",
       "test": "device settings keep navigation and draft while native pane scroll and dropdowns remain usable",
-      "version": "v2.3.0-beta.3",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/2047#issuecomment-8175008613 (Codex): В шапке появилась кнопка редактора «Покраска».",
-      "acceptedAt": "2026-12-29T06:41:34.210Z",
+      "version": "v2.3.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-e2e/actions/runs/52884703179 (agent): Те же перегруппированные окна настроек (houseplan-card#2053) в других сценариях: новые заголовки, разделы и порядок полей. Не объявлено в журнале выпуска; принято решением владельца (Matysh) 2026-12-31 09:05 MSK.",
+      "acceptedAt": "2026-12-31T06:07:40.939Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -1224,11 +1224,11 @@
       }
     },
     "admin/device-settings-scroll/device-scroll-390.png": {
-      "sha256": "f3ea02e36b3c8026fc40dda339f35f5d751cd8fa93b0b524be3594e37a56af12",
+      "sha256": "289229c5b11b3fe2ab95bc51911c14b468eeb1d5f36d37285acfdeaed967778c",
       "test": "device settings keep navigation and draft while native pane scroll and dropdowns remain usable",
-      "version": "v2.1.3",
-      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
-      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "version": "v2.3.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-e2e/actions/runs/52884703179 (agent): Те же перегруппированные окна настроек (houseplan-card#2053) в других сценариях: новые заголовки, разделы и порядок полей. Не объявлено в журнале выпуска; принято решением владельца (Matysh) 2026-12-31 09:05 MSK.",
+      "acceptedAt": "2026-12-31T06:07:40.939Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -1302,11 +1302,11 @@
       }
     },
     "admin/editor-decor/backdrop-after-reload.png": {
-      "sha256": "363cf0934fd668ded80edbf6477f5877273138c264d2de64e8b49a2ee46a54ba",
+      "sha256": "d3bb4cc02414f53a25e5558f6295017ad98fc4d1835d06d337cf59b50642532b",
       "test": "the backdrop image of a space is moved in its own tool",
-      "version": "v2.2.1-beta.2",
-      "decision": "houseplan-card#1948, решение владельца, 25.12.2026 (agent): На этаже со стенами 0 см двери и окна без привязки к стене скрыты в просмотре, план крупнее.",
-      "acceptedAt": "2026-12-25T17:31:40.979Z",
+      "version": "v2.3.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-e2e/actions/runs/52884703179 (agent): План вписан в экран целиком после выхода из редактора, изменения размера окна и перезагрузки; раньше был сдвинут, увеличен или обрезан (houseplan-card#2082, houseplan-card#2116). Не объявлено в журнале выпуска; принято решением владельца (Matysh) 2026-12-31 09:05 MSK.",
+      "acceptedAt": "2026-12-31T06:07:40.939Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -1341,11 +1341,11 @@
       }
     },
     "admin/editor-decor/furniture-after-reload.png": {
-      "sha256": "7e2b4a48e2889e144aba98c237fb15d68082a187264ce50f8bbecbb05080d825",
+      "sha256": "0045ad564943dcf87033cb5c149908c840dc9ac446319597e6e4191ee3f3f031",
       "test": "a sofa from the furniture palette is placed and kept",
-      "version": "v2.2.0-beta.6",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/1923#issuecomment-7996168515 (agent): Объекты после перетаскивания и копирования стоят в другом месте: тот же жест теста теперь даёт другое число сантиметров, потому что клетка стала фиксированной.",
-      "acceptedAt": "2026-12-23T14:25:45.623Z",
+      "version": "v2.3.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-e2e/actions/runs/52884703179 (agent): Диван, текст и линия поставлены выше: сценарий выбирает свободное место плана, а его часть занимает новая библиотека мебели (houseplan-card#2117). После перезагрузки предметы на месте. Не объявлено в журнале выпуска; принято решением владельца (Matysh) 2026-12-31 09:05 MSK.",
+      "acceptedAt": "2026-12-31T06:07:40.939Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -1354,11 +1354,11 @@
       }
     },
     "admin/editor-decor/furniture-placed.png": {
-      "sha256": "8c99a0d9a58f95e085abfb7cbb2d8600d409540d56c25690c22958d18ce7fee8",
+      "sha256": "f4b45b2db0935e4fd638f64ba7c819660fb9a78742b0885a90f8e18bf8753d81",
       "test": "a sofa from the furniture palette is placed and kept",
-      "version": "v2.2.0-beta.6",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/1923#issuecomment-7996168515 (agent): Редактор оформления с подложкой: над подсказкой появилась кнопка Set distance, план чуть меньше (128 % вместо 130 %).",
-      "acceptedAt": "2026-12-23T14:25:45.623Z",
+      "version": "v2.3.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-e2e/actions/runs/52884703179 (agent): Диван, текст и линия поставлены выше: сценарий выбирает свободное место плана, а его часть занимает новая библиотека мебели (houseplan-card#2117). После перезагрузки предметы на месте. Не объявлено в журнале выпуска; принято решением владельца (Matysh) 2026-12-31 09:05 MSK.",
+      "acceptedAt": "2026-12-31T06:07:40.939Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -1523,11 +1523,11 @@
       }
     },
     "admin/editor-devices/device-settings.png": {
-      "sha256": "953ac50368ae91e3e47176d86dff77db133aec8444908de94748d2174545fbd4",
+      "sha256": "b69a345f876b9943cf4bc9713ff2b263021c3912cf0d2d028b93a3701dc67db1",
       "test": "a device is moved with undo and redo, renamed and copied, and the plan keeps it",
-      "version": "v2.3.0-beta.3",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/2047#issuecomment-8175008613 (Codex): В шапке появилась кнопка редактора «Покраска».",
-      "acceptedAt": "2026-12-29T06:41:34.210Z",
+      "version": "v2.3.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-e2e/actions/runs/52884703179 (agent): Те же перегруппированные окна настроек (houseplan-card#2053) в других сценариях: новые заголовки, разделы и порядок полей. Не объявлено в журнале выпуска; принято решением владельца (Matysh) 2026-12-31 09:05 MSK.",
+      "acceptedAt": "2026-12-31T06:07:40.939Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -1640,11 +1640,11 @@
       }
     },
     "admin/editor-plan/beta5-room-label-delete-history.png": {
-      "sha256": "b21fe5f968b3453f48fb43e72279b439d89db854b192b692b42084296d8cd555",
+      "sha256": "89fb17bd37fe2c7a8a1f1ec7ba3d928f01bb236df32949415a9f02bff7f413b4",
       "test": "a room deleted with its walls kept is created again in the same walls",
-      "version": "v2.2.0-beta.6",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/1923#issuecomment-7996168515 (agent): Сетка редакторов: точки чаще или реже в зависимости от масштаба, шаг больше не равен клетке 5 см; объекты, поставленные тестом, встают на новую сетку. Похоже на #1844 (шаг привязки и адаптивная сетка).",
-      "acceptedAt": "2026-12-23T14:25:45.623Z",
+      "version": "v2.3.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-e2e/actions/runs/52884703179 (agent): 28 точек чуть другого оттенка у стены и узлов, на глаз не видно; повторяется с v2.3.0-beta.4, точная причина не установлена. Не объявлено в журнале выпуска; принято решением владельца (Matysh) 2026-12-31 09:05 MSK.",
+      "acceptedAt": "2026-12-31T06:07:40.939Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -1744,11 +1744,11 @@
       }
     },
     "admin/editor-plan/room-deleted.png": {
-      "sha256": "e22e9ac58c825032e18eee51b01b8a6d353567afde5e7f39fd2713b3e39ebe66",
+      "sha256": "0e6c35ad3fddb435de53e196692c5b17a1d5c1fb6d4795c653b49f506c1ece17",
       "test": "a room deleted with its walls kept is created again in the same walls",
-      "version": "v2.2.0-beta.6",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/1923#issuecomment-7996168515 (agent): Сетка редакторов: точки чаще или реже в зависимости от масштаба, шаг больше не равен клетке 5 см; объекты, поставленные тестом, встают на новую сетку. Похоже на #1844 (шаг привязки и адаптивная сетка).",
-      "acceptedAt": "2026-12-23T14:25:45.623Z",
+      "version": "v2.3.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-e2e/actions/runs/52884703179 (agent): 28 точек чуть другого оттенка у стены и узлов, на глаз не видно; повторяется с v2.3.0-beta.4, точная причина не установлена. Не объявлено в журнале выпуска; принято решением владельца (Matysh) 2026-12-31 09:05 MSK.",
+      "acceptedAt": "2026-12-31T06:07:40.939Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -1809,11 +1809,11 @@
       }
     },
     "admin/editor-plan/walls-room-dialog.png": {
-      "sha256": "4e69892bbd16e64c41efbfd22c513eda179b7f2a04752a9a40b61562f5bed0e8",
+      "sha256": "36e561c316b0dc38834676dde83e240b068834c38be587d38ecc1840ce1db251",
       "test": "walls drawn into a closed contour become a saved room",
-      "version": "v2.3.0-beta.3",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/2047#issuecomment-8175008613 (Codex): Подсказки, быстрые действия и масштаб редактора плана перенесены в панель снизу.",
-      "acceptedAt": "2026-12-29T06:41:34.210Z",
+      "version": "v2.3.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-e2e/actions/runs/52884703179 (agent): Те же перегруппированные окна настроек (houseplan-card#2053) в других сценариях: новые заголовки, разделы и порядок полей. Не объявлено в журнале выпуска; принято решением владельца (Matysh) 2026-12-31 09:05 MSK.",
+      "acceptedAt": "2026-12-31T06:07:40.939Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -1848,11 +1848,11 @@
       }
     },
     "admin/editor-plan/zero-wall-view.png": {
-      "sha256": "67a6a4171da4a02fa68651a27b321d309b160f1b88a53aea150e7482abc40e6a",
+      "sha256": "c8a27afa275fa7780122c37bedbb0b3d0ec40dee0033f5bae958f372ae360ccf",
       "test": "a zero-thickness wall is drawn and kept as an axis without a body",
-      "version": "v2.1.3",
-      "decision": "houseplan-card#1920: first baseline, frames reviewed by the task agent",
-      "acceptedAt": "2026-12-22T23:03:36.962Z",
+      "version": "v2.3.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-e2e/actions/runs/52884703179 (agent): План вписан в экран целиком после выхода из редактора, изменения размера окна и перезагрузки; раньше был сдвинут, увеличен или обрезан (houseplan-card#2082, houseplan-card#2116). Не объявлено в журнале выпуска; принято решением владельца (Matysh) 2026-12-31 09:05 MSK.",
+      "acceptedAt": "2026-12-31T06:07:40.939Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -2030,11 +2030,11 @@
       }
     },
     "admin/natural-lighting/constant-ambient-preserved.png": {
-      "sha256": "9b7e4df02f33bf0cb0bb891e3a2f65542356c351f8c09ead8153c6311a646cd7",
+      "sha256": "50ac5fa67b1b8f4cc263daaf4b2e68f18c8312ebc633b8642936d20e41304a4d",
       "test": "natural lighting saves a separate ambient preset and preserves it in backups",
-      "version": "v2.3.0-beta.3",
-      "decision": "houseplan-e2e#261 (Codex): Добавлен снимок раздела освещения с постоянным светом в сумерках и выключенными лучами.",
-      "acceptedAt": "2026-12-29T06:41:34.210Z",
+      "version": "v2.3.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-e2e/actions/runs/52884703179 (agent): Те же перегруппированные окна настроек (houseplan-card#2053) в других сценариях: новые заголовки, разделы и порядок полей. Не объявлено в журнале выпуска; принято решением владельца (Matysh) 2026-12-31 09:05 MSK.",
+      "acceptedAt": "2026-12-31T06:07:40.939Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -2407,11 +2407,11 @@
       }
     },
     "admin/room-face-spurs/dangling-wall-after-real-reload.png": {
-      "sha256": "35bf48352016daa4b1b24b206a57e481caba419119c1c6d337c54699e00bdf62",
+      "sha256": "878e548915f24703fc5fb0fcd27bfbf42d1876bb7ffea0d3335103f81b6de104",
       "test": "a closed contour with a dangling wall creates one room without changing the wall or opening",
-      "version": "v2.3.0-beta.3",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/2047#issuecomment-8175008613 (Codex): Синтетическое пространство получило собственный стандартный фон после переноса фоновых настроек по пространствам. Геометрия проёма и стены совпала.",
-      "acceptedAt": "2026-12-29T06:41:34.210Z",
+      "version": "v2.3.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-e2e/actions/runs/52884703179 (agent): План вписан в экран целиком после выхода из редактора, изменения размера окна и перезагрузки; раньше был сдвинут, увеличен или обрезан (houseplan-card#2082, houseplan-card#2116). Не объявлено в журнале выпуска; принято решением владельца (Matysh) 2026-12-31 09:05 MSK.",
+      "acceptedAt": "2026-12-31T06:07:40.939Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -2511,11 +2511,11 @@
       }
     },
     "admin/selective-invalidation/save-real-ack-held.png": {
-      "sha256": "28291d51c068198260f997e288127fccc3157c59c3685c420050369ac25d82e8",
+      "sha256": "725183fd2fad63c27223beff36c418f727e6e8310aa29dc0a38cc3fab9663caf",
       "test": "Save remains pending until its real HA ACK, then closes and survives reload",
-      "version": "v2.3.0-beta.3",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/2047#issuecomment-8175008613 (Codex): В настройках пространства видны раздельные вкладки освещения и фона.",
-      "acceptedAt": "2026-12-29T06:41:34.210Z",
+      "version": "v2.3.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-e2e/actions/runs/52884703179 (agent): Те же перегруппированные окна настроек (houseplan-card#2053) в других сценариях: новые заголовки, разделы и порядок полей. Не объявлено в журнале выпуска; принято решением владельца (Matysh) 2026-12-31 09:05 MSK.",
+      "acceptedAt": "2026-12-31T06:07:40.939Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -2524,11 +2524,11 @@
       }
     },
     "admin/selective-invalidation/save-real-ack-reloaded.png": {
-      "sha256": "7d82b26e66d2783935962f544beb195183d6b803dc50d24f59a587948be99e20",
+      "sha256": "5591d7d4d5e4e6e1674194fa7c1978337a53378f8b19b1ee204fda88646a05ff",
       "test": "Save remains pending until its real HA ACK, then closes and survives reload",
-      "version": "v2.3.0-beta.3",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/2047#issuecomment-8175008613 (Codex): В настройках пространства видны раздельные вкладки освещения и фона.",
-      "acceptedAt": "2026-12-29T06:41:34.210Z",
+      "version": "v2.3.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-e2e/actions/runs/52884703179 (agent): Те же перегруппированные окна настроек (houseplan-card#2053) в других сценариях: новые заголовки, разделы и порядок полей. Не объявлено в журнале выпуска; принято решением владельца (Matysh) 2026-12-31 09:05 MSK.",
+      "acceptedAt": "2026-12-31T06:07:40.939Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -2537,11 +2537,11 @@
       }
     },
     "admin/selective-invalidation/save-real-refusal.png": {
-      "sha256": "37d661977d7d0b23142f95d40b5eaf1e0c3f598702a3f592e5db75a29dd2fd2a",
+      "sha256": "8893b636a756be56936768a4133e5693ded22b296fb0c3c1c09c9469416595de",
       "test": "a confirmed Save refusal leaves server truth intact and does not poison subsequent Copy and history",
-      "version": "v2.3.0-beta.3",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/2047#issuecomment-8175008613 (Codex): В настройках пространства видны раздельные вкладки освещения и фона.",
-      "acceptedAt": "2026-12-29T06:41:34.210Z",
+      "version": "v2.3.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-e2e/actions/runs/52884703179 (agent): Те же перегруппированные окна настроек (houseplan-card#2053) в других сценариях: новые заголовки, разделы и порядок полей. Не объявлено в журнале выпуска; принято решением владельца (Matysh) 2026-12-31 09:05 MSK.",
+      "acceptedAt": "2026-12-31T06:07:40.939Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -2550,11 +2550,11 @@
       }
     },
     "admin/settings/general-after-reload.png": {
-      "sha256": "b0493e109a310d78ace459c91df0477ed94e4c28b6f21d4c14d4fb9f341f5d33",
+      "sha256": "cd2ad6b5e14403919265d1ce3cafb3618d3c6aece399fb28bcb40e9c08870648",
       "test": "General settings: a toggle is saved for the whole installation",
-      "version": "v2.3.0-beta.3",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/2047#issuecomment-8175008613 (Codex): Общие настройки пересобраны после переноса настроек света и фона в пространства.",
-      "acceptedAt": "2026-12-29T06:41:34.210Z",
+      "version": "v2.3.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-e2e/actions/runs/52884703179 (agent): Те же перегруппированные окна настроек (houseplan-card#2053) в других сценариях: новые заголовки, разделы и порядок полей. Не объявлено в журнале выпуска; принято решением владельца (Matysh) 2026-12-31 09:05 MSK.",
+      "acceptedAt": "2026-12-31T06:07:40.939Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -2563,11 +2563,11 @@
       }
     },
     "admin/settings/general-changed.png": {
-      "sha256": "90441b8ccf800c2d5d1db105681f14e4c5bb250942e2efc45ca9f400809cb1a1",
+      "sha256": "a2fb69fff9ee9561303e24ba10106ddfe295528926670df50143547b6f185c98",
       "test": "General settings: a toggle is saved for the whole installation",
-      "version": "v2.3.0-beta.3",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/2047#issuecomment-8175008613 (Codex): Общие настройки пересобраны после переноса настроек света и фона в пространства.",
-      "acceptedAt": "2026-12-29T06:41:34.210Z",
+      "version": "v2.3.0-beta.6",
+      "decision": "houseplan-card#2053 (agent): Новые заголовки окон настроек, порядок разделов и группировка полей; фокус на тех же элементах.",
+      "acceptedAt": "2026-12-31T06:07:40.939Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -2576,11 +2576,11 @@
       }
     },
     "admin/settings/marker-after-reload.png": {
-      "sha256": "80acb8ac915b13906324904ebe8f6cd75c575b3c7664511c6d9eac2305959ba9",
+      "sha256": "0e01f1b8df5bc6d6cfb30748c47e1a734ca939f29541738143ee056a4ac20f07",
       "test": "Device on the plan: a new display is saved and shown again",
-      "version": "v2.3.0-beta.3",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/2047#issuecomment-8175008613 (Codex): В шапке появилась кнопка редактора «Покраска».",
-      "acceptedAt": "2026-12-29T06:41:34.210Z",
+      "version": "v2.3.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-e2e/actions/runs/52884703179 (agent): Те же перегруппированные окна настроек (houseplan-card#2053) в других сценариях: новые заголовки, разделы и порядок полей. Не объявлено в журнале выпуска; принято решением владельца (Matysh) 2026-12-31 09:05 MSK.",
+      "acceptedAt": "2026-12-31T06:07:40.939Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -2589,11 +2589,11 @@
       }
     },
     "admin/settings/marker-display-changed.png": {
-      "sha256": "11bfa4a3b602aa490ab12ae2a0fb66f70a030087654cc2b41a38ca3ac8ca8a73",
+      "sha256": "b5a7570799c0fef92753acbe8d0b7f199cbe31eab59585fcb8e73595aab21de1",
       "test": "Device on the plan: a new display is saved and shown again",
-      "version": "v2.3.0-beta.3",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/2047#issuecomment-8175008613 (Codex): В шапке появилась кнопка редактора «Покраска».",
-      "acceptedAt": "2026-12-29T06:41:34.210Z",
+      "version": "v2.3.0-beta.6",
+      "decision": "houseplan-card#2053 (agent): Новые заголовки окон настроек, порядок разделов и группировка полей; фокус на тех же элементах.",
+      "acceptedAt": "2026-12-31T06:07:40.939Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -2615,11 +2615,11 @@
       }
     },
     "admin/settings/room-renamed.png": {
-      "sha256": "0396e4dce9026c724f5915b2ec87214144ec4ec42d90ccde404abf29019950d9",
+      "sha256": "b6326e881d7bffec6c2a62f68a618bb37c83a0f75a564631e05888b0e09ec495",
       "test": "Room settings: a renamed room shows its new name on the plan",
-      "version": "v2.2.0-beta.6",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/1923#issuecomment-7996168515 (agent): Панель свойств и быстрые действия: ненужные поля скрыты, вверху корзина, внизу Cancel и Save, в шапке выбор шага, нет кнопки Thickness, карточка мебели на узком экране стала строкой кнопок. Похоже на #1924.",
-      "acceptedAt": "2026-12-23T14:25:45.623Z",
+      "version": "v2.3.0-beta.6",
+      "decision": "houseplan-card#2053 (agent): Новые заголовки окон настроек, порядок разделов и группировка полей; фокус на тех же элементах.",
+      "acceptedAt": "2026-12-31T06:07:40.939Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -2628,11 +2628,11 @@
       }
     },
     "admin/settings/settings-focus-dark.png": {
-      "sha256": "bb0e8128452bf0efe8e6bfb2a09670ffd08f3bc2441eb9624117c4b8455596d4",
+      "sha256": "7d04ffbddcfe7672357c5da0d7bf3041e38c0b5aa28aadea77404150be255652",
       "test": "#1428 real settings chips and compass retain one native Tab border",
-      "version": "v2.3.0-beta.3",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/2047#issuecomment-8175008613 (Codex): В настройках пространства открывается отдельный раздел освещения с выбором режима, копированием и направлением севера.",
-      "acceptedAt": "2026-12-29T06:41:34.210Z",
+      "version": "v2.3.0-beta.6",
+      "decision": "houseplan-card#2053 (agent): Новые заголовки окон настроек, порядок разделов и группировка полей; фокус на тех же элементах.",
+      "acceptedAt": "2026-12-31T06:07:40.939Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -2641,11 +2641,11 @@
       }
     },
     "admin/settings/settings-focus-light.png": {
-      "sha256": "7c7434dd4cf540952460005fb3825a76ad5cf11e5406daea42ec04a9be4d4730",
+      "sha256": "023e02014457c720e86dfef51b06f6bfa5eb3147e9b3adce31cebe9d42795b6a",
       "test": "#1428 real settings chips and compass retain one native Tab border",
-      "version": "v2.3.0-beta.3",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/2047#issuecomment-8175008613 (Codex): В настройках пространства открывается отдельный раздел освещения с выбором режима, копированием и направлением севера.",
-      "acceptedAt": "2026-12-29T06:41:34.210Z",
+      "version": "v2.3.0-beta.6",
+      "decision": "houseplan-card#2053 (agent): Новые заголовки окон настроек, порядок разделов и группировка полей; фокус на тех же элементах.",
+      "acceptedAt": "2026-12-31T06:07:40.939Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -2667,11 +2667,11 @@
       }
     },
     "admin/settings/space-renamed.png": {
-      "sha256": "4cae06c94bb198fba828e18e329a081e40be84d52db1c841962217aa7e01c7b9",
+      "sha256": "927df4ea3357f25eb853c4bd4e293240791bc2770eda78870be8b48f1f5e5ef5",
       "test": "Space settings: a renamed space keeps its new name",
-      "version": "v2.3.0-beta.3",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/2047#issuecomment-8175008613 (Codex): В настройках пространства видны раздельные вкладки освещения и фона.",
-      "acceptedAt": "2026-12-29T06:41:34.210Z",
+      "version": "v2.3.0-beta.6",
+      "decision": "houseplan-card#2053 (agent): Новые заголовки окон настроек, порядок разделов и группировка полей; фокус на тех же элементах.",
+      "acceptedAt": "2026-12-31T06:07:40.939Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -2680,11 +2680,11 @@
       }
     },
     "admin/space-copy-lifecycle/copy-cancel-returned-settings.png": {
-      "sha256": "7e79f0cbaa6a5dac0dc365ce9421e2a3f75179b7ba5be0dbd5eade6d6c5f57de",
+      "sha256": "84074d6dc59155220a713caa7b96d0031a38063dd3f0e02ce8f3d1a0c82ecb73",
       "test": "space-copy name survives the retired HA settings shell and Cancel keeps configuration",
-      "version": "v2.3.0-beta.3",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/2047#issuecomment-8175008613 (Codex): В настройках пространства видны раздельные вкладки освещения и фона.",
-      "acceptedAt": "2026-12-29T06:41:34.210Z",
+      "version": "v2.3.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-e2e/actions/runs/52884703179 (agent): Те же перегруппированные окна настроек (houseplan-card#2053) в других сценариях: новые заголовки, разделы и порядок полей. Не объявлено в журнале выпуска; принято решением владельца (Matysh) 2026-12-31 09:05 MSK.",
+      "acceptedAt": "2026-12-31T06:07:40.939Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -2706,11 +2706,11 @@
       }
     },
     "admin/space-copy-lifecycle/copy-composition-01-after-reload.png": {
-      "sha256": "ac951ce6a030cae18c639cf250eb8a7f0bd9039722cea406f2b9ef87a01e45e1",
+      "sha256": "2dacd2d23e9f58d23cb76488367f750e325f29791100be815aac66d2edd69c55",
       "test": "space-copy furniture and decor choices persist all four combinations without changing the source",
-      "version": "v2.2.1-beta.2",
-      "decision": "houseplan-card#1951, решение владельца, 25.12.2026 (agent): План вписан вместе со стенами нулевой толщины: чертёж виден целиком, состав прежний.",
-      "acceptedAt": "2026-12-25T17:31:40.979Z",
+      "version": "v2.3.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-e2e/actions/runs/52884703179 (agent): Диван, текст и линия поставлены выше: сценарий выбирает свободное место плана, а его часть занимает новая библиотека мебели (houseplan-card#2117). После перезагрузки предметы на месте. Не объявлено в журнале выпуска; принято решением владельца (Matysh) 2026-12-31 09:05 MSK.",
+      "acceptedAt": "2026-12-31T06:07:40.939Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -2719,11 +2719,11 @@
       }
     },
     "admin/space-copy-lifecycle/copy-composition-10-after-reload.png": {
-      "sha256": "c6ab9b3da4b1b1634e034ba01e6cdcd5f3734b41f16c968cf0ba9b6b499de8cc",
+      "sha256": "7fd886740fe23328d88c3b95de27d853191b944e16f9a015f9ae859f509d8a9b",
       "test": "space-copy furniture and decor choices persist all four combinations without changing the source",
-      "version": "v2.2.1-beta.2",
-      "decision": "houseplan-card#1951, решение владельца, 25.12.2026 (agent): План вписан вместе со стенами нулевой толщины: чертёж виден целиком, состав прежний.",
-      "acceptedAt": "2026-12-25T17:31:40.979Z",
+      "version": "v2.3.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-e2e/actions/runs/52884703179 (agent): Диван, текст и линия поставлены выше: сценарий выбирает свободное место плана, а его часть занимает новая библиотека мебели (houseplan-card#2117). После перезагрузки предметы на месте. Не объявлено в журнале выпуска; принято решением владельца (Matysh) 2026-12-31 09:05 MSK.",
+      "acceptedAt": "2026-12-31T06:07:40.939Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -2732,11 +2732,11 @@
       }
     },
     "admin/space-copy-lifecycle/copy-composition-11-after-reload.png": {
-      "sha256": "427732a7a1a36e047bd5d12adee02c78c4a979bab8c13e9f8c8cf58ccb635034",
+      "sha256": "3bacf9c82ac6ff4f08348320c2a046c79c6009fa83bc5a7a46654d6f1220bb06",
       "test": "space-copy furniture and decor choices persist all four combinations without changing the source",
-      "version": "v2.2.1-beta.2",
-      "decision": "houseplan-card#1951, решение владельца, 25.12.2026 (agent): План вписан вместе со стенами нулевой толщины: чертёж виден целиком, состав прежний.",
-      "acceptedAt": "2026-12-25T17:31:40.979Z",
+      "version": "v2.3.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-e2e/actions/runs/52884703179 (agent): Диван, текст и линия поставлены выше: сценарий выбирает свободное место плана, а его часть занимает новая библиотека мебели (houseplan-card#2117). После перезагрузки предметы на месте. Не объявлено в журнале выпуска; принято решением владельца (Matysh) 2026-12-31 09:05 MSK.",
+      "acceptedAt": "2026-12-31T06:07:40.939Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -2758,11 +2758,11 @@
       }
     },
     "admin/spaces/beta5-space-delete-undone.png": {
-      "sha256": "d2bb91a3507947f56bad36bcfb25e12daa0229a06b5d54e6a33615006a96166c",
+      "sha256": "d54cc14bbedb846067861955c073117e5f1f9647bb7391294908b288c4fcc4a3",
       "test": "a space is added, kept after a reload, and deleted again",
-      "version": "v2.3.0-beta.3",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/2047#issuecomment-8175008613 (Codex): Общие настройки пересобраны после переноса настроек света и фона в пространства.",
-      "acceptedAt": "2026-12-29T06:41:34.210Z",
+      "version": "v2.3.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-e2e/actions/runs/52884703179 (agent): Те же перегруппированные окна настроек (houseplan-card#2053) в других сценариях: новые заголовки, разделы и порядок полей. Не объявлено в журнале выпуска; принято решением владельца (Matysh) 2026-12-31 09:05 MSK.",
+      "acceptedAt": "2026-12-31T06:07:40.939Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -2771,11 +2771,11 @@
       }
     },
     "admin/spaces/space-add-dialog.png": {
-      "sha256": "bce322debe2fdfe54c6773fc44f2bf234bcd70fd39a67e71f3f0c9d3b5bbf565",
+      "sha256": "6c0ce56b7c9fc9550c39f663fecf5b01bf3868462628ad1493c8a4dd663bc0d9",
       "test": "a space is added, kept after a reload, and deleted again",
-      "version": "v2.3.0-beta.3",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/2047#issuecomment-8175008613 (Codex): В настройках пространства видны раздельные вкладки освещения и фона.",
-      "acceptedAt": "2026-12-29T06:41:34.210Z",
+      "version": "v2.3.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-e2e/actions/runs/52884703179 (agent): Те же перегруппированные окна настроек (houseplan-card#2053) в других сценариях: новые заголовки, разделы и порядок полей. Не объявлено в журнале выпуска; принято решением владельца (Matysh) 2026-12-31 09:05 MSK.",
+      "acceptedAt": "2026-12-31T06:07:40.939Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -2797,11 +2797,11 @@
       }
     },
     "admin/spaces/space-delete-confirm.png": {
-      "sha256": "d3b37287dad0518a34bbd4a400be59d30d7564845fc65d71e54bc756b13f3d96",
+      "sha256": "6fa4dbe0c0c7a2c2dc3bcc15993c55c4d4e8e24f4c9b6ad41f61ff1acb2fde38",
       "test": "a space is added, kept after a reload, and deleted again",
-      "version": "v2.3.0-beta.3",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/2047#issuecomment-8175008613 (Codex): В настройках пространства видны раздельные вкладки освещения и фона.",
-      "acceptedAt": "2026-12-29T06:41:34.210Z",
+      "version": "v2.3.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-e2e/actions/runs/52884703179 (agent): Те же перегруппированные окна настроек (houseplan-card#2053) в других сценариях: новые заголовки, разделы и порядок полей. Не объявлено в журнале выпуска; принято решением владельца (Matysh) 2026-12-31 09:05 MSK.",
+      "acceptedAt": "2026-12-31T06:07:40.939Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -3070,11 +3070,11 @@
       }
     },
     "first-run-admin/first-space/beta5-native-diagonal-saved.png": {
-      "sha256": "749421387262f5eeab6f56d08f1a575895e1867de61bafff1ce9af8326e905e0",
+      "sha256": "9c2422ed94021c432bc177e82ee6e5780d25bde32fee49f0c24efd3a4d43baa9",
       "test": "from the sidebar page to a saved first space without any image",
-      "version": "v2.3.0-beta.3",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/2047#issuecomment-8175008613 (Codex): При редактировании плана подсказки у нижнего края, а при наличии боковой панели в ней видна иллюстрация пустого выбора.",
-      "acceptedAt": "2026-12-29T05:30:07.812Z",
+      "version": "v2.3.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-e2e/actions/runs/52884703179 (agent): Новое первое пространство открывается без лишнего увеличения, после перезагрузки стены вписаны в экран (houseplan-card#2081, houseplan-card#2116); на кадре диагонали сценарий ещё и рисует стены в другом месте (houseplan-e2e#269). Не объявлено в журнале выпуска; принято решением владельца (Matysh) 2026-12-31 09:05 MSK.",
+      "acceptedAt": "2026-12-31T06:07:40.939Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -3083,11 +3083,11 @@
       }
     },
     "first-run-admin/first-space/beta5-native-optimize-no-op.png": {
-      "sha256": "049bace4dc96a4b6514289d3e6af35428139b48db87ac51a68eb2751a794b0e9",
+      "sha256": "71f4c7e2e3e4ae158e9280abffcff6c9d8231ca6c7f7f56664df77de05afd5b9",
       "test": "from the sidebar page to a saved first space without any image",
-      "version": "v2.3.0-beta.3",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/2047#issuecomment-8175008613 (Codex): В общих настройках изменился список разделов после переноса настроек по пространствам, а в шапке появилась «Покраска». Диалог оптимизации показывает тот же итог.",
-      "acceptedAt": "2026-12-29T05:30:07.812Z",
+      "version": "v2.3.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-e2e/actions/runs/52884703179 (agent): Те же перегруппированные окна настроек (houseplan-card#2053) в других сценариях: новые заголовки, разделы и порядок полей. Не объявлено в журнале выпуска; принято решением владельца (Matysh) 2026-12-31 09:05 MSK.",
+      "acceptedAt": "2026-12-31T06:07:40.939Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -3109,11 +3109,11 @@
       }
     },
     "first-run-admin/first-space/exact-first-space-moved.png": {
-      "sha256": "6564dd3852fbd7fddc67888905bc9c400eea8fa7b2ce82d8f333bf1fb2e5afd6",
+      "sha256": "5f20e38d2003995e62ae0acfd3b7b3ac5b7298de9098536b7a9c8466383967d5",
       "test": "from the sidebar page to a saved first space without any image",
-      "version": "v2.3.0-beta.3",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/2047#issuecomment-8175008613 (Codex): При редактировании плана подсказки у нижнего края, а при наличии боковой панели в ней видна иллюстрация пустого выбора.",
-      "acceptedAt": "2026-12-29T05:30:07.812Z",
+      "version": "v2.3.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-e2e/actions/runs/52884703179 (agent): Новое первое пространство открывается без лишнего увеличения, после перезагрузки стены вписаны в экран (houseplan-card#2081, houseplan-card#2116); на кадре диагонали сценарий ещё и рисует стены в другом месте (houseplan-e2e#269). Не объявлено в журнале выпуска; принято решением владельца (Matysh) 2026-12-31 09:05 MSK.",
+      "acceptedAt": "2026-12-31T06:07:40.939Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -3122,11 +3122,11 @@
       }
     },
     "first-run-admin/first-space/exact-first-space-reloaded.png": {
-      "sha256": "22b412514c59879735f8f92c887d87ed36239efde10160efc69bbcd484298b23",
+      "sha256": "4f8ad94d2d5cef8c2b319adcffc282ed05d10b8c21cf26fcf572c977cffad169",
       "test": "from the sidebar page to a saved first space without any image",
-      "version": "v2.3.0-beta.3",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/2047#issuecomment-8175008613 (Codex): В шапке после перезагрузки или под диалогом появилась кнопка «Покраска».",
-      "acceptedAt": "2026-12-29T05:30:07.812Z",
+      "version": "v2.3.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-e2e/actions/runs/52884703179 (agent): Новое первое пространство открывается без лишнего увеличения, после перезагрузки стены вписаны в экран (houseplan-card#2081, houseplan-card#2116); на кадре диагонали сценарий ещё и рисует стены в другом месте (houseplan-e2e#269). Не объявлено в журнале выпуска; принято решением владельца (Matysh) 2026-12-31 09:05 MSK.",
+      "acceptedAt": "2026-12-31T06:07:40.939Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -3148,11 +3148,11 @@
       }
     },
     "first-run-admin/first-space/first-space-dialog.png": {
-      "sha256": "1ee69c419c8ebc0dbdd682eeb8c69436a9aacf6a55e9fe75955ce7d00b0e2510",
+      "sha256": "ca72820707be302024fd7b1e428f1dfb727137458bc61ebdb3ec4a4eecff721e",
       "test": "from the sidebar page to a saved first space without any image",
-      "version": "v2.3.0-beta.3",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/2047#issuecomment-8175008613 (Codex): Диалог первого пространства открывается поверх экрана выбора способа создать план. Поля и выбор способа рисования доступны.",
-      "acceptedAt": "2026-12-29T05:30:07.812Z",
+      "version": "v2.3.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-e2e/actions/runs/52884703179 (agent): Те же перегруппированные окна настроек (houseplan-card#2053) в других сценариях: новые заголовки, разделы и порядок полей. Не объявлено в журнале выпуска; принято решением владельца (Matysh) 2026-12-31 09:05 MSK.",
+      "acceptedAt": "2026-12-31T06:07:40.939Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
@@ -3161,11 +3161,11 @@
       }
     },
     "first-run-admin/first-space/single-space-narrow-header.png": {
-      "sha256": "28e84c5a3b1832b604c0c117601b21ea5da90648a1d6af37b3f843e9b5e86b0f",
+      "sha256": "fb4fd32e83748dea7bc0af9bd1e10d4cec008aa7dfbab6144785e7c13f2cd911",
       "test": "from the sidebar page to a saved first space without any image",
-      "version": "v2.3.0-beta.3",
-      "decision": "https://github.com/Matysh/houseplan-card/issues/2047#issuecomment-8175008613 (Codex): При редактировании плана подсказки у нижнего края, а при наличии боковой панели в ней видна иллюстрация пустого выбора.",
-      "acceptedAt": "2026-12-29T05:30:07.812Z",
+      "version": "v2.3.0-beta.6",
+      "decision": "https://github.com/Matysh/houseplan-e2e/actions/runs/52884703179 (agent): Новое первое пространство открывается без лишнего увеличения, после перезагрузки стены вписаны в экран (houseplan-card#2081, houseplan-card#2116); на кадре диагонали сценарий ещё и рисует стены в другом месте (houseplan-e2e#269). Не объявлено в журнале выпуска; принято решением владельца (Matysh) 2026-12-31 09:05 MSK.",
+      "acceptedAt": "2026-12-31T06:07:40.939Z",
       "environment": {
         "chromium": "153.0.8010.12",
         "platform": "linux",
