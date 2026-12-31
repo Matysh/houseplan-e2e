@@ -192,6 +192,14 @@ test('Straight and Spiral hover have one owner, no write, native cancellation an
   await arm(kind);await page.mouse.move(free.x,free.y);await expect(preview(host)).toHaveCount(1);await leaveEditor(host);await expect(preview(host)).toHaveCount(0);await enterEditor(host,'plan');
   await page.reload();await expect(card(page).locator(HP.ready)).toBeVisible({timeout:60000});await selectSpace(host,id);expect(spaceOf((await planConfig()).config,id).stairs).toEqual(spaceOf(saved,id).stairs);
   await enterEditor(host,'plan');await evidence(info,page,'185-stair-'+kind+'-reloaded');
+  // Since houseplan-card#2116 View fits the edited floor, and the editor keeps
+  // that physical scale on its narrower stage. Zoom out until the shared node
+  // of the walls is visible again: the next kind right-clicks it.
+  const box=await stage(host).boundingBox(),node=()=>toClient(host,wall.segments[0].b.x,wall.segments[0].b.y);
+  const visible=p=>p.x>box.x+32&&p.y>box.y+32&&p.x<box.x+box.width-32&&p.y<box.y+box.height-32;
+  await page.mouse.move(box.x+box.width*.85,box.y+box.height*.85);
+  for(let i=0;i<8&&!visible(await node());i++){await page.mouse.wheel(0,120);await settle(host);}
+  expect(visible(await node()),'the shared wall node is on the stage').toBe(true);
  }
 });
 test('Shift rotation is absolute 45 degrees for all decor families and backdrop with one history action',async({page},info)=>{
