@@ -148,8 +148,12 @@ export class Walk {
   }
   tab(editor) { return this.press(`[data-hp="mode-tab"][data-mode="${editor}"]`); }
 
-  /** «Отделка» is closed by its own tab, the other editors by their button. */
-  async leave() { return (await this.state()).mode === 'paint' ? this.tab('paint') : this.press(HP.editorClose); }
+  /** Legacy versions close Paint with its tab when there is no editor close button. */
+  async leave() {
+    const { mode } = await this.state();
+    if (mode === 'paint' && !await this.host.locator(HP.editorClose).count()) return this.tab('paint');
+    return this.press(HP.editorClose);
+  }
 
   // --- whether the picture is the right one ---
 
