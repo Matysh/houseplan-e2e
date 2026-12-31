@@ -48,10 +48,14 @@ export async function look(host) {
   return { marks, scale: distance(marks[0], marks[1]) / 700, turn: (turn + 360) % 360 };
 }
 
-/** The camera has stopped: the same picture three times in a row. */
+/** Two painted frames: on a loaded machine time passes without the picture moving. */
+const frames = (host) => host.evaluate(() => new Promise((resolve) => { requestAnimationFrame(() => requestAnimationFrame(resolve)); }));
+
+/** The camera has stopped: the same picture three times in a row, each after new frames. */
 export async function still(host) {
   let last, calm = 0;
   await expect.poll(async () => {
+    await frames(host);
     const now = JSON.stringify((await look(host)).marks.map(({ x, y }) => [Math.round(x * 10), Math.round(y * 10)]));
     calm = now === last ? calm + 1 : 0;
     last = now;

@@ -277,6 +277,7 @@ async function checkScene(browser, projection, rotation, profile, testInfo) {
       expected=await sample(host,false);
     } finally { await ref.close(); }
     const candidate=await browser.newContext({...geometry,storageState:authOnly(),baseURL:HA_URL,reducedMotion});
+    let releaseLive=()=>{};
     await missingOptionalCatalog(candidate);
     try {
       const page=await candidate.newPage();
@@ -289,8 +290,11 @@ async function checkScene(browser, projection, rotation, profile, testInfo) {
         }
         return false;
       });
+      // The live plan retires the preview, so it waits for the preview to be
+      // measured: a fixed delay loses this race on a loaded runner.
+      const previewMeasured=new Promise(resolve=>{releaseLive=resolve;});
       await page.route('**/floor-worker-*.js',async route=>{
-        await new Promise(resolve=>setTimeout(resolve,2_400));
+        await previewMeasured;
         await route.continue();
       });
       await page.goto(path,{waitUntil:'domcontentloaded'});
@@ -303,6 +307,7 @@ async function checkScene(browser, projection, rotation, profile, testInfo) {
         throw err;
       }
       const preview=await sample(host,true,expected.native);
+      releaseLive();
       expect(request.variant).toBe(key.variant);
       const precise = numbers => numbers.map(n=>Math.round(n*1e9));
       if(expected.native){
@@ -361,7 +366,7 @@ async function checkScene(browser, projection, rotation, profile, testInfo) {
       data.push({name,projection,rotation,viewBox:preview.anchors.viewBox,zoom:preview.zoom,
         matched:common.length,furniture, strokeFurniture:strokeFurniture.map(x=>x[4]),
         wallPaint:expected.walls.map(x=>x[5]),facts:await facts(host)});
-    } finally { await candidate.close(); }
+    } finally { releaseLive(); await candidate.close(); }
   }
   expect((await wsCall(get)).packet).toBe(put.packet);
   await testInfo.attach('1522-exact-'+projection+rotation,{body:JSON.stringify(data,null,2),contentType:'application/json'});
