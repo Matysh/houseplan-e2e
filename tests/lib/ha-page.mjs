@@ -52,23 +52,23 @@ export function card(page) {
 }
 
 /**
- * Wait until a plan is actually drawn: rooms are the first thing the card
- * renders after its server snapshot arrived, and a stage with real size is
- * what the user sees. Returns the stage bounding box.
+ * Wait for the server snapshot and the visible drawing surface.
+ * Returns the bounding box of the rendered 2D stage or the painted 3D canvas.
  */
 export async function expectPlanDrawn(page, host = card(page)) {
   await expect(host).toBeVisible({ timeout: 60_000 });
-  // declared readiness (data-hp-state); rooms and a sized stage are the
-  // user-visible proof
   await expect(host.locator(HP.ready)).toBeVisible({ timeout: 60_000 });
   const rooms = host.locator(HP.room);
   await expect.poll(() => rooms.count(), { timeout: 60_000, message: 'no rooms drawn' }).toBeGreaterThan(0);
-  const stage = stageOf(host);
-  await expect(stage).toBeVisible();
-  await expect.poll(async () => (await stage.boundingBox())?.height ?? 0, {
-    timeout: 30_000, message: 'stage has no height',
+  const surface = stageOf(host)
+    .or(host.locator('canvas[data-hp-plan-3d-ready]'))
+    .filter({ visible: true })
+    .first();
+  await expect(surface).toBeVisible({ timeout: 30_000 });
+  await expect.poll(async () => (await surface.boundingBox())?.height ?? 0, {
+    timeout: 30_000, message: 'the drawn plan has no height',
   }).toBeGreaterThan(200);
-  return stage.boundingBox();
+  return surface.boundingBox();
 }
 
 /**
