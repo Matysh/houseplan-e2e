@@ -234,3 +234,85 @@ for (const mode of ['flat','iso']) {
     }
   });
 }
+
+test('viewport persistence #2152 · leaving during 3D motion', async ({plan}, info) => {
+  test.setTimeout(420_000);
+  await plan.prepare({volume: true});
+  const directory = await mkdtemp(join(tmpdir(), 'hp-2152-departure-'));
+  const context = await start(directory);
+  const witness = 'houseplan-e2e-2152-departure';
+  const results = [];
+  try {
+    const page = await context.newPage();
+    await page.goto('/houseplan');
+    for (const exit of ['route', 'reload']) for (const action of ['coast', 'fit', 'rotation']) {
+      const card = await ready(page, 'iso');
+      await page.emulateMedia({reducedMotion:'reduce'});
+      await gestures(page, card, 'iso', 2);
+      await page.emulateMedia({reducedMotion:'no-preference'});
+      await card.evaluate((element, {witness, action}) => {
+        sessionStorage.removeItem(witness);
+        const camera = element._plan3dHost;
+        const flush = camera.flushPendingPose.bind(camera);
+        camera.flushPendingPose = () => {
+          const motion = action === 'coast' ? camera.coasting
+            : action === 'fit' ? camera.returning && !camera.returning.preset
+            : camera.returnPending || camera.returning?.preset;
+          if (!sessionStorage.getItem(witness)) {
+            const target = action === 'fit' ? camera.freeCameraTarget : camera.freeCameraPose;
+            sessionStorage.setItem(witness, JSON.stringify({
+              inMotion: !!motion, rotation: element._rotation, target,
+            }));
+          }
+          flush();
+        };
+      }, {witness, action});
+      const navigate = card.evaluate((element, {action, exit}) => {
+        if (action === 'coast') {
+          // Supply a reproducible short input sample to the real inertia
+          // controller. Browser event delivery can exceed its 120 ms window.
+          const camera = element._plan3dHost, at = performance.now();
+          camera.beginOrbit(0, 0, at);
+          camera.navigate('orbit', 86, -26);
+          camera.sampleOrbit(86, -26, at + 25);
+          camera.releaseOrbit(at + 26);
+          if (!camera.coasting) throw Error('the recorded input did not start 3D inertia');
+        }
+        if (action === 'fit') element.renderRoot.querySelector('[data-hp="zoom-fit"]').click();
+        if (action === 'rotation') element.renderRoot.querySelector('[data-hp="rotate-right"]').click();
+        if (exit === 'route') {
+          history.pushState(null, '', '/config/dashboard');
+          window.dispatchEvent(new CustomEvent('location-changed', {detail:{replace:false}}));
+        } else {
+          setTimeout(() => location.reload(), 0);
+        }
+      }, {action, exit});
+      if (exit === 'route') {
+        await navigate;
+        await page.waitForURL(/\/config\/dashboard/);
+        await expect(host(page)).toHaveCount(0, {timeout: 30_000});
+        await page.goto('/houseplan');
+      } else {
+        await Promise.all([page.waitForEvent('load'), navigate]);
+      }
+      const restored = await ready(page,'iso');
+      const expected = await page.evaluate(key => JSON.parse(sessionStorage.getItem(key)), witness);
+      expect(expected?.inMotion, action+' before '+exit).toBe(true);
+      const actual = await capture(restored);
+      expect(actual.rotation, action+' angle after '+exit).toBe(expected.rotation);
+      if (action === 'rotation') {
+        expect(actual.free, 'the selected preset wins over the obsolete camera').toBe(false);
+      } else {
+        expect(actual.free, action+' after '+exit).toBe(true);
+        const pose = [...expected.target.position, ...expected.target.focus, expected.target.yaw, expected.target.elevation];
+        for (const [index,value] of pose.entries())
+          expect(Math.abs(actual.pose[index]-value), action+' coordinate '+index+' after '+exit).toBeLessThan(.05);
+      }
+      results.push({action, exit, expected, actual});
+    }
+  } finally {
+    await info.attach('3d-departure-2152.json',{body:JSON.stringify(results,null,2),contentType:'application/json'});
+    await context.close();
+    await rm(directory,{force:true,recursive:true});
+  }
+});
