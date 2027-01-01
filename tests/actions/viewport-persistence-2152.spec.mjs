@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { HA_URL, USERS } from '../../scripts/users.mjs';
 import { expect, test } from '../lib/actions.mjs';
-import { FLAT } from '../lib/actions-flat.mjs';
+import { BACKDROP, FLAT } from '../lib/actions-flat.mjs';
 import { installedRecord } from '../lib/contract.mjs';
 import { expectPlanDrawn } from '../lib/ha-page.mjs';
 import { coordinateWriteFields, planConfig, wsCall } from '../lib/ha-ws.mjs';
@@ -41,10 +41,15 @@ async function provision(mode) {
     screen: '/houseplan?hpprofile='+id, 'second-screen': '/houseplan?hpprofile='+(id+1)}};
 }
 
-async function start(profile, role = 'admin') {
+async function loginEntry(role) {
   const auth = JSON.parse(await readFile(USERS[role].storageState, 'utf8'));
-  const tokens = auth.origins.find(({origin}) => origin === HA_URL)?.localStorage.find(({name}) => name === 'hassTokens');
-  expect(tokens).toBeTruthy();
+  const entry = auth.origins.find(({origin}) => origin === HA_URL)?.localStorage.find(({name}) => name === 'hassTokens');
+  expect(entry).toBeTruthy();
+  return entry;
+}
+
+async function start(profile, role = 'admin') {
+  const tokens = await loginEntry(role);
   const context = await chromium.launchPersistentContext(profile, {
     baseURL: HA_URL, headless: true, viewport: {width: 1330, height: 900},
     reducedMotion: 'reduce', args: ['--enable-unsafe-swiftshader'],
@@ -144,7 +149,20 @@ for (const mode of ['flat','iso']) {
         const first = await capture(card);
         initial.set(key,first);
         await gestures(page, card, mode,effect);
-        const changed = await capture(card);
+        let changed = await capture(card);
+        if (mode === 'flat' && target === 'main') {
+          const box = await card.locator('.stage').boundingBox();
+          const x = box.x + box.width * .42, y = box.y + box.height * .44;
+          await page.mouse.move(x, y);
+          await page.mouse.down();
+          await page.mouse.move(x - 64, y + 31, {steps: 9});
+          const pending = await capture(card);
+          expect(Math.hypot(pending.crop[1] - changed.crop[1], pending.crop[2] - changed.crop[2]),
+            'the held drag changes the rendered center before pagehide').toBeGreaterThan(1);
+          changed = pending;
+          outcomes.push({key,event:'pagehide while pointer held',camera:changed});
+          // Reload below without releasing the pointer or giving its handler a settling delay.
+        }
         if (mode === 'iso') {
           expect(changed.free, key+' uses the free camera').toBe(true);
           expect(changed.pose?.every(Number.isFinite), key+' painted free pose').toBe(true);
@@ -154,8 +172,23 @@ for (const mode of ['flat','iso']) {
         }
         expected.set(key,changed);
         await page.reload();
+        if (mode === 'flat' && target === 'main') await page.mouse.up();
         assertView(await capture(await ready(page,mode,index)), changed, key+' reload');
         outcomes.push({key,event:'reload',camera:changed});
+        if (mode === 'flat' && target === 'main') {
+          const visit = async space => {
+            await card.evaluate((element, next) => element._pickSpace(next), space);
+            await expect.poll(() => card.evaluate(element =>
+              !element._floorSwitch && !element._floorPreparation?.pending && element._view && element._space),
+            { timeout: 15_000 }).toBe(space);
+          };
+          await visit(BACKDROP);
+          const other = await capture(card);
+          expect(other.crop[0], 'another floor does not inherit the zoom').not.toBe(changed.crop[0]);
+          await visit(FLAT);
+          assertView(await capture(card), changed, 'the first floor keeps its own crop');
+          outcomes.push({key,event:'change space and return',camera:changed});
+        }
         await page.close();
       }
       await context.close();
@@ -177,10 +210,20 @@ for (const mode of ['flat','iso']) {
         }
         await page.close();
       }
+      const switched = await navigate('second-screen');
+      const viewer = await loginEntry('viewer');
+      await switched.page.evaluate(entry => {
+        localStorage.setItem(entry.name, entry.value);
+      }, viewer);
+      await switched.page.reload();
+      const viewerCard = await ready(switched.page, mode);
+      await expect.poll(() => viewerCard.evaluate(card => card.hass?.user?.is_admin)).toBe(false);
+      assertView(await capture(viewerCard),initial.get('second-screen-0'),'different HA user in the same browser profile');
+      await switched.page.close();
       await context.close();
-      context = await start(cleanDirectory, 'viewer');
-      const clean = await navigate('screen');
-      assertView(await capture(clean.card),initial.get('screen-0'),'fresh browser profile and HA user');
+      context = await start(cleanDirectory);
+      const clean = await navigate('second-screen');
+      assertView(await capture(clean.card),initial.get('second-screen-0'),'same HA user in a fresh browser profile');
       await clean.page.close();
     } finally {
       await info.attach('camera-2152.json',{body:JSON.stringify(outcomes,null,2),contentType:'application/json'});
